@@ -40,21 +40,21 @@ const AboutOverview = () => {
   return (
     <RevealAnimation delay={0.1}>
       <section
-        className="bg-background-2 dark:bg-background-5 py-16 md:py-24 lg:py-28"
+        className="bg-white dark:bg-black pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]"
         aria-label="About Source 365 Overview">
-        <div className="main-container px-4 sm:px-6 lg:px-8">
+        <div className="main-container">
           {/* Heading and Description Row */}
           <div className="mb-12 grid grid-cols-1 gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
               <RevealAnimation delay={0.2}>
-                <h2 className="text-secondary dark:text-accent font-medium text-heading-3 md:text-heading-2 max-w-[620px] text-balance tracking-tight">
+                <h2 className="text-secondary dark:text-accent font-medium max-w-[620px] text-balance">
                   From vision to reality — we build what your business needs to grow
                 </h2>
               </RevealAnimation>
             </div>
             <div className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-start">
               <RevealAnimation delay={0.3}>
-                <p className="max-w-[480px] text-secondary/70 dark:text-accent/70 text-base leading-relaxed text-left">
+                <p className="max-w-[480px] text-secondary/70 dark:text-accent/70 leading-relaxed text-left">
                   We combine strategic engineering, human-centered design, and performance-driven marketing to turn ambitious ideas into scalable market realities.
                 </p>
               </RevealAnimation>
@@ -74,12 +74,12 @@ const AboutOverview = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:col-span-7">
               {statsData.map((stat, index) => (
                 <RevealAnimation key={stat.id} delay={0.3 + index * 0.1}>
-                  <div className="group relative bg-white dark:bg-[#111622]/90 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[170px] sm:min-h-[185px] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-primary-500/30 hover:shadow-lg dark:hover:border-primary-400/30 dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
+                  <div className="group relative bg-background-2 dark:bg-background-8 rounded-[20px] p-6 sm:p-7 flex flex-col justify-between min-h-[170px] sm:min-h-[185px] border border-stroke-1/60 dark:border-stroke-7/60 transition-colors duration-300 hover:border-primary-500/35 dark:hover:border-primary-400/35">
                     <div className="flex items-baseline gap-1">
                       <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-secondary dark:text-accent tabular-nums">
                         {stat.value}
                       </span>
-                      <span className="text-2xl sm:text-3xl font-medium text-primary-500">
+                      <span className="text-2xl sm:text-3xl font-medium text-primary-600 dark:text-primary-400">
                         {stat.suffix}
                       </span>
                     </div>
@@ -88,7 +88,7 @@ const AboutOverview = () => {
                         {stat.label}
                       </p>
                       {stat.sublabel && (
-                        <p className="text-secondary/60 dark:text-accent/60 text-xs">
+                        <p className="text-secondary/65 dark:text-accent/65 text-xs">
                           {stat.sublabel}
                         </p>
                       )}
@@ -99,13 +99,13 @@ const AboutOverview = () => {
 
               {/* Trustpilot Card */}
               <RevealAnimation delay={0.6}>
-                <div className="group relative bg-white dark:bg-[#111622]/90 rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-center text-center min-h-[170px] sm:min-h-[185px] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#00b67a]/40 hover:shadow-lg dark:hover:border-[#00b67a]/40 dark:hover:shadow-[0_8px_24px_rgba(0,182,122,0.15)]">
+                <div className="group relative bg-background-2 dark:bg-background-8 rounded-[20px] p-6 sm:p-7 flex flex-col items-center justify-center text-center min-h-[170px] sm:min-h-[185px] border border-stroke-1/60 dark:border-stroke-7/60 transition-colors duration-300 hover:border-[#00b67a]/40">
                   {/* Trustpilot Brand Header */}
                   <div className="flex items-center gap-1.5 mb-3">
                     <svg width={22} height={22} viewBox="0 0 24 24" fill="#00b67a" aria-hidden="true">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                     </svg>
-                    <span className="text-base font-bold text-[#191919] dark:text-white tracking-tight">
+                    <span className="text-base font-bold text-secondary dark:text-accent tracking-tight">
                       Trustpilot
                     </span>
                   </div>
@@ -133,10 +133,10 @@ const AboutOverview = () => {
 
                   {/* Rating Label & Trust Qualifier */}
                   <div className="space-y-0.5">
-                    <p className="text-secondary dark:text-accent text-sm font-semibold tracking-tight">
+                    <p className="text-secondary dark:text-accent text-sm font-semibold tracking-tight tabular-nums">
                       Rated 4.5 / 5.0
                     </p>
-                    <p className="text-secondary/60 dark:text-accent/60 text-xs">
+                    <p className="text-secondary/65 dark:text-accent/65 text-xs">
                       Based on verified reviews
                     </p>
                   </div>
@@ -147,7 +147,7 @@ const AboutOverview = () => {
             {/* Right Photo */}
             <div className="lg:col-span-5 flex flex-col">
               <RevealAnimation delay={0.4} className="h-full">
-                <div className="group relative w-full h-full min-h-[300px] sm:min-h-[360px] lg:min-h-[390px] rounded-2xl overflow-hidden border border-slate-200/80 dark:border-white/[0.08] shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-lg dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+                <div className="group relative w-full h-full min-h-[300px] sm:min-h-[360px] lg:min-h-[390px] rounded-[20px] overflow-hidden border border-stroke-1/60 dark:border-stroke-7/60">
                   <Image
                     src="/images/home-page-1/partner-meeting.jpg"
                     alt="Source 365 executive strategy and client consultation session"

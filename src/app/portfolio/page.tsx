@@ -11,7 +11,7 @@ export const metadata: Metadata = generateMetadata(
 
 export default function PortfolioPage() {
   return (
-    <main className="min-h-screen bg-background-3 dark:bg-background-7">
+    <main className="min-h-screen bg-white dark:bg-black">
       <Suspense
         fallback={
           <div className="flex min-h-[60vh] items-center justify-center">

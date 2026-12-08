@@ -1,32 +1,36 @@
 'use client';
 
 import RevealAnimation from '@/components/animation/RevealAnimation';
-import { XCircle, Rocket, Clock, CalendarDays } from 'lucide-react';
+import { Compass, Rocket, SearchCheck, TrendingUp } from 'lucide-react';
 
 const highlights = [
   {
-    title: 'ADS KILL',
-    tagline: 'Budget Protection Rule',
-    desc: 'Underperforming ads are paused within 24–48 hours to prevent wasted ad spend.',
-    icon: XCircle,
+    step: 'Step 01',
+    title: 'BUSINESS ANALYSIS',
+    tagline: 'Audit & Opportunity Map',
+    desc: 'Deep-dive audit of your business model, market landscape, competitors, and current digital funnel to uncover growth gaps.',
+    icon: SearchCheck,
   },
   {
-    title: 'ADS SCALE',
-    tagline: 'Revenue Expansion',
-    desc: 'High-converting, profitable ad campaigns are systematically scaled to maximize return.',
+    step: 'Step 02',
+    title: 'BUILD STRATEGY',
+    tagline: 'Funnel & Tracking Blueprint',
+    desc: 'Custom growth roadmap combining market research, funnel architecture, content guidelines, and Server-Side Tracking setup.',
+    icon: Compass,
+  },
+  {
+    step: 'Step 03',
+    title: 'EXECUTION',
+    tagline: 'Engineering & Campaign Launch',
+    desc: 'End-to-end delivery across custom web and app development, creative production, SQA testing, and targeted ad campaigns.',
     icon: Rocket,
   },
   {
-    title: 'DAILY REPORTING',
-    tagline: 'Real-Time Visibility',
-    desc: 'Daily campaign updates, spend metrics, and lead counts sent directly to your WhatsApp group.',
-    icon: Clock,
-  },
-  {
-    title: 'WEEKLY & MONTHLY REPORTING',
-    tagline: 'Strategic Reviews',
-    desc: 'Structured ROI breakdowns, CAC analysis, and future roadmap planning with your team.',
-    icon: CalendarDays,
+    step: 'Step 04',
+    title: 'MONITORING & SCALE',
+    tagline: 'Daily Oversight & Scaling',
+    desc: 'Daily campaign oversight by a dedicated Key Account Manager with 7, 15, and 30-day performance reports to scale winning channels.',
+    icon: TrendingUp,
   },
 ];
 
@@ -43,17 +47,17 @@ export default function TacticalHighlights() {
                   <div className="size-10 rounded-full bg-secondary/5 dark:bg-accent/5 text-secondary dark:text-accent flex items-center justify-center group-hover:text-[#E11D48] transition-colors">
                     <Icon className="size-5" />
                   </div>
-                  <span className="text-[11px] font-medium tracking-wide px-2.5 py-0.5 rounded-md bg-background-2 dark:bg-background-8 border border-stroke-2 dark:border-stroke-6 text-secondary/60 dark:text-accent/60">
-                    Protocol
+                  <span className="text-[11px] font-medium tabular-nums tracking-wide px-2.5 py-0.5 rounded-md bg-background-2 dark:bg-background-8 border border-stroke-2 dark:border-stroke-6 text-secondary/70 dark:text-accent/70">
+                    {item.step}
                   </span>
                 </div>
                 <h3 className="font-bold text-sm text-secondary dark:text-accent tracking-wider uppercase">
                   {item.title}
                 </h3>
-                <p className="text-xs font-normal text-secondary/50 dark:text-accent/50 mt-1">
+                <p className="text-xs font-normal text-secondary/65 dark:text-accent/65 mt-1">
                   {item.tagline}
                 </p>
-                <p className="text-xs text-secondary/65 dark:text-accent/65 mt-3.5 leading-relaxed">
+                <p className="text-xs text-secondary/75 dark:text-accent/75 mt-3.5 leading-relaxed">
                   {item.desc}
                 </p>
               </div>

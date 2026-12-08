@@ -5,10 +5,7 @@ import { MobileMenuProvider } from '@/context/MobileMenuContext';
 import { mobileMenuData } from '@/data/navbar-data';
 import { useNavbarScroll } from '@/hooks/useScrollHeader';
 import { cn } from '@/utils/cn';
-import headerLogoDark from '@public/images/logo/header-logo-dark.png';
-import headerLogo from '@public/images/logo/header-logo.png';
-import logoIconDark from '@public/images/logo/logo-icon-dark.png';
-import logoIcon from '@public/images/logo/logo-icon.png';
+import siteLogo from '@public/logo.svg';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -42,13 +39,8 @@ const Navbar = () => {
             <div className="flex items-center justify-center pl-2 sm:pl-3">
               <Link href="/" className="inline-flex items-center">
                 <span className="sr-only">Source 365</span>
-                <figure className="hidden lg:block lg:max-w-[185px] xl:max-w-[205px]">
-                  <Image src={headerLogo} alt="Source 365" className="block h-auto w-full dark:hidden" priority />
-                  <Image src={headerLogoDark} alt="Source 365" className="hidden h-auto w-full dark:block" priority />
-                </figure>
-                <figure className="block max-w-[48px] lg:hidden">
-                  <Image src={logoIcon} alt="Source 365" className="block h-auto w-full dark:hidden" priority />
-                  <Image src={logoIconDark} alt="Source 365" className="hidden h-auto w-full dark:block" priority />
+                <figure className="flex w-[135px] items-center sm:w-[155px] lg:w-[185px] xl:w-[205px]">
+                  <Image src={siteLogo} alt="Source 365" className="h-auto w-full" priority />
                 </figure>
               </Link>
             </div>
@@ -94,6 +86,14 @@ const Navbar = () => {
                     href="/business"
                     className="hover:border-stroke-2 dark:hover:border-stroke-7 text-tagline-1 text-secondary/60 hover:text-secondary dark:text-accent/60 dark:hover:text-accent flex items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal transition-all duration-200">
                     <span>Business Solutions</span>
+                  </Link>
+                </li>
+
+                <li className="relative cursor-pointer py-2.5">
+                  <Link
+                    href="/portfolio"
+                    className="hover:border-stroke-2 dark:hover:border-stroke-7 text-tagline-1 text-secondary/60 hover:text-secondary dark:text-accent/60 dark:hover:text-accent flex items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal transition-all duration-200">
+                    <span>Portfolio</span>
                   </Link>
                 </li>
 

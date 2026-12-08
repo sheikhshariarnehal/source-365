@@ -129,10 +129,10 @@ export default function PortfolioView() {
                   onClick={() => handleCategorySelect(cat.id)}
                   aria-pressed={isActive}
                   className={cn(
-                    'inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-primary-500',
+                    'inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-normal transition-all focus-visible:outline-2 focus-visible:outline-primary-500',
                     isActive
-                      ? 'bg-secondary text-white shadow-sm dark:bg-white dark:text-secondary'
-                      : 'border border-stroke-2 bg-white text-secondary/80 hover:bg-white/90 hover:text-secondary dark:border-stroke-6 dark:bg-background-8 dark:text-accent/80 dark:hover:bg-background-6 dark:hover:text-accent',
+                      ? 'bg-secondary font-medium text-white dark:bg-accent dark:text-secondary'
+                      : 'bg-background-2 text-secondary/70 hover:text-secondary dark:bg-background-8 dark:text-accent/70 dark:hover:text-accent',
                   )}>
                   <span>{cat.label}</span>
                   <span
@@ -179,7 +179,7 @@ export default function PortfolioView() {
 
         {/* Sticky Scroll-Stacking Deck (No overflow-hidden or RevealAnimation ancestor) */}
         <div className="mt-12">
-          <div className="mx-auto mb-5 flex max-w-[1120px] flex-wrap items-center justify-between gap-2 text-xs font-medium text-secondary/65 dark:text-accent/65">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-secondary/65 dark:text-accent/65">
             <span>{currentCategoryMeta.description}</span>
             <span className="shrink-0 font-semibold tabular-nums">
               {stackedProjects.length} {stackedProjects.length === 1 ? 'project' : 'projects'} in stack
@@ -203,7 +203,7 @@ export default function PortfolioView() {
 
         {/* Remaining Projects Archive Directory (keeps stack snappy while exposing all 16 items) */}
         {archiveProjects.length > 0 && (
-          <div className="mx-auto mt-20 max-w-[1120px]">
+          <div className="mt-20">
             <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-secondary dark:text-accent">
@@ -222,7 +222,7 @@ export default function PortfolioView() {
               {archiveProjects.map((project) => (
                 <article
                   key={project.slug}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stroke-2/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-stroke-6 dark:bg-background-8">
+                  className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-stroke-2/50 bg-background-2 shadow-none transition-transform duration-300 hover:-translate-y-1 dark:border-stroke-6/60 dark:bg-background-8">
                   <Link
                     href={`/portfolio/${project.slug}`}
                     className="relative block aspect-[16/10] w-full overflow-hidden bg-[#0F1219]">

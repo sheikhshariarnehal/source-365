@@ -14,29 +14,39 @@ const HeroAnimation = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) {
+      return;
+    }
 
     // Destroy any existing instance
     if (animRef.current) {
       animRef.current.destroy();
+      animRef.current = null;
     }
 
-    // Load animation directly from in-memory JSON data to avoid XHR extension conflicts and load instantly
+    // Deep-clone the imported JSON so lottie-web's in-place mutations never corrupt the module singleton on remount
+    const clonedAnimationData =
+      typeof structuredClone === 'function'
+        ? structuredClone(heroAnimationData)
+        : JSON.parse(JSON.stringify(heroAnimationData));
+
+    // Load animation directly from cloned in-memory JSON data to avoid XHR extension conflicts and load instantly
     const anim = lottie.loadAnimation({
-      container: containerRef.current,
+      container,
       renderer: 'svg',
       loop: true,
       autoplay: true,
-      animationData: heroAnimationData,
+      animationData: clonedAnimationData,
       rendererSettings: {
         preserveAspectRatio: 'xMidYMid meet',
         progressiveLoad: true,
       },
     });
 
-    anim.addEventListener('DOMLoaded', () => {
+    const handleDomLoaded = () => {
       // Precise cropped viewBox so all elements are 100% visible with zero extra whitespace
-      const svg = containerRef.current?.querySelector('svg');
+      const svg = container.querySelector('svg');
       if (svg) {
         svg.setAttribute('viewBox', '263.2 56 1412.8 894');
         svg.setAttribute('width', '100%');
@@ -45,18 +55,43 @@ const HeroAnimation = () => {
         svg.style.height = 'auto';
         svg.style.display = 'block';
       }
-    });
+    };
+
+    anim.addEventListener('DOMLoaded', handleDomLoaded);
+
+    // Pause heavy 621-layer Lottie expressions while scrolled off-screen
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            anim.play();
+          } else {
+            anim.pause();
+          }
+        },
+        { threshold: 0.05 },
+      );
+      observer.observe(container);
+    }
 
     animRef.current = anim;
 
     return () => {
+      observer?.disconnect();
+      anim.removeEventListener('DOMLoaded', handleDomLoaded);
       anim.destroy();
+      if (animRef.current === anim) {
+        animRef.current = null;
+      }
     };
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email) {
+      return;
+    }
 
     setLoading(true);
     setTimeout(() => {

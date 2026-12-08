@@ -5,7 +5,6 @@ import CTA from '@/components/home/CTA';
 import Hero from '@/components/home/Hero';
 import PortfolioSection from '@/components/home/PortfolioSection';
 import Services from '@/components/home/Services';
-import Squad from '@/components/home/Squad';
 import Steps from '@/components/home/Steps';
 import Testimonial from '@/components/home/Testimonial';
 import WhyUs from '@/components/home/WhyUs';
@@ -31,7 +30,6 @@ const page = () => {
       <Steps />
       <PortfolioSection />
       <AboutOverview />
-      <Squad />
       <WhyUs />
       <Testimonial />
       <Audit />

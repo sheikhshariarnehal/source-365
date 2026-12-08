@@ -2,8 +2,7 @@
 'use client';
 import { useMobileMenuContext } from '@/context/MobileMenuContext';
 import { cn } from '@/utils/cn';
-import headerLogoDark from '@public/images/logo/header-logo-dark.png';
-import headerLogo from '@public/images/logo/header-logo.png';
+import siteLogo from '@public/logo.svg';
 import Image from 'next/image';
 import Link from 'next/link';
 import MenuCloseButton from './MenuCloseButton';
@@ -33,9 +32,8 @@ const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
         <div className="flex items-center justify-between">
           <Link href="/">
             <span className="sr-only">Home</span>
-            <figure className="max-w-[150px]">
-              <Image src={headerLogo} alt="Source 365" className="block h-auto w-full dark:hidden" />
-              <Image src={headerLogoDark} alt="Source 365" className="hidden h-auto w-full dark:block" />
+            <figure className="flex w-[155px] items-center">
+              <Image src={siteLogo} alt="Source 365" className="h-auto w-full" />
             </figure>
           </Link>
           {/* close btn  */}
