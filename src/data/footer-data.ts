@@ -27,6 +27,7 @@ export const footerLinks: FooterData[] = [
   {
     title: 'Company & Contact',
     links: [
+      { label: 'Portfolio', href: '/portfolio' },
       { label: 'About Source 365', href: '/about' },
       { label: 'Frequently Asked Questions', href: '/faq' },
       { label: 'Contact Us', href: '/contact-us' },

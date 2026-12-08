@@ -38,6 +38,7 @@ export const mobileMenuData: MobileMenuGroup[] = [
     id: 'company',
     title: 'Company & Contact',
     submenu: [
+      { id: 'portfolio', label: 'Portfolio', href: '/portfolio' },
       { id: 'about-us', label: 'About Source 365', href: '/about' },
       { id: 'faq', label: 'Frequently Asked Questions', href: '/faq' },
       { id: 'contact-us', label: 'Get in Touch', href: '/contact-us' },

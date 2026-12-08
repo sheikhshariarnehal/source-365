@@ -17,6 +17,29 @@ const nextConfig: NextConfig = {
         destination: '/business-scale-up',
         permanent: true,
       },
+      {
+        source: '/showcase',
+        has: [{ type: 'query', key: 'category', value: 'wordpress' }],
+        destination: '/portfolio?category=web-development&stack=wordpress',
+        permanent: true,
+      },
+      {
+        source: '/showcase',
+        has: [{ type: 'query', key: 'category', value: 'nextjs' }],
+        destination: '/portfolio?category=web-development&stack=nextjs',
+        permanent: true,
+      },
+      {
+        source: '/showcase',
+        has: [{ type: 'query', key: 'category', value: 'mern' }],
+        destination: '/portfolio?category=web-development&stack=mern',
+        permanent: true,
+      },
+      {
+        source: '/showcase',
+        destination: '/portfolio',
+        permanent: true,
+      },
     ];
   },
 };

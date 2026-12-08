@@ -3,6 +3,7 @@ import Audit from '@/components/home/Audit';
 import Blog from '@/components/home/Blog';
 import CTA from '@/components/home/CTA';
 import Hero from '@/components/home/Hero';
+import PortfolioSection from '@/components/home/PortfolioSection';
 import Services from '@/components/home/Services';
 import Squad from '@/components/home/Squad';
 import Steps from '@/components/home/Steps';
@@ -28,6 +29,7 @@ const page = () => {
       <Hero />
       <Services />
       <Steps />
+      <PortfolioSection />
       <AboutOverview />
       <Squad />
       <WhyUs />

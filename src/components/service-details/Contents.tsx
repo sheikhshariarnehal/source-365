@@ -32,7 +32,8 @@ const Contents = ({ slug }: { slug: string }) => {
                           child.type === 'element' &&
                           child.tagName === 'a' &&
                           typeof child.properties?.href === 'string' &&
-                          child.properties.href.startsWith('/showcase'),
+                          (child.properties.href.startsWith('/portfolio') ||
+                            child.properties.href.startsWith('/showcase')),
                       );
 
                       if (hasShowcaseButton) {
@@ -41,7 +42,7 @@ const Contents = ({ slug }: { slug: string }) => {
                       return <p {...props}>{children}</p>;
                     },
                     a: ({ href, children, ...props }) => {
-                      if (href?.startsWith('/showcase')) {
+                      if (href?.startsWith('/portfolio') || href?.startsWith('/showcase')) {
                         return (
                           <ButtonWithIcon
                             href={href}
