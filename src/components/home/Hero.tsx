@@ -5,6 +5,7 @@ import avatar2 from '@public/images/avatars/avatar-2.jpg';
 import avatar3 from '@public/images/avatars/avatar-3.jpg';
 import Image, { StaticImageData } from 'next/image';
 import Marquee from 'react-fast-marquee';
+import type { PartnerLogoRecord } from '@/lib/data/types';
 import RevealAnimation from '../animation/RevealAnimation';
 import LinkButton from '../ui/button/LinkButton';
 import HeroAnimation from './HeroAnimation';
@@ -16,7 +17,7 @@ interface AvatarData {
 }
 
 interface ClientLogo {
-  id: number;
+  id: string | number;
   name: string;
   light: string;
   dark: string;
@@ -24,7 +25,7 @@ interface ClientLogo {
   height: number;
 }
 
-const clientLogos: ClientLogo[] = [
+const defaultClientLogos: ClientLogo[] = [
   { id: 1, name: 'Mantio', light: '/images/icons/client-logo-1.svg', dark: '/images/icons/client-logo-1-white.svg', width: 144, height: 40 },
   { id: 2, name: 'Acme', light: '/images/icons/client-logo-2.svg', dark: '/images/icons/client-logo-2-white.svg', width: 144, height: 40 },
   { id: 3, name: 'Gopro', light: '/images/icons/client-logo-3.svg', dark: '/images/icons/client-logo-3-white.svg', width: 144, height: 40 },
@@ -50,7 +51,19 @@ const avatarData: AvatarData[] = [
   },
 ];
 
-const Hero = () => {
+const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
+  const clientLogos: ClientLogo[] =
+    partnerLogos && partnerLogos.length > 0
+      ? partnerLogos.map((logo) => ({
+          id: logo.id,
+          name: logo.name,
+          light: logo.light_logo_url,
+          dark: logo.dark_logo_url,
+          width: 144,
+          height: 40,
+        }))
+      : defaultClientLogos;
+
   return (
     <RevealAnimation delay={0.1}>
       <section className="relative z-10 bg-[url('/images/ns-img-291.png')] bg-cover bg-center bg-no-repeat pt-[160px] pb-[80px] md:pt-[180px] md:pb-[90px] lg:pt-[200px] lg:pb-[100px] 2xl:pt-[240px]">

@@ -1,0 +1,15 @@
+export const modernizeConfig = {
+  activeDir: 'ltr' as 'ltr' | 'rtl',
+  activeMode: 'light' as 'light' | 'dark',
+  activeTheme: 'SOURCE365_RED_THEME',
+  activeLayout: 'vertical' as 'vertical' | 'horizontal',
+  isLayout: 'full' as 'full' | 'boxed',
+  isSidebarHover: false,
+  isCollapse: 'full-sidebar' as 'full-sidebar' | 'mini-sidebar',
+  isCardShadow: true,
+  isMobileSidebar: false,
+  isBorderRadius: 7,
+  sidebarWidth: 270,
+  miniSidebarWidth: 87,
+  topbarHeight: 70,
+};

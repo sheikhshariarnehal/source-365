@@ -1,61 +1,40 @@
+import type { TeamMemberRow } from '@/lib/data/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import RevealAnimation from '../animation/RevealAnimation';
 import SocialIcon, { Platform } from '../shared/SocialIcon';
 import LinkButton from '../ui/button/LinkButton';
 
-const teamMembers = [
+const fallbackTeamMembers = [
   {
-    name: 'Darrell Steward',
-    location: 'Monaco',
+    name: 'Arifur Rahman',
+    role: 'Head of Engineering',
+    location: 'Dhaka, Bangladesh',
     image: '/images/ns-avatar-2.png',
     social: {
-      facebook: 'https://www.facebook.com/',
-      dribble: 'https://dribbble.com',
+      linkedin: 'https://www.linkedin.com/company/source365',
       github: 'https://github.com',
-      linkedin: 'https://bd.linkedin.com/company',
     },
-    delay: '0.4',
-  },
-  {
-    name: 'Wade Warren',
-    location: 'Tajikistan',
-    image: '/images/ns-avatar-3.png',
-    social: {
-      facebook: 'https://www.facebook.com/',
-      dribble: 'https://dribbble.com',
-      github: 'https://github.com',
-      linkedin: 'https://bd.linkedin.com/company',
-    },
-    delay: '0.5',
-  },
-  {
-    name: 'Kathryn Murphy',
-    location: 'Palestine, State of',
-    image: '/images/ns-avatar-12.png',
-    social: {
-      facebook: 'https://www.facebook.com/',
-      dribble: 'https://dribbble.com',
-      github: 'https://github.com',
-      linkedin: 'https://bd.linkedin.com/company',
-    },
-    delay: '0.6',
-  },
-  {
-    name: 'Brooklyn Simmons',
-    location: 'Palestine, State of',
-    image: '/images/ns-avatar-5.png',
-    social: {
-      facebook: 'https://www.facebook.com/',
-      dribble: 'https://dribbble.com',
-      github: 'https://github.com',
-      linkedin: 'https://bd.linkedin.com/company',
-    },
-    delay: '0.7',
   },
 ];
 
-const Team = () => {
+const Team = ({ members }: { members?: TeamMemberRow[] }) => {
+  const displayMembers =
+    members && members.length > 0
+      ? members.map((m) => ({
+          name: m.name,
+          role: m.role,
+          location: m.location,
+          image: m.avatar_url,
+          social: {
+            facebook: m.social_links?.facebook,
+            dribble: m.social_links?.dribbble,
+            github: m.social_links?.github,
+            linkedin: m.social_links?.linkedin,
+          },
+        }))
+      : fallbackTeamMembers;
+
   return (
     <section className="bg-background-3 dark:bg-background-7 py-[100px] lg:py-[150px] xl:py-[200px]">
       <div className="main-container">
@@ -79,19 +58,19 @@ const Team = () => {
           </div>
           {/* team members  */}
           <div className="mb-14 grid grid-cols-1 items-center justify-center gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {teamMembers.map((member, index) => (
-              <RevealAnimation key={member.name} delay={0.4 + index * 0.1}>
+            {displayMembers.map((member, index) => (
+              <RevealAnimation key={member.name} delay={0.2 + index * 0.08}>
                 <div className="mx-auto h-[312px] w-[298px] space-y-[34px]">
                   {/* team member image */}
                   <figure className="mx-auto flex size-[156px] items-center justify-center overflow-hidden rounded-full bg-[#d5dbe3]">
                     <Image
                       src={member.image}
                       className="size-full object-cover"
-                      alt={`${member.name} profile img`}
+                      alt={`${member.name} portrait`}
                       loading="lazy"
-                      width={100}
-                      height={100}
-                      quality={100}
+                      width={156}
+                      height={156}
+                      quality={90}
                     />
                   </figure>
 
@@ -99,7 +78,8 @@ const Team = () => {
                   <div className="space-y-[27px]">
                     <div className="text-center">
                       <h3 className="text-heading-5">{member.name}</h3>
-                      <p className="text-tagline-2">{member.location}</p>
+                      <p className="text-tagline-2 font-medium text-primary-600 dark:text-primary-400">{member.role}</p>
+                      <p className="text-tagline-3 text-secondary/60 dark:text-accent/60">{member.location}</p>
                     </div>
 
                     {/* social links */}

@@ -1,3 +1,4 @@
+import type { AboutMissionContent } from '@/lib/data/types';
 import authorAvatarBgImg from '@public/images/ns-author-avatar-bg.png';
 import avatar1Img from '@public/images/ns-avatar-1.png';
 import avatar2Img from '@public/images/ns-avatar-2.png';
@@ -6,24 +7,37 @@ import avatar7Img from '@public/images/ns-avatar-7.png';
 import Image from 'next/image';
 import RevealAnimation from '../animation/RevealAnimation';
 
-const OurMission = () => {
+const OurMission = ({ data }: { data?: AboutMissionContent | null }) => {
+  const badge = data?.badge || 'Our Mission';
+  const heading = data?.heading || 'To help teams work and grow with reliable digital infrastructure.';
+  const description =
+    data?.description ||
+    'We turn fragmented tech stacks and untracked ad spend into accountable growth systems—unifying custom engineering, Server-Side Tracking, and dedicated campaign management.';
+  const taskCard = data?.task_card ?? {
+    title: 'Sprint Delivery & QA',
+    person_name: 'Arifur Rahman',
+    person_role: 'Head of Engineering',
+    avatar_url: '',
+    time_label: 'Updated today',
+  };
+  const progressTitle = data?.progress_card?.title || '7 / 15 / 30-Day Growth Tracking';
+  const highlightTitle = data?.highlight_card?.title || 'Key Account Management';
+  const highlightSubtitle = data?.highlight_card?.subtitle || 'Dedicated Growth Desk';
+
   return (
     <section className="relative pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]">
       <div className="main-container">
         <div className="flex flex-wrap items-center gap-8 lg:flex-nowrap lg:gap-4 xl:gap-8">
           <div className="w-full lg:w-1/2">
             <RevealAnimation delay={0.1}>
-              <span className="badge badge-cyan mb-5"> Our Mission </span>
+              <span className="badge badge-cyan mb-5">{badge}</span>
             </RevealAnimation>
             <div className="space-y-3 md:max-w-[540px]">
               <RevealAnimation delay={0.2}>
-                <h2>To help teams work and grow with smart, secure software.</h2>
+                <h2>{heading}</h2>
               </RevealAnimation>
               <RevealAnimation delay={0.3}>
-                <p>
-                  We help companies turn messy workflows into manageable systems—one dashboard, one automation, one
-                  insight at a time.
-                </p>
+                <p>{description}</p>
               </RevealAnimation>
             </div>
           </div>
@@ -31,23 +45,20 @@ const OurMission = () => {
             <div className="bg-background-2 dark:bg-background-5 w-full max-w-[650px] rounded-[20px] p-5 md:p-8 lg:w-1/2 xl:p-[50px]">
               <div className="flex flex-wrap gap-4 sm:flex-nowrap sm:gap-2.5">
                 <div className="dark:bg-background-8 w-full rounded-2xl bg-white p-6 sm:w-[55%]">
-                  <h5 className="mb-4">
-                    Task <br className="hidden lg:block" />
-                    management
-                  </h5>
+                  <h5 className="mb-4">{taskCard.title}</h5>
                   <div className="mb-7 flex items-center gap-4">
                     <figure className="relative inline-block size-14 overflow-hidden rounded-full bg-linear-[135deg,#ffffff_0%,#a585ff_100%] ring-4 ring-white">
-                      <Image src={avatar7Img} alt="avatar" className="max-w-full" />
+                      <Image src={taskCard.avatar_url || avatar7Img} alt={taskCard.person_name} width={56} height={56} className="max-w-full object-cover" />
                       <Image src={authorAvatarBgImg} alt="avatar" className="absolute top-0 left-0 -z-10" />
                     </figure>
                     <div>
-                      <h5 className="text-secondary dark:text-accent">Curious george</h5>
-                      <p className="text-secondary/60 dark:text-accent/60">UI UX designer</p>
+                      <h5 className="text-secondary dark:text-accent">{taskCard.person_name}</h5>
+                      <p className="text-secondary/60 dark:text-accent/60">{taskCard.person_role}</p>
                     </div>
                   </div>
                   <div className="bg-secondary/10 dark:bg-accent/10 mb-7 h-[1px] w-full" />
                   <div className="flex items-center justify-between">
-                    <p className="text-secondary/60 dark:text-accent/60 text-tagline-2 font-medium">1 days Ago</p>
+                    <p className="text-secondary/60 dark:text-accent/60 text-tagline-2 font-medium">{taskCard.time_label}</p>
                     <svg width={18} height={16} viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path
                         d="M9.34462 13.401L13.2849 15.8974C13.7886 16.2165 14.4139 15.7419 14.2644 15.154L13.126 10.6756C13.0939 10.5509 13.0977 10.4197 13.137 10.297C13.1762 10.1743 13.2492 10.0652 13.3477 9.98222L16.8811 7.04132C17.3453 6.6549 17.1057 5.88439 16.5092 5.84567L11.8949 5.5462C11.7706 5.53732 11.6514 5.49332 11.5511 5.41931C11.4509 5.34531 11.3737 5.24435 11.3286 5.12819L9.60765 0.794357C9.56087 0.671064 9.47769 0.564919 9.36915 0.490017C9.26062 0.415115 9.13187 0.375 9 0.375C8.86813 0.375 8.73938 0.415115 8.63085 0.490017C8.52232 0.564919 8.43914 0.671064 8.39236 0.794357L6.6714 5.12819C6.6263 5.24435 6.54914 5.34531 6.4489 5.41931C6.34865 5.49332 6.22944 5.53732 6.10515 5.5462L1.49078 5.84567C0.894294 5.88439 0.654664 6.6549 1.11894 7.04132L4.65232 9.98222C4.75079 10.0652 4.82383 10.1743 4.86305 10.297C4.90226 10.4197 4.90606 10.5509 4.874 10.6756L3.81824 14.8288C3.63889 15.5343 4.38929 16.1038 4.99369 15.7209L8.65539 13.401C8.75837 13.3354 8.87792 13.3006 9 13.3006C9.12208 13.3006 9.24163 13.3354 9.34462 13.401Z"
@@ -58,7 +69,7 @@ const OurMission = () => {
                   </div>
                 </div>
                 <div className="dark:bg-background-8 w-full rounded-2xl bg-white p-6 sm:w-[45%]">
-                  <h5 className="mb-4">Progress Tracking</h5>
+                  <h5 className="mb-4">{progressTitle}</h5>
                   <div className="relative flex w-fit items-center justify-center">
                     <svg
                       className="animate-pulse"
@@ -137,8 +148,8 @@ const OurMission = () => {
                   />
                 </div>
                 <div>
-                  <h5 className="text-accent mb-1">Mischievous</h5>
-                  <p className="text-accent/60">UI UX designer</p>
+                  <h5 className="text-accent mb-1">{highlightTitle}</h5>
+                  <p className="text-accent/60">{highlightSubtitle}</p>
                 </div>
               </div>
             </div>

@@ -2,7 +2,8 @@
 
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import LinkButton from '@/components/ui/button/LinkButton';
-import reviews from '@/data/json/testimonials/testimonials.json';
+import fallbackReviews from '@/data/json/testimonials/testimonials.json';
+import type { ClientReviewRow } from '@/lib/data/types';
 import gradient9 from '@public/images/ns-img-501.png';
 import Image from 'next/image';
 import 'swiper/css';
@@ -26,7 +27,18 @@ type Review = {
   position?: string;
 };
 
-const Reviews = () => {
+const Reviews = ({ reviews: propReviews }: { reviews?: ClientReviewRow[] }) => {
+  const displayReviews: Review[] =
+    propReviews && propReviews.length > 0
+      ? propReviews.map((r) => ({
+          id: r.id,
+          name: r.name,
+          quote: r.quote,
+          avatar: r.avatar_url,
+          position: r.company ? `${r.position}, ${r.company}` : r.position,
+        }))
+      : (fallbackReviews as Review[]);
+
   return (
     <section className="py-16 md:py-[90px] lg:py-[100px]">
       <div className="main-container">
@@ -40,8 +52,7 @@ const Reviews = () => {
             </RevealAnimation>
             <RevealAnimation delay={0.2}>
               <p className="mx-auto max-w-[472px] md:w-full">
-                &quot;Nextsaas delivered our entire platform ahead of schedule—flawless execution and real
-                partnership.&quot;
+                Verified feedback from founders and operators scaling their products and campaigns with Source 365.
               </p>
             </RevealAnimation>
           </div>
@@ -64,7 +75,7 @@ const Reviews = () => {
                 scrollbar={false}
                 className="swiper reviews-swiper">
                 <div className="swiper-wrapper">
-                  {reviews.map((review: Review, i: number) => {
+                  {displayReviews.map((review: Review, i: number) => {
                     const figureBg = pickGradient(i);
 
                     return (

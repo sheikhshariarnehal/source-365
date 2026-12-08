@@ -1,3 +1,4 @@
+import type { AboutWhyChooseContent } from '@/lib/data/types';
 import profitChartImg from '@public/images/ns-img-240.png';
 import circleImg from '@public/images/ns-img-352.png';
 import aboutDecentralization2Img from '@public/images/ns-img-7.svg';
@@ -6,34 +7,37 @@ import aboutDecentralizationDark2Img from '@public/images/ns-img-dark-5.svg';
 import Image from 'next/image';
 import RevealAnimation from '../animation/RevealAnimation';
 
-const featureList = [
-  { id: 1, icon: 'ns-shape-8', label: 'Analyze your data' },
-  { id: 2, icon: 'ns-shape-9', label: 'Collaborate securely' },
-  { id: 3, icon: 'ns-shape-12', label: 'Embedded analytics' },
-  { id: 4, icon: 'ns-shape-21', label: 'Easy & intuitive' },
+const defaultFeatureList = [
+  { id: 1, icon: 'ns-shape-8', label: 'Precision Server-Side Tracking' },
+  { id: 2, icon: 'ns-shape-9', label: 'Dedicated Key Account Manager' },
+  { id: 3, icon: 'ns-shape-12', label: 'Custom Next.js, MERN & WooCommerce' },
+  { id: 4, icon: 'ns-shape-21', label: '7, 15 & 30-Day Performance Reports' },
 ];
 
-const WhyChooseUs = () => {
+const WhyChooseUs = ({ data }: { data?: AboutWhyChooseContent | null }) => {
+  const badge = data?.badge || 'Why Choose Source 365';
+  const heading = data?.heading || 'One accountable partner from engineering to scale.';
+  const description =
+    data?.description ||
+    'Instead of managing disconnected freelance developers, designers, and media buyers, get a unified engineering and growth squad focused on revenue metrics.';
+  const featureList =
+    data?.features && data.features.length > 0
+      ? data.features.map((f, idx) => ({ id: idx + 1, ...f }))
+      : defaultFeatureList;
+
   return (
     <section className="overflow-hidden pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]">
       <div className="main-container">
         <div className="flex flex-col items-center justify-between gap-x-12 gap-y-10 md:flex-row">
           <div>
             <RevealAnimation delay={0.1}>
-              <span className="badge badge-cyan mb-5">Reasons to select us</span>
+              <span className="badge badge-cyan mb-5">{badge}</span>
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
-              <h2 className="mb-3">
-                A highly effective
-                <br className="hidden lg:block" />
-                unified platform
-              </h2>
+              <h2 className="mb-3">{heading}</h2>
             </RevealAnimation>
             <RevealAnimation delay={0.4}>
-              <p className="lg:max-w-[536px]">
-                Until recently, the prevailing view assumed lorem ipsum was born as a nonsense text nothing Before &amp;
-                After magazine.
-              </p>
+              <p className="lg:max-w-[536px]">{description}</p>
             </RevealAnimation>
             <ul className="mt-10 sm:space-y-2 md:mt-14">
               {featureList.map((item, idx) => (

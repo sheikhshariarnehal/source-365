@@ -13,6 +13,7 @@ interface TestimonialProps {
   gradientClassName?: string;
   cardClassName?: string;
   showBadge?: boolean;
+  stories?: PartnerVideoTestimonial[];
 }
 
 const TopographicBackdrop = () => (
@@ -245,8 +246,10 @@ const Testimonial = ({
   bgClassName = 'bg-white dark:bg-black',
   cardClassName,
   showBadge = false,
+  stories,
 }: TestimonialProps = {}) => {
-  const [activeVideoId, setActiveVideoId] = useState<number | null>(partnerVideoTestimonials[0]?.id ?? null);
+  const storyItems = stories && stories.length > 0 ? stories : partnerVideoTestimonials;
+  const [activeVideoId, setActiveVideoId] = useState<number | null>(storyItems[0]?.id ?? null);
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const [activeSlide, setActiveSlide] = useState<number>(0);
   const [stopCount, setStopCount] = useState<number>(2);
@@ -374,7 +377,7 @@ const Testimonial = ({
             ref={trackRef}
             onScroll={handleTrackScroll}
             className="scroll-bar relative -mx-2 -mt-2 -mb-6 flex gap-5 lg:gap-6 overflow-x-auto snap-x snap-proximity lg:snap-none px-2 pt-2 pb-10">
-            {partnerVideoTestimonials.map((item) => (
+            {storyItems.map((item) => (
               <PartnerVideoCard
                 key={item.id}
                 item={item}

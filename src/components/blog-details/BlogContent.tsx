@@ -1,4 +1,3 @@
-import matter from 'gray-matter';
 import Image, { StaticImageData } from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import rehypeSlug from 'rehype-slug';
@@ -6,7 +5,22 @@ import RevealAnimation from '../animation/RevealAnimation';
 import Comment from './Comment';
 import ShareLink from './ShareLink';
 
-const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
+interface BlogContentInput {
+  content: string;
+  contentHtml?: string;
+  data: {
+    title?: string;
+    author?: string;
+    authorImage?: string | StaticImageData;
+    publishDate?: string;
+    readTime?: string;
+    thumbnail?: string | StaticImageData;
+  };
+}
+
+const BlogContent = ({ blog }: { blog: BlogContentInput }) => {
+  const safeHtml = blog.contentHtml || null;
+
   return (
     <section className="pt-32 pb-14 sm:pt-36 md:pt-42 md:pb-16 lg:pb-[88px] xl:pt-[180px] xl:pb-[200px]">
       <div className="main-container">
@@ -18,9 +32,9 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
             <RevealAnimation delay={0.2}>
               <figure className="size-12 overflow-hidden rounded-full bg-[#ECEAED]">
                 <Image
-                  src={blog.data.authorImage as string | StaticImageData}
+                  src={(blog.data.authorImage as string | StaticImageData) || '/images/ns-avatar-1.png'}
                   className="object-cover object-center"
-                  alt="Esther Howard's avatar"
+                  alt={blog.data.author || 'Author avatar'}
                   width={48}
                   height={48}
                   loading="lazy"
@@ -35,7 +49,7 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
                 <time
                   dateTime={blog.data.publishDate}
                   className="text-tagline-2 text-secondary/60 dark:text-accent/60 flex items-center gap-2 font-normal">
-                  {blog.data.publishDate} <span>•</span> {blog.data.readTime}
+                  {blog.data.publishDate} <span>&bull;</span> {blog.data.readTime}
                 </time>
               </RevealAnimation>
             </div>
@@ -44,22 +58,24 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
         <RevealAnimation delay={0.4}>
           <figure className="my-10 max-w-full overflow-hidden rounded-lg md:my-[70px] md:rounded-4xl">
             <Image
-              src={blog.data.thumbnail as string | StaticImageData}
+              src={(blog.data.thumbnail as string | StaticImageData) || '/images/portfolio/growth-scaleup.png'}
               className="h-full w-full object-cover object-center"
-              alt="blog-details-cover"
+              alt={blog.data.title || 'Article cover'}
               width={1200}
               height={700}
             />
           </figure>
         </RevealAnimation>
-        {/* Blog details-body */}
 
         <RevealAnimation delay={0.5}>
-          <article className="details-body">
-            <ReactMarkdown rehypePlugins={[[rehypeSlug]]}>{blog.content}</ReactMarkdown>
-          </article>
+          {safeHtml ? (
+            <article className="details-body" dangerouslySetInnerHTML={{ __html: safeHtml }} />
+          ) : (
+            <article className="details-body">
+              <ReactMarkdown rehypePlugins={[[rehypeSlug]]}>{blog.content}</ReactMarkdown>
+            </article>
+          )}
         </RevealAnimation>
-        {/* details-footer */}
         <ShareLink />
         <Comment />
       </div>

@@ -3,24 +3,27 @@
 import PortfolioStackDeck from '@/components/portfolio/PortfolioStackDeck';
 import {
   PortfolioCategoryId,
+  PortfolioProject,
   getFeaturedPortfolioProjects,
   portfolioCategories,
-  portfolioProjects,
+  portfolioProjects as fallbackProjects,
 } from '@/data/portfolio-data';
 import { ButtonWithIcon } from '@/components/ui/button/ButtonWithIcon';
 import { cn } from '@/utils/cn';
 import { useMemo, useState } from 'react';
 import RevealAnimation from '../animation/RevealAnimation';
 
-const PortfolioSection = () => {
+const PortfolioSection = ({ projects }: { projects?: PortfolioProject[] }) => {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategoryId>('all');
+  const allProjects = projects && projects.length > 0 ? projects : fallbackProjects;
 
   const stackedProjects = useMemo(() => {
     if (activeCategory === 'all') {
-      return getFeaturedPortfolioProjects(5);
+      const featured = allProjects.filter((p) => p.featured);
+      return (featured.length > 0 ? featured : projects ? allProjects : getFeaturedPortfolioProjects(5)).slice(0, 5);
     }
-    return portfolioProjects.filter((p) => p.category === activeCategory).slice(0, 5);
-  }, [activeCategory]);
+    return allProjects.filter((p) => p.category === activeCategory).slice(0, 5);
+  }, [activeCategory, allProjects, projects]);
 
   const browseHref = activeCategory === 'all' ? '/portfolio' : `/portfolio?category=${activeCategory}`;
 
@@ -70,10 +73,10 @@ const PortfolioSection = () => {
         <PortfolioStackDeck
           projects={stackedProjects}
           closingCta={{
-            heading: `Explore all ${portfolioProjects.length} projects across our full service suite.`,
+            heading: `Explore all ${allProjects.length} projects across our full service suite.`,
             description:
               'Step into the complete Source 365 portfolio filtered by Web stack, B2B Growth Program, mobile engineering, and brand design—or start scoping your own.',
-            primaryLabel: `Explore All ${portfolioProjects.length} Projects`,
+            primaryLabel: `Explore All ${allProjects.length} Projects`,
             primaryHref: '/portfolio',
             secondaryLabel: 'Start a Project',
             secondaryHref: '/contact-us',

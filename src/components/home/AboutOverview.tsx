@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import type { HomeOverviewContent } from '@/lib/data/types';
 import RevealAnimation from '../animation/RevealAnimation';
 import { ButtonWithIcon } from '../ui/button/ButtonWithIcon';
 
@@ -12,7 +13,7 @@ interface StatItem {
   sublabel?: string;
 }
 
-const statsData: StatItem[] = [
+const defaultStatsData: StatItem[] = [
   {
     id: 1,
     value: '65',
@@ -36,7 +37,24 @@ const statsData: StatItem[] = [
   },
 ];
 
-const AboutOverview = () => {
+const AboutOverview = ({ data }: { data?: HomeOverviewContent | null }) => {
+  const heading = data?.heading || 'From vision to reality — we build what your business needs to grow';
+  const description =
+    data?.description ||
+    'We combine strategic engineering, human-centered design, and performance-driven marketing to turn ambitious ideas into scalable market realities.';
+  const ctaLabel = data?.cta_label || 'Explore our story';
+  const ctaHref = data?.cta_href || '/about';
+  const photoUrl = data?.photo_url || '/images/home-page-1/partner-meeting.jpg';
+  const trustpilot = data?.trustpilot ?? {
+    rating: '4.5',
+    out_of: '5.0',
+    qualifier: 'Based on verified reviews',
+  };
+  const statsData: StatItem[] =
+    data?.stats && data.stats.length > 0
+      ? data.stats.map((s, idx) => ({ id: idx + 1, ...s }))
+      : defaultStatsData;
+
   return (
     <RevealAnimation delay={0.1}>
       <section
@@ -48,20 +66,20 @@ const AboutOverview = () => {
             <div className="lg:col-span-7">
               <RevealAnimation delay={0.2}>
                 <h2 className="text-secondary dark:text-accent font-medium max-w-[620px] text-balance">
-                  From vision to reality — we build what your business needs to grow
+                  {heading}
                 </h2>
               </RevealAnimation>
             </div>
             <div className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-start">
               <RevealAnimation delay={0.3}>
                 <p className="max-w-[480px] text-secondary/70 dark:text-accent/70 leading-relaxed text-left">
-                  We combine strategic engineering, human-centered design, and performance-driven marketing to turn ambitious ideas into scalable market realities.
+                  {description}
                 </p>
               </RevealAnimation>
               <RevealAnimation delay={0.4}>
                 <ButtonWithIcon
-                  href="/about"
-                  label="Explore our story"
+                  href={ctaHref}
+                  label={ctaLabel}
                   aria-label="Explore our story and company background"
                 />
               </RevealAnimation>
@@ -134,10 +152,10 @@ const AboutOverview = () => {
                   {/* Rating Label & Trust Qualifier */}
                   <div className="space-y-0.5">
                     <p className="text-secondary dark:text-accent text-sm font-semibold tracking-tight tabular-nums">
-                      Rated 4.5 / 5.0
+                      Rated {trustpilot.rating} / {trustpilot.out_of}
                     </p>
                     <p className="text-secondary/65 dark:text-accent/65 text-xs">
-                      Based on verified reviews
+                      {trustpilot.qualifier}
                     </p>
                   </div>
                 </div>
@@ -149,7 +167,7 @@ const AboutOverview = () => {
               <RevealAnimation delay={0.4} className="h-full">
                 <div className="group relative w-full h-full min-h-[300px] sm:min-h-[360px] lg:min-h-[390px] rounded-[20px] overflow-hidden border border-stroke-1/60 dark:border-stroke-7/60">
                   <Image
-                    src="/images/home-page-1/partner-meeting.jpg"
+                    src={photoUrl}
                     alt="Source 365 executive strategy and client consultation session"
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

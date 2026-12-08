@@ -27,3 +27,25 @@ _Avoid_: Pixel tracking, client-side tracking, cookie tracker.
 **Business Solutions**:
 Commercial opportunities and digital asset services provided by Source 365, including Business Partnerships, Digital Product Sales, Subscriptions, and Currency Exchange.
 _Avoid_: Store, retail sales, marketplace.
+
+## Content & Operations
+
+**Consultation Inquiry**:
+A prospective client submission captured from the contact form and tracked through qualification in the admin inbox.
+_Avoid_: Ticket, message, contact log, support request.
+
+**Portfolio Project**:
+A client engagement displayed in the homepage showcase and portfolio walkthrough pages, structured around the four-step growth process.
+_Avoid_: Case, item, demo card, work entry.
+
+**Partner Story**:
+A vertical video testimonial featured in the homepage carousel with speaker attribution, captions, and highlight quotes.
+_Avoid_: Video clip, reel, promo video.
+
+**Client Review**:
+A written testimonial card displayed in the About page Customer Success section.
+_Avoid_: Feedback blurb, comment, rating card.
+
+**Partner Logo**:
+A client or partner brand mark displayed in the homepage hero marquee.
+_Avoid_: Sponsor badge, trust icon.

@@ -1,0 +1,236 @@
+import 'server-only';
+import DOMPurify from 'isomorphic-dompurify';
+import { cacheLife, cacheTag } from 'next/cache';
+import { CACHE_TAGS } from '@/lib/cache/tags';
+import { createPublicSupabaseClient } from '@/lib/supabase/public';
+import type {
+  AboutMissionContent,
+  AboutSuccessContent,
+  AboutVisionContent,
+  AboutWhyChooseContent,
+  BlogPostRow,
+  ClientReviewRow,
+  FaqCategoryWithItems,
+  HomeOverviewContent,
+  PartnerLogoRecord,
+  PartnerStoryRow,
+  PortfolioProjectRow,
+  SiteSettingsContent,
+  TeamMemberRow,
+  WhyUsMediaContent,
+} from './types';
+
+export async function getPartnerLogos(): Promise<PartnerLogoRecord[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.logos);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('partner_logos')
+    .select('*')
+    .eq('is_active', true)
+    .order('display_order', { ascending: true });
+
+  return (data as PartnerLogoRecord[]) ?? [];
+}
+
+export async function getPublishedPortfolioProjects(): Promise<PortfolioProjectRow[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.portfolio);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('portfolio_projects')
+    .select('*')
+    .eq('is_published', true)
+    .order('display_order', { ascending: true });
+
+  return (data as PortfolioProjectRow[]) ?? [];
+}
+
+export async function getFeaturedPortfolioProjects(limit = 6): Promise<PortfolioProjectRow[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.portfolio);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('portfolio_projects')
+    .select('*')
+    .eq('is_published', true)
+    .eq('featured_on_home', true)
+    .order('display_order', { ascending: true })
+    .limit(limit);
+
+  return (data as PortfolioProjectRow[]) ?? [];
+}
+
+export async function getPortfolioProjectBySlug(slug: string): Promise<PortfolioProjectRow | null> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.portfolio);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('portfolio_projects')
+    .select('*')
+    .eq('slug', slug)
+    .eq('is_published', true)
+    .maybeSingle();
+
+  return (data as PortfolioProjectRow) ?? null;
+}
+
+export async function getPublishedPartnerStories(): Promise<PartnerStoryRow[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.partnerStories);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('partner_stories')
+    .select('*')
+    .eq('is_published', true)
+    .order('display_order', { ascending: true });
+
+  return (data as PartnerStoryRow[]) ?? [];
+}
+
+export async function getPublishedClientReviews(): Promise<ClientReviewRow[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.clientReviews);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('client_reviews')
+    .select('*')
+    .eq('is_published', true)
+    .order('display_order', { ascending: true });
+
+  return (data as ClientReviewRow[]) ?? [];
+}
+
+export async function getPublishedBlogPosts(limit?: number): Promise<BlogPostRow[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.blogs);
+
+  const supabase = createPublicSupabaseClient();
+  let query = supabase
+    .from('blog_posts')
+    .select('*')
+    .eq('is_published', true)
+    .order('publish_date', { ascending: false });
+
+  if (limit) {
+    query = query.limit(limit);
+  }
+
+  const { data } = await query;
+  return (data as BlogPostRow[]) ?? [];
+}
+
+export async function getBlogPostBySlug(slug: string): Promise<BlogPostRow | null> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.blogs);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('blog_posts')
+    .select('*')
+    .eq('slug', slug)
+    .eq('is_published', true)
+    .maybeSingle();
+
+  if (!data) {
+    return null;
+  }
+  const row = data as BlogPostRow;
+  return {
+    ...row,
+    content_html: row.content_html ? DOMPurify.sanitize(row.content_html) : '',
+  };
+}
+
+export async function getPublishedTeamMembers(): Promise<TeamMemberRow[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.team);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('team_members')
+    .select('*')
+    .eq('is_published', true)
+    .order('display_order', { ascending: true });
+
+  return (data as TeamMemberRow[]) ?? [];
+}
+
+export async function getPublishedFaqs(): Promise<FaqCategoryWithItems[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.faqs);
+
+  const supabase = createPublicSupabaseClient();
+  const [{ data: categories }, { data: items }] = await Promise.all([
+    supabase
+      .from('faq_categories')
+      .select('*')
+      .eq('is_active', true)
+      .order('display_order', { ascending: true }),
+    supabase
+      .from('faq_items')
+      .select('*')
+      .eq('is_published', true)
+      .order('display_order', { ascending: true }),
+  ]);
+
+  const catList = (categories as Array<FaqCategoryWithItems>) ?? [];
+  const itemList = (items as FaqCategoryWithItems['items']) ?? [];
+
+  return catList.map((cat) => ({
+    ...cat,
+    items: itemList.filter((item) => item.category_id === cat.id),
+  }));
+}
+
+async function getSiteSectionRaw<T>(sectionKey: string, tag: string): Promise<T | null> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(tag);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('site_sections')
+    .select('content')
+    .eq('section_key', sectionKey)
+    .maybeSingle();
+
+  return (data?.content as T) ?? null;
+}
+
+export const getHomeOverviewSection = () =>
+  getSiteSectionRaw<HomeOverviewContent>('home_overview', CACHE_TAGS.homeOverview);
+
+export const getWhyUsMediaSection = () =>
+  getSiteSectionRaw<WhyUsMediaContent>('home_why_us_media', CACHE_TAGS.whyUsMedia);
+
+export const getAboutVisionSection = () =>
+  getSiteSectionRaw<AboutVisionContent>('about_vision', CACHE_TAGS.aboutSections);
+
+export const getAboutMissionSection = () =>
+  getSiteSectionRaw<AboutMissionContent>('about_mission', CACHE_TAGS.aboutSections);
+
+export const getAboutSuccessSection = () =>
+  getSiteSectionRaw<AboutSuccessContent>('about_success', CACHE_TAGS.aboutSections);
+
+export const getAboutWhyChooseSection = () =>
+  getSiteSectionRaw<AboutWhyChooseContent>('about_why_choose', CACHE_TAGS.aboutSections);
+
+export const getSiteSettings = () =>
+  getSiteSectionRaw<SiteSettingsContent>('site_settings', CACHE_TAGS.settings);

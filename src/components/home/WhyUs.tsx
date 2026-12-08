@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import type { WhyUsMediaContent } from '@/lib/data/types';
 import RevealAnimation from '../animation/RevealAnimation';
 import LinkButton from '../ui/button/LinkButton';
 
@@ -57,9 +58,39 @@ const featureItems: FeatureItem[] = [
   },
 ];
 
-const WhyUs = () => {
+const WhyUs = ({ media }: { media?: WhyUsMediaContent | null }) => {
   const leftFeatures = featureItems.filter((item) => item.side === 'left');
   const rightFeatures = featureItems.filter((item) => item.side === 'right');
+  const mediaType = media?.media_type === 'video' && media?.media_url ? 'video' : 'image';
+  const mediaUrl = media?.media_url || '/images/ns-img-293.png';
+  const posterUrl = media?.poster_url || '/images/ns-img-293.png';
+  const altText = media?.alt_text || 'Source 365 performance dashboard';
+
+  const renderShowcaseMedia = (figureClass: string) => (
+    <figure className={figureClass}>
+      {mediaType === 'video' ? (
+        <video
+          src={mediaUrl}
+          poster={posterUrl}
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          aria-label={altText}
+          className="rounded-2xl object-cover w-full h-auto"
+        />
+      ) : (
+        <Image
+          src={mediaUrl}
+          alt={altText}
+          className="rounded-2xl object-cover w-full h-auto"
+          width={480}
+          height={400}
+        />
+      )}
+    </figure>
+  );
 
   return (
     <RevealAnimation delay={0.1}>
@@ -118,15 +149,9 @@ const WhyUs = () => {
                 </div>
 
                 <RevealAnimation delay={0.4} offset={100}>
-                  <figure className="rounded-2xl max-w-[380px] xl:max-w-[460px] shadow-2xl overflow-hidden shrink-0 border border-white/10">
-                    <Image
-                      src="/images/ns-img-293.png"
-                      alt="Source 365 performance dashboard"
-                      className="rounded-2xl object-cover w-full h-auto"
-                      width={480}
-                      height={400}
-                    />
-                  </figure>
+                  {renderShowcaseMedia(
+                    'rounded-2xl max-w-[380px] xl:max-w-[460px] shadow-2xl overflow-hidden shrink-0 border border-white/10',
+                  )}
                 </RevealAnimation>
 
                 <div className="w-full max-w-[300px] xl:max-w-[320px] space-y-8">
@@ -150,15 +175,9 @@ const WhyUs = () => {
               <div className="flex flex-col lg:hidden space-y-8 sm:space-y-10">
                 {/* Visual Graphic */}
                 <RevealAnimation delay={0.3} offset={50}>
-                  <figure className="w-full max-w-sm sm:max-w-md mx-auto rounded-2xl shadow-2xl overflow-hidden border border-white/10">
-                    <Image
-                      src="/images/ns-img-293.png"
-                      alt="Source 365 performance dashboard"
-                      className="w-full h-auto rounded-2xl object-cover"
-                      width={480}
-                      height={400}
-                    />
-                  </figure>
+                  {renderShowcaseMedia(
+                    'w-full max-w-sm sm:max-w-md mx-auto rounded-2xl shadow-2xl overflow-hidden border border-white/10',
+                  )}
                 </RevealAnimation>
 
                 {/* 6 Features in responsive 1-col (mobile) / 2-col (tablet) grid */}

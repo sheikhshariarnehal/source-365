@@ -8,7 +8,7 @@ import {
   getFeaturedPortfolioProjects,
   parsePortfolioQuery,
   portfolioCategories,
-  portfolioProjects,
+  portfolioProjects as fallbackPortfolioProjects,
   webStackFilters,
 } from '@/data/portfolio-data';
 import { cn } from '@/utils/cn';
@@ -21,7 +21,8 @@ import RevealAnimation from '../animation/RevealAnimation';
 
 const MAX_STACK_ITEMS = 6;
 
-export default function PortfolioView() {
+export default function PortfolioView({ projects: propProjects }: { projects?: PortfolioProject[] }) {
+  const portfolioProjects = propProjects && propProjects.length > 0 ? propProjects : fallbackPortfolioProjects;
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialQuery = parsePortfolioQuery(searchParams.get('category'), searchParams.get('stack'));
@@ -46,11 +47,12 @@ export default function PortfolioView() {
       }
       return true;
     });
-  }, [activeCategory, activeWebStack]);
+  }, [activeCategory, activeWebStack, portfolioProjects]);
 
   const { stackedProjects, archiveProjects } = useMemo(() => {
     if (activeCategory === 'all') {
-      const flagship = getFeaturedPortfolioProjects(MAX_STACK_ITEMS);
+      const dbFeatured = portfolioProjects.filter((p) => p.featured).slice(0, MAX_STACK_ITEMS);
+      const flagship = dbFeatured.length > 0 ? dbFeatured : getFeaturedPortfolioProjects(MAX_STACK_ITEMS);
       const flagshipSlugs = new Set(flagship.map((p) => p.slug));
       const rest = portfolioProjects.filter((p) => !flagshipSlugs.has(p.slug));
       return { stackedProjects: flagship, archiveProjects: rest };
@@ -59,7 +61,7 @@ export default function PortfolioView() {
     const stacked = filteredProjects.slice(0, MAX_STACK_ITEMS);
     const rest = filteredProjects.slice(MAX_STACK_ITEMS);
     return { stackedProjects: stacked, archiveProjects: rest };
-  }, [activeCategory, filteredProjects]);
+  }, [activeCategory, filteredProjects, portfolioProjects]);
 
   const syncUrl = (nextCategory: PortfolioCategoryId, nextStack: WebStackId) => {
     startTransition(() => {

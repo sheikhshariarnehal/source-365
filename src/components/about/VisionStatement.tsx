@@ -1,44 +1,49 @@
-import vision1Img from '@public/images/ns-img-353.png';
-import vision2Img from '@public/images/ns-img-354.png';
-import vision3Img from '@public/images/ns-img-355.png';
+import type { AboutVisionContent } from '@/lib/data/types';
 import Image from 'next/image';
 import RevealAnimation from '../animation/RevealAnimation';
 
-const VisionStatement = () => {
+const VisionStatement = ({ data }: { data?: AboutVisionContent | null }) => {
+  const badge = data?.badge || 'About Source 365';
+  const heading = data?.heading || 'We are building extraordinary digital experiences.';
+  const description =
+    data?.description ||
+    'Source 365 is a full-spectrum digital solutions agency offering end-to-end IT Services, Business Scale-UP Growth Programs, and strategic Business Solutions for modern brands.';
+  const [img1, img2, img3] = data?.gallery_images ?? [
+    '/images/ns-img-353.png',
+    '/images/ns-img-354.png',
+    '/images/ns-img-355.png',
+  ];
+
   return (
     <section className="pt-32 pb-14 sm:pt-36 md:pt-42 md:pb-16 lg:pb-[88px] xl:pt-[180px] xl:pb-[100px]">
       <div className="main-container space-y-14 md:space-y-[70px]">
         <div className="mx-auto max-w-[780px] space-y-3 text-center">
           <RevealAnimation delay={0.2}>
-            <span className="badge badge-cyan mb-5">About Source 365</span>
+            <span className="badge badge-cyan mb-5">{badge}</span>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
-            <h1 className="text-heading-2 font-medium text-secondary dark:text-accent">
-              We are building extraordinary digital experiences.
-            </h1>
+            <h1 className="text-heading-2 font-medium text-secondary dark:text-accent">{heading}</h1>
           </RevealAnimation>
           <RevealAnimation delay={0.4}>
-            <p className="text-secondary/70 dark:text-accent/70 text-base leading-relaxed">
-              Source 365 is a full-spectrum digital solutions platform offering end-to-end IT services, marketing acceleration, and strategic business opportunities. Our mission is to help individuals, entrepreneurs, and modern businesses scale through proven technology, data-driven marketing, and dedicated growth partnerships.
-            </p>
+            <p className="text-secondary/70 dark:text-accent/70 text-base leading-relaxed">{description}</p>
           </RevealAnimation>
         </div>
         <article className="grid grid-cols-12 justify-center gap-x-8 gap-y-8">
           <div className="col-span-12 space-y-8 md:col-span-6">
             <RevealAnimation delay={0.5} instant>
               <figure className="max-w-[630px] overflow-hidden rounded-[20px]">
-                <Image src={vision1Img} alt="vision-1" className="h-auto w-full" />
+                <Image src={img1} alt="Source 365 collaboration" width={630} height={324} className="h-auto w-full object-cover" />
               </figure>
             </RevealAnimation>
             <RevealAnimation delay={0.6} instant>
               <figure className="max-w-[630px] overflow-hidden rounded-[20px]">
-                <Image src={vision2Img} alt="vision-2" className="h-auto w-full" />
+                <Image src={img2} alt="Source 365 engineering workflow" width={630} height={324} className="h-auto w-full object-cover" />
               </figure>
             </RevealAnimation>
           </div>
           <RevealAnimation delay={0.7} instant>
             <figure className="col-span-12 max-w-[630px] overflow-hidden rounded-[20px] md:col-span-6">
-              <Image src={vision3Img} alt="vision-3" className="h-auto w-full" />
+              <Image src={img3} alt="Source 365 digital strategy" width={630} height={680} className="h-auto w-full object-cover" />
             </figure>
           </RevealAnimation>
         </article>
