@@ -1,7 +1,13 @@
 'use client';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ReactLenis, useLenis } from 'lenis/react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ReactNode, useEffect, useRef } from 'react';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface SmoothScrollingProps {
   children: ReactNode;
@@ -13,7 +19,9 @@ const SmoothScrollProvider = ({ children }: Readonly<SmoothScrollingProps>) => {
   const previousPathnameRef = useRef<string>(pathname);
   const isInitialRender = useRef(true);
 
-  const lenis = useLenis();
+  const lenis = useLenis(() => {
+    ScrollTrigger.update();
+  });
 
   useEffect(() => {
     // Only scroll to top if pathname actually changed (navigation), not on initial render or reload
@@ -21,9 +29,16 @@ const SmoothScrollProvider = ({ children }: Readonly<SmoothScrollingProps>) => {
       lenis?.scrollTo(0, { immediate: true });
     }
 
+    // Refresh ScrollTrigger measurements after navigation/hydration
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     // Update refs
     previousPathnameRef.current = pathname;
     isInitialRender.current = false;
+
+    return () => window.cancelAnimationFrame(rafId);
   }, [pathname, searchParams, lenis]);
 
   useEffect(() => {

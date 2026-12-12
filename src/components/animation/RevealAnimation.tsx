@@ -66,9 +66,11 @@ const RevealAnimation = ({
       // gsap.to() - animate TO the specified values
       animationProps = {
         opacity: 1,
-        filter: 'blur(0)',
+        filter: 'blur(0px)',
         duration: duration,
         delay: delay,
+        force3D: true,
+        clearProps: 'filter,willChange',
         ease: useSpring && spring ? spring : 'power2.out',
       };
 
@@ -80,9 +82,12 @@ const RevealAnimation = ({
       // gsap.from() - animate FROM the specified values to normal
       animationProps = {
         opacity: 0,
-        filter: 'blur(16px)',
+        filter: 'blur(8px)',
         duration: duration,
         delay: delay,
+        force3D: true,
+        willChange: 'transform, opacity, filter',
+        clearProps: 'filter,willChange',
         ease: useSpring && spring ? spring : 'power2.out',
       };
 
@@ -99,6 +104,8 @@ const RevealAnimation = ({
         start: start,
         end: end,
         scrub: false,
+        fastScrollEnd: true,
+        once: true,
       };
     }
 

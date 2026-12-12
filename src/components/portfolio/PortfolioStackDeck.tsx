@@ -50,6 +50,19 @@ export default function PortfolioStackDeck({ projects, closingCta, className }: 
       });
     };
 
+    let cachedHeights: number[] = [];
+
+    const syncLayoutMetrics = () => {
+      const isDesktop = desktopQuery.matches;
+      const baseTop = isDesktop ? DESKTOP_BASE_TOP : MOBILE_BASE_TOP;
+      const stepOffset = isDesktop ? DESKTOP_STEP_OFFSET : MOBILE_STEP_OFFSET;
+
+      cards.forEach((card, i) => {
+        card.style.top = `${baseTop + i * stepOffset}px`;
+      });
+      cachedHeights = cards.map((card) => Math.max(240, card.offsetHeight));
+    };
+
     const updateStackScale = () => {
       rafId = null;
       const isDesktop = desktopQuery.matches;
@@ -57,26 +70,21 @@ export default function PortfolioStackDeck({ projects, closingCta, className }: 
       const stepOffset = isDesktop ? DESKTOP_STEP_OFFSET : MOBILE_STEP_OFFSET;
       const scalePerLayer = isDesktop ? DESKTOP_SCALE_PER_LAYER : MOBILE_SCALE_PER_LAYER;
 
-      cards.forEach((card, i) => {
-        card.style.top = `${baseTop + i * stepOffset}px`;
-      });
-
       if (reducedMotionQuery.matches) {
         resetTransforms();
         return;
       }
 
       const rects = cards.map((card) => card.getBoundingClientRect());
-      const heights = cards.map((card) => Math.max(240, card.offsetHeight));
 
       cards.forEach((card, i) => {
         if (i === cards.length - 1) {
-          card.style.transform = 'scale(1)';
+          card.style.transform = 'scale3d(1, 1, 1)';
           return;
         }
 
         let coveredDepth = 0;
-        const travelWindow = heights[i];
+        const travelWindow = cachedHeights[i] || 320;
 
         for (let j = i + 1; j < cards.length; j++) {
           const pinTopJ = baseTop + j * stepOffset;
@@ -86,7 +94,8 @@ export default function PortfolioStackDeck({ projects, closingCta, className }: 
         }
 
         const scale = Math.max(MIN_SCALE, 1 - coveredDepth * scalePerLayer);
-        card.style.transform = `scale(${scale.toFixed(4)})`;
+        const s = scale.toFixed(4);
+        card.style.transform = `scale3d(${s}, ${s}, 1)`;
       });
     };
 
@@ -96,10 +105,16 @@ export default function PortfolioStackDeck({ projects, closingCta, className }: 
       }
     };
 
+    const handleResize = () => {
+      syncLayoutMetrics();
+      scheduleUpdate();
+    };
+
+    syncLayoutMetrics();
     scheduleUpdate();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate, { passive: true });
-    desktopQuery.addEventListener('change', scheduleUpdate);
+    window.addEventListener('resize', handleResize, { passive: true });
+    desktopQuery.addEventListener('change', handleResize);
     reducedMotionQuery.addEventListener('change', scheduleUpdate);
 
     return () => {
@@ -107,8 +122,8 @@ export default function PortfolioStackDeck({ projects, closingCta, className }: 
         window.cancelAnimationFrame(rafId);
       }
       window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-      desktopQuery.removeEventListener('change', scheduleUpdate);
+      window.removeEventListener('resize', handleResize);
+      desktopQuery.removeEventListener('change', handleResize);
       reducedMotionQuery.removeEventListener('change', scheduleUpdate);
       resetTransforms();
     };
