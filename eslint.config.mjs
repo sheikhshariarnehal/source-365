@@ -3,7 +3,7 @@ import typescriptParser from '@typescript-eslint/parser';
 
 export default [
   {
-    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts'],
+    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'dist/**', '.vinext/**', '.cloudflare/**', 'next-env.d.ts'],
   },
   {
     files: ['**/*.{js,jsx}'],

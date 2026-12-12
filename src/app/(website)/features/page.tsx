@@ -5,7 +5,7 @@ import CTA from '@/components/shared/cta/CTA';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import testimonials from '@/data/json/testimonials/testimonials.json';
 import Image from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 

@@ -1,7 +1,7 @@
 import testimonials from '@/data/json/testimonials/testimonials.json';
 import trustPilotLogo from '@public/images/icons/trustpilot-logo.svg';
 import Image from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 import RevealAnimation from '../animation/RevealAnimation';
 
 const Testimonial = () => {

@@ -1,5 +1,5 @@
 import 'server-only';
-import DOMPurify from 'isomorphic-dompurify';
+import { sanitizeHtml } from '@/lib/security/sanitizeHtml';
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_TAGS } from '@/lib/cache/tags';
 import { createPublicSupabaseClient } from '@/lib/supabase/public';
@@ -154,7 +154,7 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPostRow | nul
   const row = data as BlogPostRow;
   return {
     ...row,
-    content_html: row.content_html ? DOMPurify.sanitize(row.content_html) : '',
+    content_html: row.content_html ? sanitizeHtml(row.content_html) : '',
   };
 }
 

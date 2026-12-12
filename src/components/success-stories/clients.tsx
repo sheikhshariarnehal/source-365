@@ -11,7 +11,7 @@ import SpotifyLogo from '@public/images/icons/spotify-metal.svg';
 import SquarespaceLogo from '@public/images/icons/squarespace-metal.svg';
 import StripeLogo from '@public/images/icons/stripe-metal.svg';
 import Image, { StaticImageData } from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 import RevealAnimation from '../animation/RevealAnimation';
 
 interface ClientLogo {

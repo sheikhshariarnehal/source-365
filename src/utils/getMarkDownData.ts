@@ -1,11 +1,16 @@
 import matter from 'gray-matter';
-import fs from 'node:fs';
-import path from 'node:path';
+import markdownBundle from '@/data/markdown-bundle.json';
 
 interface MarkdownData {
   slug: string;
   content: string;
   [key: string]: unknown;
+}
+
+const bundle = markdownBundle as Record<string, Record<string, string>>;
+
+function normalizeFolder(folder: string): string {
+  return folder.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
 }
 
 const getMarkDownData = <T extends MarkdownData = MarkdownData>(
@@ -16,24 +21,23 @@ const getMarkDownData = <T extends MarkdownData = MarkdownData>(
   if (!sortBy) {
     sortBy = 'title';
   }
-  const files = fs.readdirSync(folder);
-  const markdownPosts = files.filter((file) => file.endsWith('.md'));
 
-  const postsData = markdownPosts
-    .map((file) => {
-      const filePath = path.join(folder, file);
+  const normalizedFolder = normalizeFolder(folder);
+  const folderEntries = bundle[normalizedFolder] ?? {};
+
+  const postsData = Object.entries(folderEntries)
+    .map(([slug, content]) => {
       try {
-        const content = fs.readFileSync(filePath, 'utf8');
         const data = matter(content);
         return {
           ...data.data,
-          slug: file.replace('.md', ''),
+          slug,
           content: data.content,
         } as T;
       } catch (error) {
         if (process.env.NODE_ENV === 'development') {
           // eslint-disable-next-line no-console
-          console.error(`Error parsing markdown file: ${filePath}`, error);
+          console.error(`Error parsing markdown file: ${normalizedFolder}/${slug}.md`, error);
         }
         return null;
       }

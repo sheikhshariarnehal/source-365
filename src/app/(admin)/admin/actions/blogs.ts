@@ -1,6 +1,6 @@
 'use server';
 
-import DOMPurify from 'isomorphic-dompurify';
+import { sanitizeHtml } from '@/lib/security/sanitizeHtml';
 import { revalidatePath, updateTag } from 'next/cache';
 import { z } from 'zod';
 import { CACHE_TAGS } from '@/lib/cache/tags';
@@ -24,7 +24,7 @@ const blogSchema = z.object({
 export async function saveBlogPost(input: z.infer<typeof blogSchema>) {
   const { supabase } = await requireAdminAction();
   const parsed = blogSchema.parse(input);
-  const cleanHtml = DOMPurify.sanitize(parsed.content_html);
+  const cleanHtml = sanitizeHtml(parsed.content_html);
 
   const payload = {
     slug: parsed.slug.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-'),

@@ -1,6 +1,6 @@
 import testimonials from '@/data/json/testimonials/testimonials.json';
 import Image from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 import RevealAnimation from '../animation/RevealAnimation';
 
 const TestimonialMarquee = () => {

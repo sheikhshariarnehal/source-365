@@ -8,6 +8,11 @@ import NextTopLoader from 'nextjs-toploader';
 import { CustomizerContextProvider } from './context/customizerContext';
 import { useModernizeTheme } from './theme/Theme';
 
+const ResolvedTopLoader =
+  typeof NextTopLoader === 'function'
+    ? NextTopLoader
+    : ((NextTopLoader as unknown as { default?: typeof NextTopLoader })?.default ?? null);
+
 function ThemedRoot({ children }: { children: React.ReactNode }) {
   const theme = useModernizeTheme();
 
@@ -22,7 +27,7 @@ function ThemedRoot({ children }: { children: React.ReactNode }) {
 export default function AdminProviders({ children }: { children: React.ReactNode }) {
   return (
     <AppRouterCacheProvider options={{ enableCssLayer: true }}>
-      <NextTopLoader color="#E11D48" showSpinner={false} />
+      {ResolvedTopLoader ? <ResolvedTopLoader color="#E11D48" showSpinner={false} /> : null}
       <CustomizerContextProvider>
         <ThemedRoot>{children}</ThemedRoot>
       </CustomizerContextProvider>

@@ -48,3 +48,6 @@ next-env.d.ts
 /*.png
 /*.zip
 
+/dist/
+.vinext/
+.cloudflare/
