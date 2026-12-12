@@ -2,6 +2,12 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    serverActions: {
+      // Custom Pages store full HTML documents (up to ~2 MB) via Server Actions.
+      bodySizeLimit: '3mb',
+    },
+  },
   turbopack: {
     resolveAlias: {
       '@': './src',

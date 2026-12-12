@@ -34,6 +34,7 @@ import {
 import AdminFeedbackSnackbar, { FeedbackState } from '@/components/admin/AdminFeedbackSnackbar';
 import ConfirmDeleteDialog from '@/components/admin/ConfirmDeleteDialog';
 import MediaUploader from '@/components/admin/MediaUploader';
+import CustomPagesTab from '@/components/admin/modules/custom-pages/CustomPagesTab';
 import { CustomFormLabel, CustomTextField } from '@/components/admin/modernize/forms/FormPrimitives';
 import DashboardCard from '@/components/admin/modernize/shared/DashboardCard';
 import PageContainer from '@/components/admin/modernize/shared/PageContainer';
@@ -42,6 +43,7 @@ import type {
   AboutSuccessContent,
   AboutVisionContent,
   AboutWhyChooseContent,
+  CustomPageSummary,
   HomeOverviewContent,
   PartnerLogoRecord,
   WhyUsMediaContent,
@@ -55,11 +57,12 @@ interface SiteContentClientProps {
   aboutMission: AboutMissionContent;
   aboutSuccess: AboutSuccessContent;
   aboutWhyChoose: AboutWhyChooseContent;
+  customPages: CustomPageSummary[];
 }
 
 export default function SiteContentClient(props: SiteContentClientProps) {
   const router = useRouter();
-  const [tab, setTab] = useState<'logos' | 'overview' | 'whyus' | 'about'>('logos');
+  const [tab, setTab] = useState<'logos' | 'overview' | 'whyus' | 'about' | 'custom-pages'>('logos');
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ open: false, message: '', severity: 'success' });
 
@@ -159,15 +162,16 @@ export default function SiteContentClient(props: SiteContentClientProps) {
   };
 
   return (
-    <PageContainer title="Site Content — Source 365 Admin" description="Manage Partner Logos, Stats, Media, and About sections">
+    <PageContainer title="Site Content — Source 365 Admin" description="Manage Partner Logos, Stats, Media, About sections, and Custom Pages">
       <DashboardCard
         title="Site Content Manager"
-        subtitle="Control dynamic Homepage sections and About Us content blocks">
+        subtitle="Control dynamic Homepage sections, About Us content blocks, and Custom HTML Pages">
         <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ mb: 3 }}>
           <Tab value="logos" label={`Partner Logos (${props.logos.length})`} />
           <Tab value="overview" label="Home Overview & Stats" />
           <Tab value="whyus" label="Why Source 365 Media" />
           <Tab value="about" label="About Page Sections" />
+          <Tab value="custom-pages" label={`Custom Pages (${props.customPages.length})`} />
         </Tabs>
 
         {tab === 'logos' ? (
@@ -623,6 +627,8 @@ export default function SiteContentClient(props: SiteContentClientProps) {
             </Box>
           </Stack>
         ) : null}
+
+        {tab === 'custom-pages' ? <CustomPagesTab pages={props.customPages} onFeedback={setFeedback} /> : null}
       </DashboardCard>
 
       {/* Logo Dialog */}

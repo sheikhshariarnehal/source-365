@@ -10,6 +10,7 @@ import type {
   AboutWhyChooseContent,
   BlogPostRow,
   ClientReviewRow,
+  CustomPageRow,
   FaqCategoryWithItems,
   HomeOverviewContent,
   PartnerLogoRecord,
@@ -234,3 +235,19 @@ export const getAboutWhyChooseSection = () =>
 
 export const getSiteSettings = () =>
   getSiteSectionRaw<SiteSettingsContent>('site_settings', CACHE_TAGS.settings);
+
+export async function getPublishedCustomPageBySlug(slug: string): Promise<CustomPageRow | null> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.customPages);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('custom_pages')
+    .select('*')
+    .eq('slug', slug)
+    .eq('is_published', true)
+    .maybeSingle();
+
+  return (data as CustomPageRow) ?? null;
+}

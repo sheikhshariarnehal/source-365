@@ -208,6 +208,22 @@ export interface AboutWhyChooseContent {
   chart_image_url: string;
 }
 
+export interface CustomPageRow {
+  id: string;
+  title: string;
+  slug: string;
+  html_content: string;
+  meta_title: string | null;
+  meta_description: string | null;
+  no_index: boolean;
+  is_published: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+/** Custom Page row without the (potentially large) HTML body, for admin listings. */
+export type CustomPageSummary = Omit<CustomPageRow, 'html_content'>;
+
 export interface SiteSettingsContent {
   office_address: string;
   email: string;

@@ -10,6 +10,8 @@
     "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
     "postinstall": "tsx folder-rename.ts --utb"
   },
   "dependencies": {

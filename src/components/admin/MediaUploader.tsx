@@ -10,14 +10,14 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import { IconLink, IconPhoto, IconUpload, IconVideo } from '@tabler/icons-react';
-import { createBrowserSupabaseClient } from '@/lib/supabase/client';
+import { StorageBucket, uploadPublicFile } from '@/lib/supabase/upload';
 import { CustomFormLabel, CustomTextField } from './modernize/forms/FormPrimitives';
 
 interface MediaUploaderProps {
   label: string;
   value: string;
   onChange: (url: string) => void;
-  bucket?: 'images' | 'videos';
+  bucket?: StorageBucket;
   folder?: string;
   helperText?: string;
 }
@@ -51,25 +51,13 @@ export default function MediaUploader({
 
     setUploading(true);
     try {
-      const supabase = createBrowserSupabaseClient();
-      const safeExt = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || (bucket === 'videos' ? 'mp4' : 'png');
-      const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${safeExt}`;
-
-      const { error: uploadError } = await supabase.storage.from(bucket).upload(filePath, file, {
-        cacheControl: '31536000',
-        upsert: false,
-      });
-
-      if (uploadError) {
-        setErrorMsg(uploadError.message);
-        setUploading(false);
-        return;
-      }
-
-      const { data: publicUrlData } = supabase.storage.from(bucket).getPublicUrl(filePath);
-      onChange(publicUrlData.publicUrl);
-    } catch {
-      setErrorMsg('Upload failed. Please verify admin permissions or paste a direct URL.');
+      onChange(await uploadPublicFile(file, bucket, folder));
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Upload failed. Please verify admin permissions or paste a direct URL.',
+      );
     } finally {
       setUploading(false);
     }

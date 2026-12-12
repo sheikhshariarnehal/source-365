@@ -10,6 +10,7 @@ export const CACHE_TAGS = {
   faqs: 'faqs',
   aboutSections: 'about-sections',
   settings: 'settings',
+  customPages: 'custom-pages',
 } as const;
 
 export type CacheTagKey = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];
