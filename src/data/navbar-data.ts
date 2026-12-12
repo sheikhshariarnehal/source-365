@@ -26,15 +26,6 @@ export const mobileMenuData: MobileMenuGroup[] = [
     ],
   },
   {
-    id: 'business-nav',
-    title: 'Business Solutions',
-    submenu: [
-      { id: 'partnerships', label: 'Business Partnerships', href: '/business#partnerships' },
-      { id: 'digital-products', label: 'Digital Products & Subscriptions', href: '/business#digital-products' },
-      { id: 'currency-exchange', label: 'Currency Exchange (Dollar Buy & Sell)', href: '/business#exchange' },
-    ],
-  },
-  {
     id: 'company',
     title: 'Company & Contact',
     submenu: [

@@ -107,7 +107,7 @@ const Audit = () => {
             </div>
 
             {/* Right Visual Column */}
-            <div className="lg:col-span-6 flex items-center justify-center">
+            <div className="hidden lg:col-span-6 lg:flex items-center justify-center">
               <RevealAnimation delay={0.4} direction="left">
                 <div className="relative flex items-center justify-center w-full max-w-[520px] mx-auto">
                   {/* Ambient subtle red glow for depth */}
@@ -118,8 +118,7 @@ const Audit = () => {
                       alt="Source 365 personalized digital audit and growth strategy illustration"
                       fill
                       className="object-contain drop-shadow-2xl"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      priority
+                      sizes="50vw"
                     />
                   </div>
                 </div>

@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import AdminPageSkeleton from '@/components/admin/AdminPageSkeleton';
 import TestimonialsClient from '@/components/admin/modules/TestimonialsClient';
 import type { ClientReviewRow, PartnerStoryRow } from '@/lib/data/types';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 
-export default async function AdminTestimonialsPage() {
+async function AdminTestimonialsContent() {
   const supabase = await createServerSupabaseClient();
   const [{ data: stories }, { data: reviews }] = await Promise.all([
     supabase.from('partner_stories').select('*').order('display_order', { ascending: true }),
@@ -15,5 +16,13 @@ export default async function AdminTestimonialsPage() {
       stories={(stories as PartnerStoryRow[]) ?? []}
       reviews={(reviews as ClientReviewRow[]) ?? []}
     />
+  );
+}
+
+export default function AdminTestimonialsPage() {
+  return (
+    <Suspense fallback={<AdminPageSkeleton />}>
+      <AdminTestimonialsContent />
+    </Suspense>
   );
 }

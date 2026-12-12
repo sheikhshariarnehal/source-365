@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import AdminPageSkeleton from '@/components/admin/AdminPageSkeleton';
 import OverviewClient from '@/components/admin/modules/OverviewClient';
 import type { ConsultationInquiryRow } from '@/lib/data/types';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 
-export default async function AdminOverviewPage() {
+async function AdminOverviewContent() {
   const supabase = await createServerSupabaseClient();
 
   const [
@@ -34,5 +35,13 @@ export default async function AdminOverviewPage() {
       }}
       recentInquiries={(recentInquiries as ConsultationInquiryRow[]) ?? []}
     />
+  );
+}
+
+export default function AdminOverviewPage() {
+  return (
+    <Suspense fallback={<AdminPageSkeleton />}>
+      <AdminOverviewContent />
+    </Suspense>
   );
 }

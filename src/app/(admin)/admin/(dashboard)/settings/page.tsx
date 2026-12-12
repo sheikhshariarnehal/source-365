@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import AdminPageSkeleton from '@/components/admin/AdminPageSkeleton';
 import SettingsClient from '@/components/admin/modules/SettingsClient';
 import type { SiteSettingsContent } from '@/lib/data/types';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
@@ -13,7 +14,7 @@ const FALLBACK_SETTINGS: SiteSettingsContent = {
   social_links: {},
 };
 
-export default async function AdminSettingsPage() {
+async function AdminSettingsContent() {
   const supabase = await createServerSupabaseClient();
   const { data } = await supabase
     .from('site_sections')
@@ -22,4 +23,12 @@ export default async function AdminSettingsPage() {
     .maybeSingle();
 
   return <SettingsClient initial={(data?.content as SiteSettingsContent) ?? FALLBACK_SETTINGS} />;
+}
+
+export default function AdminSettingsPage() {
+  return (
+    <Suspense fallback={<AdminPageSkeleton />}>
+      <AdminSettingsContent />
+    </Suspense>
+  );
 }
