@@ -3,6 +3,7 @@ import DOMPurify from 'isomorphic-dompurify';
 import { cacheLife, cacheTag } from 'next/cache';
 import { CACHE_TAGS } from '@/lib/cache/tags';
 import { createPublicSupabaseClient } from '@/lib/supabase/public';
+import { parseTrackingSettings, type TrackingSettings } from '@/lib/tracking/config';
 import type {
   AboutMissionContent,
   AboutSuccessContent,
@@ -235,6 +236,11 @@ export const getAboutWhyChooseSection = () =>
 
 export const getSiteSettings = () =>
   getSiteSectionRaw<SiteSettingsContent>('site_settings', CACHE_TAGS.settings);
+
+export async function getTrackingSettings(): Promise<TrackingSettings> {
+  const raw = await getSiteSectionRaw<unknown>('tracking_settings', CACHE_TAGS.tracking);
+  return parseTrackingSettings(raw);
+}
 
 export async function getPublishedCustomPageBySlug(slug: string): Promise<CustomPageRow | null> {
   'use cache';

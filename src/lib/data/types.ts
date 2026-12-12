@@ -224,6 +224,8 @@ export interface CustomPageRow {
 /** Custom Page row without the (potentially large) HTML body, for admin listings. */
 export type CustomPageSummary = Omit<CustomPageRow, 'html_content'>;
 
+export type { TrackingSettings } from '@/lib/tracking/config';
+
 export interface SiteSettingsContent {
   office_address: string;
   email: string;

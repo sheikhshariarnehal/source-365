@@ -2,6 +2,7 @@ import {
   IconAperture,
   IconArticle,
   IconBriefcase,
+  IconChartBar,
   IconHelpCircle,
   IconInbox,
   IconLayoutDashboard,
@@ -31,5 +32,6 @@ export const AdminMenuItems: AdminMenuItem[] = [
   { id: 'faqs', title: 'FAQs', icon: IconHelpCircle, href: '/admin/faqs' },
   { id: 'site-content', title: 'Site Content', icon: IconLayoutDashboard, href: '/admin/site-content' },
   { id: 'group-system', subheader: 'Configuration' },
+  { id: 'tracking', title: 'Tracking & Analytics', icon: IconChartBar, href: '/admin/tracking' },
   { id: 'settings', title: 'Settings', icon: IconSettings, href: '/admin/settings' },
 ];

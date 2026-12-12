@@ -78,4 +78,20 @@ describe('buildCustomPageDocument', () => {
     assert.match(out, /<meta name="description" content="Main desc">/);
     assert.match(out, /<meta name="robots" content="noindex, nofollow">/);
   });
+
+  it('injects tracking head and body-start snippets when provided', () => {
+    const out = buildCustomPageDocument(
+      FULL_DOC,
+      {},
+      {
+        headHtml: '<script>/* gtm-head */</script>',
+        bodyStartHtml: '<noscript>gtm-body</noscript>',
+      },
+    );
+    const head = out.slice(out.indexOf('<head>'), out.indexOf('</head>'));
+    const body = out.slice(out.indexOf('<body>'), out.indexOf('</body>'));
+
+    assert.match(head, /<script>\/\* gtm-head \*\/<\/script>/);
+    assert.match(body, /^<body><noscript>gtm-body<\/noscript>/);
+  });
 });

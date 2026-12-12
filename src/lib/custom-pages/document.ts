@@ -10,6 +10,11 @@ export interface CustomPageSeo {
   noIndex?: boolean | null;
 }
 
+export interface CustomPageTrackingInjection {
+  headHtml?: string | null;
+  bodyStartHtml?: string | null;
+}
+
 const HEAD_OPEN = /<head(?:\s[^>]*)?>/i;
 const HEAD_CLOSE = /<\/head\s*>/i;
 const HTML_OPEN = /<html(?:\s[^>]*)?>/i;
@@ -45,50 +50,68 @@ function ensureDocument(html: string): string {
   ].join('\n');
 }
 
-export function buildCustomPageDocument(html: string, seo: CustomPageSeo): string {
+export function buildCustomPageDocument(
+  html: string,
+  seo: CustomPageSeo,
+  tracking?: CustomPageTrackingInjection,
+): string {
   const metaTitle = seo.metaTitle?.trim();
   const metaDescription = seo.metaDescription?.trim();
   const noIndex = Boolean(seo.noIndex);
+  const trackingHead = tracking?.headHtml?.trim() || '';
+  const trackingBodyStart = tracking?.bodyStartHtml?.trim() || '';
 
   const doc = ensureDocument(html);
-  if (!metaTitle && !metaDescription && !noIndex) {
+  if (!metaTitle && !metaDescription && !noIndex && !trackingHead && !trackingBodyStart) {
     return doc;
   }
 
-  const headOpen = doc.match(HEAD_OPEN);
-  if (!headOpen || headOpen.index === undefined) {
-    return doc;
+  let output = doc;
+
+  const headOpen = output.match(HEAD_OPEN);
+  if (headOpen && headOpen.index !== undefined) {
+    const headStart = headOpen.index + headOpen[0].length;
+    const afterHead = output.slice(headStart);
+    const closeMatch = afterHead.match(HEAD_CLOSE) ?? afterHead.match(BODY_OPEN);
+    const headEnd = closeMatch && closeMatch.index !== undefined ? headStart + closeMatch.index : output.length;
+
+    let head = output.slice(headStart, headEnd);
+    const inserts: string[] = [];
+
+    if (metaTitle) {
+      const tag = `<title>${escapeHtml(metaTitle)}</title>`;
+      if (TITLE_TAG.test(head)) {
+        head = head.replace(TITLE_TAG, () => tag);
+      } else {
+        inserts.push(tag);
+      }
+    }
+
+    if (metaDescription) {
+      const tag = `<meta name="description" content="${escapeHtml(metaDescription)}">`;
+      if (DESCRIPTION_META.test(head)) {
+        head = head.replace(DESCRIPTION_META, () => tag);
+      } else {
+        inserts.push(tag);
+      }
+    }
+
+    if (noIndex) {
+      head = head.replace(ROBOTS_META, '');
+      inserts.push('<meta name="robots" content="noindex, nofollow">');
+    }
+
+    const tailInsert = trackingHead ? `\n${trackingHead}\n` : '';
+    output = `${output.slice(0, headStart)}${inserts.join('')}${head}${tailInsert}${output.slice(headEnd)}`;
   }
-  const headStart = headOpen.index + headOpen[0].length;
-  const afterHead = doc.slice(headStart);
-  const closeMatch = afterHead.match(HEAD_CLOSE) ?? afterHead.match(BODY_OPEN);
-  const headEnd = closeMatch && closeMatch.index !== undefined ? headStart + closeMatch.index : doc.length;
 
-  let head = doc.slice(headStart, headEnd);
-  const inserts: string[] = [];
-
-  if (metaTitle) {
-    const tag = `<title>${escapeHtml(metaTitle)}</title>`;
-    if (TITLE_TAG.test(head)) {
-      head = head.replace(TITLE_TAG, () => tag);
-    } else {
-      inserts.push(tag);
+  if (trackingBodyStart) {
+    const bodyOpen = output.match(BODY_OPEN);
+    if (bodyOpen && bodyOpen.index !== undefined) {
+      const bodyStart = bodyOpen.index + bodyOpen[0].length;
+      output = `${output.slice(0, bodyStart)}${trackingBodyStart}${output.slice(bodyStart)}`;
     }
   }
 
-  if (metaDescription) {
-    const tag = `<meta name="description" content="${escapeHtml(metaDescription)}">`;
-    if (DESCRIPTION_META.test(head)) {
-      head = head.replace(DESCRIPTION_META, () => tag);
-    } else {
-      inserts.push(tag);
-    }
-  }
-
-  if (noIndex) {
-    head = head.replace(ROBOTS_META, '');
-    inserts.push('<meta name="robots" content="noindex, nofollow">');
-  }
-
-  return `${doc.slice(0, headStart)}${inserts.join('')}${head}${doc.slice(headEnd)}`;
+  return output;
 }

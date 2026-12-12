@@ -2,6 +2,7 @@
 
 import { submitConsultationInquiry } from '@/app/(website)/contact-us/actions';
 import type { SiteSettingsContent } from '@/lib/data/types';
+import { trackLeadConversion } from '@/lib/tracking/events';
 import homeIcon from '@public/images/icons/home.svg';
 import mailIcon from '@public/images/icons/mail-open.svg';
 import phoneIcon from '@public/images/icons/phone-right.svg';
@@ -85,6 +86,12 @@ const ContactInfo = ({ settings }: { settings?: SiteSettingsContent | null }) =>
       if (!result.ok) {
         setSubmitError(result.error || 'Submission failed.');
       } else {
+        if (!formData.companyWebsite.trim()) {
+          trackLeadConversion({
+            service_of_interest: formData.service,
+            source: 'contact_form',
+          });
+        }
         setSubmittedWhatsappUrl(result.whatsappUrl || `https://wa.me/${waNumber}?text=${waMessage}`);
         setFormData({
           fullname: '',

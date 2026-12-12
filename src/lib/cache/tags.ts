@@ -10,6 +10,7 @@ export const CACHE_TAGS = {
   faqs: 'faqs',
   aboutSections: 'about-sections',
   settings: 'settings',
+  tracking: 'tracking',
   customPages: 'custom-pages',
 } as const;
 
