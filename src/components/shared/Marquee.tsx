@@ -1,5 +1,18 @@
 'use client';
 
-import Marquee from 'react-fast-marquee';
+import type { ComponentProps } from 'react';
+import RawMarquee from 'react-fast-marquee';
 
-export default Marquee;
+type MarqueeComponent = typeof RawMarquee;
+
+const ResolvedMarquee: MarqueeComponent =
+  RawMarquee &&
+  typeof RawMarquee === 'object' &&
+  'default' in RawMarquee &&
+  !('$$typeof' in RawMarquee)
+    ? (RawMarquee as unknown as { default: MarqueeComponent }).default
+    : RawMarquee;
+
+export default function Marquee(props: ComponentProps<MarqueeComponent>) {
+  return <ResolvedMarquee {...props} />;
+}

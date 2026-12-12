@@ -11,7 +11,7 @@ import clientLogo3Dark from '@public/images/icons/client-logo-dark-3.svg';
 import clientLogo4Dark from '@public/images/icons/client-logo-dark-4.svg';
 import clientLogo5Dark from '@public/images/icons/client-logo-dark-5.svg';
 import Image, { StaticImageData } from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 import RevealAnimation from '../animation/RevealAnimation';
 
 interface ClientLogo {

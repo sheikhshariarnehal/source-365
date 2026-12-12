@@ -1,7 +1,7 @@
 import { cn } from '@/utils/cn';
 import newArrow from '@public/images/icons/new-arrow.svg';
 import Image from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 
 const StepDirection = ({ className }: { className: string }) => {
   return (

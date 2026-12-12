@@ -4,7 +4,7 @@ import avatar1 from '@public/images/avatars/avatar-1.jpg';
 import avatar2 from '@public/images/avatars/avatar-2.jpg';
 import avatar3 from '@public/images/avatars/avatar-3.jpg';
 import Image, { StaticImageData } from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 import type { PartnerLogoRecord } from '@/lib/data/types';
 import RevealAnimation from '../animation/RevealAnimation';
 import LinkButton from '../ui/button/LinkButton';

@@ -1,7 +1,7 @@
 import { cn } from '@/utils/cn';
 import gradientBg from '@public/images/ns-img-516.png';
 import Image from 'next/image';
-import Marquee from 'react-fast-marquee';
+import Marquee from '@/components/shared/Marquee';
 import RevealAnimation from '../animation/RevealAnimation';
 
 interface ServiceStat {
