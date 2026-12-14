@@ -66,7 +66,7 @@ export interface IService {
   image: string | StaticImageData;
   imageDark: string | StaticImageData;
   imgAlt: string;
-  userReview: {
+  userReview?: {
     name: string;
     image: string;
     reviewContent: string;

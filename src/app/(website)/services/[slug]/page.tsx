@@ -1,6 +1,7 @@
 import Contents from '@/components/service-details/Contents';
 import CTA from '@/components/shared/cta/CTA';
 import { defaultMetadata } from '@/utils/generateMetaData';
+import getMarkDownContent from '@/utils/getMarkDownContent';
 import getMarkDownData from '@/utils/getMarkDownData';
 import { Metadata } from 'next';
 
@@ -11,10 +12,26 @@ export async function generateStaticParams() {
   }));
 }
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Services Details - Digital Marketing || NextSaaS',
-};
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  try {
+    const service = getMarkDownContent('src/data/services/', slug);
+    const title = typeof service.data?.title === 'string' ? service.data.title : 'IT Services';
+    const description =
+      typeof service.data?.description === 'string' ? service.data.description : defaultMetadata.description;
+
+    return {
+      ...defaultMetadata,
+      title: `${title} — SOURCE 365`,
+      description,
+    };
+  } catch {
+    return {
+      ...defaultMetadata,
+      title: 'IT Services — SOURCE 365',
+    };
+  }
+}
 
 const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const slug = (await params).slug;

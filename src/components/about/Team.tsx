@@ -36,11 +36,11 @@ const Team = ({ members }: { members?: TeamMemberRow[] }) => {
       : fallbackTeamMembers;
 
   return (
-    <section className="bg-background-3 dark:bg-background-7 py-[100px] lg:py-[150px] xl:py-[200px]">
+    <section className="bg-background-3 dark:bg-background-7 pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]">
       <div className="main-container">
         <div>
           {/* team heading section   */}
-          <div className="mx-auto mb-[70px] max-w-[620px] text-center md:w-full">
+          <div className="mx-auto mb-10 max-w-[620px] text-center md:mb-14 md:w-full">
             {/* badge  */}
             <RevealAnimation delay={0.1}>
               <span className="badge badge-cyan mb-5">Our team</span>
@@ -51,16 +51,16 @@ const Team = ({ members }: { members?: TeamMemberRow[] }) => {
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <p>
-                Our innovative, dynamic, and talented team is the driving force behind our success. Each member brings a
-                unique blend of expertise
+                Dedicated engineers, designers, and growth strategists collaborating to build scalable products and
+                measurable campaigns.
               </p>
             </RevealAnimation>
           </div>
           {/* team members  */}
-          <div className="mb-14 grid grid-cols-1 items-center justify-center gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mb-10 grid grid-cols-1 items-start justify-center gap-8 sm:grid-cols-2 md:mb-14 xl:grid-cols-4">
             {displayMembers.map((member, index) => (
               <RevealAnimation key={member.name} delay={0.2 + index * 0.08}>
-                <div className="mx-auto h-[312px] w-[298px] space-y-[34px]">
+                <div className="mx-auto w-full max-w-[298px] space-y-6">
                   {/* team member image */}
                   <figure className="mx-auto flex size-[156px] items-center justify-center overflow-hidden rounded-full bg-[#d5dbe3]">
                     <Image
@@ -75,7 +75,7 @@ const Team = ({ members }: { members?: TeamMemberRow[] }) => {
                   </figure>
 
                   {/* team member info */}
-                  <div className="space-y-[27px]">
+                  <div className="space-y-5">
                     <div className="text-center">
                       <h3 className="text-heading-5">{member.name}</h3>
                       <p className="text-tagline-2 font-medium text-primary-600 dark:text-primary-400">{member.role}</p>
@@ -95,7 +95,7 @@ const Team = ({ members }: { members?: TeamMemberRow[] }) => {
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group border-secondary/10 dark:border-accent/10 hover:bg-primary-500 hover:border-primary-500 flex size-10 items-center justify-center rounded-full border p-2.5 transition-all duration-300 ease-in-out hover:-translate-y-1.5 hover:scale-110 hover:shadow-lg"
+                            className="group border-secondary/10 dark:border-accent/10 hover:bg-primary-500 hover:border-primary-500 flex size-11 items-center justify-center rounded-full border p-2.5 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:scale-105 hover:shadow-lg"
                             aria-label={`Follow ${member.name} on ${platform}`}>
                             <span>
                               <SocialIcon platform={platform as Platform} />
@@ -114,7 +114,7 @@ const Team = ({ members }: { members?: TeamMemberRow[] }) => {
             <div className="flex items-center justify-center">
               <LinkButton
                 href="/team"
-                className="btn btn-md btn-secondary hover:btn-primary dark:btn-accent mx-auto block w-[90%] md:inline-block md:w-auto">
+                className="btn btn-md btn-secondary hover:btn-primary dark:btn-accent mx-auto flex min-h-[44px] w-full items-center justify-center sm:inline-flex sm:w-auto">
                 View all members
               </LinkButton>
             </div>

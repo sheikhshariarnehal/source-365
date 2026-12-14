@@ -40,9 +40,9 @@ const Reviews = ({ reviews: propReviews }: { reviews?: ClientReviewRow[] }) => {
       : (fallbackReviews as Review[]);
 
   return (
-    <section className="py-16 md:py-[90px] lg:py-[100px]">
+    <section className="pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]">
       <div className="main-container">
-        <div className="space-y-10 md:space-y-[70px]">
+        <div className="space-y-10 md:space-y-14">
           <div className="space-y-3 text-center">
             <RevealAnimation delay={0.2}>
               <span className="badge badge-cyan mb-5">Customer Success</span>
@@ -58,11 +58,28 @@ const Reviews = ({ reviews: propReviews }: { reviews?: ClientReviewRow[] }) => {
           </div>
 
           <RevealAnimation delay={0.4}>
-            <div className="relative">
+            <div className="relative overflow-hidden">
               <Swiper
-                spaceBetween={30}
-                slidesPerView={3}
-                centeredSlides={true}
+                spaceBetween={20}
+                slidesPerView={1}
+                centeredSlides={false}
+                breakpoints={{
+                  640: {
+                    slidesPerView: 1.4,
+                    spaceBetween: 24,
+                    centeredSlides: true,
+                  },
+                  768: {
+                    slidesPerView: 2,
+                    spaceBetween: 24,
+                    centeredSlides: false,
+                  },
+                  1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                    centeredSlides: true,
+                  },
+                }}
                 loop={true}
                 speed={1500}
                 autoplay={{
@@ -74,13 +91,12 @@ const Reviews = ({ reviews: propReviews }: { reviews?: ClientReviewRow[] }) => {
                 pagination={false}
                 scrollbar={false}
                 className="swiper reviews-swiper">
-                <div className="swiper-wrapper">
-                  {displayReviews.map((review: Review, i: number) => {
+                {displayReviews.map((review: Review, i: number) => {
                     const figureBg = pickGradient(i);
 
                     return (
-                      <SwiperSlide className="swiper-slide" key={review.id ?? `${review.name}-${i}`}>
-                        <div className="dark:bg-background-6 relative z-0 flex flex-col gap-y-8 overflow-hidden rounded-[20px] bg-white p-8">
+                      <SwiperSlide className="swiper-slide !h-auto" key={review.id ?? `${review.name}-${i}`}>
+                        <div className="dark:bg-background-6 relative z-0 flex h-full min-h-[250px] flex-col justify-between gap-y-6 overflow-hidden rounded-[20px] bg-white p-6 sm:p-8">
                           {/* Gradient overlay for active slide - merged from GradientOverlay */}
                           <div className="gradient-overlay pointer-events-none absolute -top-[180px] -left-[180px] -z-10 h-full w-full opacity-0 transition-opacity duration-300 select-none max-md:h-[300px] max-md:w-[350px] md:-top-[190px] md:-left-[190px] lg:-top-[150px] lg:-left-[150px] xl:-top-[220px] xl:-left-[220px]">
                             <Image
@@ -90,17 +106,17 @@ const Reviews = ({ reviews: propReviews }: { reviews?: ClientReviewRow[] }) => {
                             />
                           </div>
 
-                          <figure className={`inline-block size-14 rounded-full ${figureBg} relative overflow-hidden`}>
+                          <figure className={`inline-block size-14 shrink-0 rounded-full ${figureBg} relative overflow-hidden`}>
                             <Image
-                              src={review.avatar ?? 'images/ns-avatar-1.png'}
+                              src={review.avatar ?? '/images/ns-avatar-1.png'}
                               alt={review.name ?? 'avatar'}
-                              className="max-w-full"
+                              className="size-full object-cover"
                               width={56}
                               height={56}
                             />
                           </figure>
 
-                          <p className="text-secondary/60 dark:text-accent/60 review-text line-clamp-2">
+                          <p className="text-secondary/75 dark:text-accent/75 review-text leading-relaxed">
                             {`"${review.quote}"`}
                           </p>
 
@@ -118,7 +134,6 @@ const Reviews = ({ reviews: propReviews }: { reviews?: ClientReviewRow[] }) => {
                       </SwiperSlide>
                     );
                   })}
-                </div>
               </Swiper>
             </div>
           </RevealAnimation>
@@ -127,7 +142,7 @@ const Reviews = ({ reviews: propReviews }: { reviews?: ClientReviewRow[] }) => {
           <div className="mt-10 text-center lg:mt-14">
             <LinkButton
               href="/testimonial"
-              className="btn btn-md btn-secondary dark:btn-transparent hover:btn-white w-full sm:w-auto">
+              className="btn btn-md btn-secondary hover:btn-primary dark:btn-accent inline-flex min-h-[44px] w-full items-center justify-center sm:w-auto">
               View all reviews
             </LinkButton>
           </div>

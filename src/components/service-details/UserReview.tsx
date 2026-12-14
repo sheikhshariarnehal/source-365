@@ -7,6 +7,10 @@ type UserReviewProps = {
 };
 
 const UserReview = ({ service }: UserReviewProps) => {
+  if (!service?.userReview) {
+    return null;
+  }
+
   return (
     <div className="mt-[70px] space-y-14" id="live-data-insights">
       <div className="space-y-3">

@@ -21,7 +21,7 @@ export interface MobileMenuGroup {
 }
 
 const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
-  const { isOpen } = useMobileMenuContext();
+  const { isOpen, closeMenu } = useMobileMenuContext();
   return (
     <aside
       className={cn(
@@ -54,7 +54,8 @@ const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
                     <li key={subItem.id}>
                       <Link
                         href={subItem.href}
-                        className="text-tagline-1 text-secondary dark:text-accent ml-4 block py-2.5 text-left font-normal transition-all duration-200">
+                        onClick={closeMenu}
+                        className="text-tagline-1 text-secondary dark:text-accent ml-4 block py-2.5 text-left font-normal transition-all duration-200 hover:text-primary-600 dark:hover:text-primary-400">
                         {subItem.label}
                       </Link>
                     </li>

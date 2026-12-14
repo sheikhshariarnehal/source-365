@@ -30,8 +30,8 @@ const NumberAnimation: React.FC<NumberAnimationProps> = ({
   showPercentage = false,
   heightSpaceRatio = 2.2,
   fontStyle = {},
-  threshold = 0.5,
-  rootMargin = '0px 0px -50px 0px',
+  threshold = 0.1,
+  rootMargin = '0px',
   children,
 }) => {
   const elementRef = useRef<HTMLDivElement>(null);

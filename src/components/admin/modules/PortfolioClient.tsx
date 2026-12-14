@@ -22,8 +22,9 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import { IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+import { IconCrown, IconEdit, IconExternalLink, IconPlus, IconTrash } from '@tabler/icons-react';
 import { deletePortfolioProject, savePortfolioProject } from '@/app/(admin)/admin/actions/portfolio';
 import AdminFeedbackSnackbar, { FeedbackState } from '@/components/admin/AdminFeedbackSnackbar';
 import ConfirmDeleteDialog from '@/components/admin/ConfirmDeleteDialog';
@@ -31,6 +32,12 @@ import MediaUploader from '@/components/admin/MediaUploader';
 import { CustomFormLabel, CustomTextField } from '@/components/admin/modernize/forms/FormPrimitives';
 import DashboardCard from '@/components/admin/modernize/shared/DashboardCard';
 import PageContainer from '@/components/admin/modernize/shared/PageContainer';
+import {
+  TECH_STACK_OPTIONS,
+  extractCustomNonTechTags,
+  extractTechKeysFromTags,
+  isProjectPremium,
+} from '@/components/templates';
 import type { PortfolioProjectRow } from '@/lib/data/types';
 
 const DEFAULT_WALKTHROUGH: PortfolioProjectRow['walkthrough'] = [
@@ -40,9 +47,22 @@ const DEFAULT_WALKTHROUGH: PortfolioProjectRow['walkthrough'] = [
   { phase: '04', title: 'Monitoring & Scale', summary: '', output: '' },
 ];
 
+const SUGGESTED_INDUSTRIES = [
+  'Restaurant & Food',
+  'Agency & SaaS',
+  'Healthcare',
+  'Architecture & Real Estate',
+  'SaaS & AI',
+  'E-Commerce',
+  'Fintech & Banking',
+  'Hospitality & Resorts',
+  'Personal Portfolio',
+] as const;
+
 export default function PortfolioClient({ initialProjects }: { initialProjects: PortfolioProjectRow[] }) {
   const router = useRouter();
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [industryFilter, setIndustryFilter] = useState<string>('all');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<PortfolioProjectRow | null>(null);
@@ -59,34 +79,73 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
   const [thumbnailUrl, setThumbnailUrl] = useState('');
   const [liveUrl, setLiveUrl] = useState('');
   const [deliverablesText, setDeliverablesText] = useState('');
-  const [tagsText, setTagsText] = useState('');
+  const [selectedTechKeys, setSelectedTechKeys] = useState<string[]>(['nextjs', 'reactjs', 'html']);
+  const [extraTagsText, setExtraTagsText] = useState('');
+  const [isPremiumCard, setIsPremiumCard] = useState(true);
   const [highlight, setHighlight] = useState('');
   const [walkthrough, setWalkthrough] = useState(DEFAULT_WALKTHROUGH);
   const [featuredOnHome, setFeaturedOnHome] = useState(false);
   const [displayOrder, setDisplayOrder] = useState(1);
   const [isPublished, setIsPublished] = useState(true);
 
-  const filtered = useMemo(() => {
-    if (categoryFilter === 'all') {
-      return initialProjects;
+  const industryOptions = useMemo(() => {
+    const set = new Set<string>(SUGGESTED_INDUSTRIES);
+    for (const p of initialProjects) {
+      if (p.client_type?.trim()) {
+        set.add(p.client_type.trim());
+      }
     }
-    return initialProjects.filter((p) => p.category === categoryFilter);
-  }, [initialProjects, categoryFilter]);
+    return Array.from(set);
+  }, [initialProjects]);
+
+  const distinctTableIndustries = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of initialProjects) {
+      if (p.client_type?.trim()) {
+        set.add(p.client_type.trim());
+      }
+    }
+    return Array.from(set);
+  }, [initialProjects]);
+
+  const filtered = useMemo(() => {
+    return initialProjects.filter((p) => {
+      if (categoryFilter !== 'all' && p.category !== categoryFilter) {
+        return false;
+      }
+      if (industryFilter !== 'all' && p.client_type?.trim() !== industryFilter) {
+        return false;
+      }
+      return true;
+    });
+  }, [initialProjects, categoryFilter, industryFilter]);
+
+  const toggleTechKey = (key: string) => {
+    setSelectedTechKeys((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  };
 
   const openNew = () => {
     setEditingId(undefined);
     setTitle('');
     setSlug('');
-    setClientType('E-Commerce Brand');
+    setClientType('Agency & SaaS');
     setCategory('web-development');
     setWebStack('nextjs');
     setSummary('');
     setThumbnailUrl('/images/portfolio/web-nextjs.png');
     setLiveUrl('');
-    setDeliverablesText('Custom Development, SQA Testing, Server-Side Tracking');
-    setTagsText('Next.js, TypeScript');
+    setDeliverablesText('Custom Development, Responsive UI, SEO Architecture');
+    setSelectedTechKeys(['nextjs', 'reactjs', 'html']);
+    setExtraTagsText('');
+    setIsPremiumCard(true);
     setHighlight('');
-    setWalkthrough(DEFAULT_WALKTHROUGH.map((s) => ({ ...s, summary: 'Tailored phase delivery.', output: 'Verified deliverable' })));
+    setWalkthrough(
+      DEFAULT_WALKTHROUGH.map((s) => ({
+        ...s,
+        summary: 'Tailored phase delivery.',
+        output: 'Verified deliverable',
+      })),
+    );
     setFeaturedOnHome(false);
     setDisplayOrder(initialProjects.length + 1);
     setIsPublished(true);
@@ -94,6 +153,16 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
   };
 
   const openEdit = (p: PortfolioProjectRow) => {
+    const rowTags = p.tags || [];
+    const techKeys = extractTechKeysFromTags(rowTags);
+    const customTags = extractCustomNonTechTags(rowTags);
+    const premium = isProjectPremium(p);
+    const rawHighlight = p.highlight || '';
+    const cleanedHighlight =
+      rawHighlight.trim().toLowerCase() === 'premium' || rawHighlight.trim().toLowerCase() === 'free'
+        ? ''
+        : rawHighlight;
+
     setEditingId(p.id);
     setTitle(p.title);
     setSlug(p.slug);
@@ -104,8 +173,12 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
     setThumbnailUrl(p.thumbnail_url);
     setLiveUrl(p.live_url || '');
     setDeliverablesText((p.deliverables || []).join(', '));
-    setTagsText((p.tags || []).join(', '));
-    setHighlight(p.highlight || '');
+    setSelectedTechKeys(
+      techKeys.length > 0 ? techKeys : p.web_stack ? [p.web_stack] : [],
+    );
+    setExtraTagsText(customTags.join(', '));
+    setIsPremiumCard(premium);
+    setHighlight(cleanedHighlight);
     setWalkthrough(p.walkthrough?.length === 4 ? p.walkthrough : DEFAULT_WALKTHROUGH);
     setFeaturedOnHome(p.featured_on_home);
     setDisplayOrder(p.display_order);
@@ -117,6 +190,25 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
     e.preventDefault();
     setSaving(true);
     try {
+      const extraTags = extraTagsText
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => Boolean(s) && s.toLowerCase() !== 'premium');
+
+      const combinedTags = Array.from(
+        new Set([
+          ...selectedTechKeys,
+          ...extraTags,
+          ...(isPremiumCard ? ['Premium'] : []),
+        ]),
+      );
+
+      const resolvedHighlight = highlight.trim()
+        ? highlight.trim()
+        : isPremiumCard
+          ? 'Premium'
+          : 'Free';
+
       await savePortfolioProject({
         id: editingId,
         slug:
@@ -137,11 +229,8 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean),
-        tags: tagsText
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean),
-        highlight,
+        tags: combinedTags,
+        highlight: resolvedHighlight,
         walkthrough,
         featured_on_home: featuredOnHome,
         display_order: Number(displayOrder) || 0,
@@ -175,22 +264,31 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
   };
 
   return (
-    <PageContainer title="Portfolio — Source 365 Admin" description="Manage Portfolio Projects and walkthroughs">
+    <PageContainer title="Portfolio — Source 365 Admin" description="Manage Portfolio Projects, Card Icons & Category Filters">
       <DashboardCard
         title="Portfolio Projects"
-        subtitle="Manage Our Work stack cards on Home and full 4-step walkthrough pages"
+        subtitle="Manage sticky TemplateCard items, dynamic Tech Stack Icons, Premium ribbons, and Category Filter pills"
         action={
           <Button variant="contained" color="primary" startIcon={<IconPlus size={18} />} onClick={openNew}>
             Add Project
           </Button>
         }>
-        <Stack direction="row" spacing={2} mb={3} alignItems="center">
-          <Select size="small" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} sx={{ minWidth: 220 }}>
-            <MenuItem value="all">All Categories ({initialProjects.length})</MenuItem>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} mb={3} alignItems={{ sm: 'center' }}>
+          <Select size="small" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} sx={{ minWidth: 230 }}>
+            <MenuItem value="all">All Service Categories ({initialProjects.length})</MenuItem>
             <MenuItem value="web-development">Web Development</MenuItem>
             <MenuItem value="business-scale-up">Business Scale-UP &amp; Marketing</MenuItem>
             <MenuItem value="mobile-app-sqa">Mobile App &amp; SQA</MenuItem>
             <MenuItem value="brand-graphics">Brand &amp; Graphics Design</MenuItem>
+          </Select>
+
+          <Select size="small" value={industryFilter} onChange={(e) => setIndustryFilter(e.target.value)} sx={{ minWidth: 220 }}>
+            <MenuItem value="all">All Industry Filter Pills ({distinctTableIndustries.length})</MenuItem>
+            {distinctTableIndustries.map((ind) => (
+              <MenuItem key={ind} value={ind}>
+                {ind}
+              </MenuItem>
+            ))}
           </Select>
         </Stack>
 
@@ -199,50 +297,136 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
             <TableHead>
               <TableRow>
                 <TableCell>Order</TableCell>
-                <TableCell>Project</TableCell>
-                <TableCell>Category</TableCell>
+                <TableCell>Project &amp; Preview</TableCell>
+                <TableCell>Category &amp; Industry Pill</TableCell>
+                <TableCell>Card Icons &amp; Ribbon</TableCell>
                 <TableCell>Homepage</TableCell>
                 <TableCell>Status</TableCell>
                 <TableCell align="right">Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {filtered.map((p) => (
-                <TableRow key={p.id} hover>
-                  <TableCell sx={{ fontVariantNumeric: 'tabular-nums' }}>{p.display_order}</TableCell>
-                  <TableCell>
-                    <Typography variant="subtitle2" fontWeight={600}>
-                      {p.title}
-                    </Typography>
-                    <Typography variant="caption" color="textSecondary">
-                      /{p.slug} &middot; {p.client_type}
-                    </Typography>
-                  </TableCell>
-                  <TableCell>
-                    <Chip label={p.web_stack_label || p.category_label} size="small" variant="outlined" />
-                  </TableCell>
-                  <TableCell>
-                    {p.featured_on_home ? <Chip label="Featured on Home" size="small" color="primary" /> : '—'}
-                  </TableCell>
-                  <TableCell>
-                    <Chip
-                      label={p.is_published ? 'Published' : 'Hidden'}
-                      size="small"
-                      color={p.is_published ? 'success' : 'default'}
-                    />
-                  </TableCell>
-                  <TableCell align="right">
-                    <Stack direction="row" spacing={0.5} justifyContent="flex-end">
-                      <IconButton size="small" color="primary" onClick={() => openEdit(p)} aria-label="Edit project">
-                        <IconEdit size={18} />
-                      </IconButton>
-                      <IconButton size="small" color="error" onClick={() => setDeleteTarget(p)} aria-label="Delete project">
-                        <IconTrash size={18} />
-                      </IconButton>
-                    </Stack>
-                  </TableCell>
-                </TableRow>
-              ))}
+              {filtered.map((p) => {
+                const techKeys = extractTechKeysFromTags(p.tags || []);
+                const activeTechOptions = TECH_STACK_OPTIONS.filter((opt) => techKeys.includes(opt.key));
+                const premium = isProjectPremium(p);
+
+                return (
+                  <TableRow key={p.id} hover>
+                    <TableCell sx={{ fontVariantNumeric: 'tabular-nums' }}>{p.display_order}</TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={1.5} alignItems="center">
+                        <Box
+                          component="img"
+                          src={p.thumbnail_url}
+                          alt={p.title}
+                          sx={{
+                            width: 64,
+                            height: 40,
+                            objectFit: 'cover',
+                            borderRadius: 1.5,
+                            bgcolor: 'grey.100',
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            flexShrink: 0,
+                          }}
+                        />
+                        <Box>
+                          <Stack direction="row" spacing={0.75} alignItems="center">
+                            <Typography variant="subtitle2" fontWeight={600}>
+                              {p.title}
+                            </Typography>
+                            {p.live_url ? (
+                              <Tooltip title={`Open Live Demo: ${p.live_url}`}>
+                                <IconButton
+                                  size="small"
+                                  component="a"
+                                  href={p.live_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  sx={{ p: 0.25 }}>
+                                  <IconExternalLink size={14} />
+                                </IconButton>
+                              </Tooltip>
+                            ) : null}
+                          </Stack>
+                          <Typography variant="caption" color="textSecondary">
+                            /portfolio/{p.slug}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Stack spacing={0.5} alignItems="flex-start">
+                        <Chip label={p.web_stack_label || p.category_label} size="small" variant="outlined" />
+                        <Chip
+                          label={p.client_type}
+                          size="small"
+                          sx={{ fontSize: '0.7rem', height: 20, bgcolor: 'action.hover' }}
+                        />
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+                        {activeTechOptions.map((opt) => (
+                          <Tooltip key={opt.key} title={opt.tooltip}>
+                            <Box
+                              sx={{
+                                width: 28,
+                                height: 28,
+                                borderRadius: '50%',
+                                bgcolor: 'background.paper',
+                                border: '1px solid',
+                                borderColor: 'divider',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                overflow: 'hidden',
+                              }}>
+                              {opt.icon}
+                            </Box>
+                          </Tooltip>
+                        ))}
+                        {premium ? (
+                          <Chip
+                            icon={<IconCrown size={13} />}
+                            label="Premium"
+                            size="small"
+                            sx={{
+                              background: 'linear-gradient(90deg, #ec4899, #eab308)',
+                              color: '#fff',
+                              fontWeight: 600,
+                              fontSize: '0.7rem',
+                              height: 22,
+                              '& .MuiChip-icon': { color: '#fff' },
+                            }}
+                          />
+                        ) : null}
+                      </Stack>
+                    </TableCell>
+                    <TableCell>
+                      {p.featured_on_home ? <Chip label="Featured on Home" size="small" color="primary" /> : '—'}
+                    </TableCell>
+                    <TableCell>
+                      <Chip
+                        label={p.is_published ? 'Published' : 'Hidden'}
+                        size="small"
+                        color={p.is_published ? 'success' : 'default'}
+                      />
+                    </TableCell>
+                    <TableCell align="right">
+                      <Stack direction="row" spacing={0.5} justifyContent="flex-end">
+                        <IconButton size="small" color="primary" onClick={() => openEdit(p)} aria-label="Edit project">
+                          <IconEdit size={18} />
+                        </IconButton>
+                        <IconButton size="small" color="error" onClick={() => setDeleteTarget(p)} aria-label="Delete project">
+                          <IconTrash size={18} />
+                        </IconButton>
+                      </Stack>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         </Box>
@@ -255,15 +439,27 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
             <Grid container spacing={2.5}>
               <Grid size={{ xs: 12, md: 8 }}>
                 <CustomFormLabel>Project Title</CustomFormLabel>
-                <CustomTextField fullWidth required value={title} onChange={(e) => setTitle(e.target.value)} />
+                <CustomTextField
+                  fullWidth
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. Kofi - React JS Coffee Shop Website Template"
+                />
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>
                 <CustomFormLabel>URL Slug</CustomFormLabel>
-                <CustomTextField fullWidth required value={slug} onChange={(e) => setSlug(e.target.value)} />
+                <CustomTextField
+                  fullWidth
+                  required
+                  value={slug}
+                  onChange={(e) => setSlug(e.target.value)}
+                  placeholder="coffee-shop-website-template"
+                />
               </Grid>
 
               <Grid size={{ xs: 12, md: 4 }}>
-                <CustomFormLabel>Category</CustomFormLabel>
+                <CustomFormLabel>Primary Service Category</CustomFormLabel>
                 <Select
                   fullWidth
                   size="small"
@@ -278,7 +474,7 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
 
               {category === 'web-development' ? (
                 <Grid size={{ xs: 12, md: 4 }}>
-                  <CustomFormLabel>Web Stack</CustomFormLabel>
+                  <CustomFormLabel>Web Stack Sub-Filter</CustomFormLabel>
                   <Select
                     fullWidth
                     size="small"
@@ -291,19 +487,151 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
                 </Grid>
               ) : null}
 
-              <Grid size={{ xs: 12, md: 4 }}>
-                <CustomFormLabel>Client Sector / Type</CustomFormLabel>
-                <CustomTextField fullWidth required value={clientType} onChange={(e) => setClientType(e.target.value)} />
+              <Grid size={{ xs: 12, md: category === 'web-development' ? 4 : 8 }}>
+                <CustomFormLabel>Industry Filter Pill (Client Sector)</CustomFormLabel>
+                <CustomTextField
+                  fullWidth
+                  required
+                  value={clientType}
+                  onChange={(e) => setClientType(e.target.value)}
+                  placeholder="e.g. Restaurant & Food, Healthcare, E-Commerce"
+                />
+                <Stack direction="row" spacing={0.5} mt={1} flexWrap="wrap" useFlexGap>
+                  {industryOptions.slice(0, 8).map((ind) => (
+                    <Chip
+                      key={ind}
+                      label={ind}
+                      size="small"
+                      variant={clientType === ind ? 'filled' : 'outlined'}
+                      color={clientType === ind ? 'primary' : 'default'}
+                      onClick={() => setClientType(ind)}
+                      sx={{ fontSize: '0.7rem', height: 22 }}
+                    />
+                  ))}
+                </Stack>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <CustomFormLabel>Summary</CustomFormLabel>
-                <CustomTextField fullWidth required multiline rows={3} value={summary} onChange={(e) => setSummary(e.target.value)} />
+                <CustomFormLabel>Card Description / Summary (3-line clamped on TemplateCard)</CustomFormLabel>
+                <CustomTextField
+                  fullWidth
+                  required
+                  multiline
+                  rows={3}
+                  value={summary}
+                  onChange={(e) => setSummary(e.target.value)}
+                />
+              </Grid>
+
+              {/* Card Appearance: Dynamic Tech Stack Icons + Premium Ribbon */}
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    bgcolor: 'action.hover',
+                  }}>
+                  <Stack
+                    direction={{ xs: 'column', sm: 'row' }}
+                    justifyContent="space-between"
+                    alignItems={{ sm: 'center' }}
+                    spacing={1}
+                    mb={1.5}>
+                    <Box>
+                      <Typography variant="subtitle1" fontWeight={700}>
+                        TemplateCard Tech Stack Icons &amp; Ribbon
+                      </Typography>
+                      <Typography variant="caption" color="textSecondary">
+                        Click icons below to toggle which technology badges and tooltips appear dynamically on the card.
+                      </Typography>
+                    </Box>
+
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={isPremiumCard}
+                          onChange={(e) => setIsPremiumCard(e.target.checked)}
+                          color="warning"
+                        />
+                      }
+                      label={
+                        <Stack direction="row" spacing={0.75} alignItems="center">
+                          <Typography variant="body2" fontWeight={600}>
+                            Premium Ribbon
+                          </Typography>
+                          {isPremiumCard ? (
+                            <Chip
+                              label="PREMIUM"
+                              size="small"
+                              sx={{
+                                background: 'linear-gradient(90deg, #ec4899, #eab308)',
+                                color: '#fff',
+                                fontWeight: 700,
+                                fontSize: '0.65rem',
+                                height: 20,
+                              }}
+                            />
+                          ) : null}
+                        </Stack>
+                      }
+                    />
+                  </Stack>
+
+                  <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                    {TECH_STACK_OPTIONS.map((opt) => {
+                      const active = selectedTechKeys.includes(opt.key);
+                      return (
+                        <Box
+                          key={opt.key}
+                          component="button"
+                          type="button"
+                          onClick={() => toggleTechKey(opt.key)}
+                          sx={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 1,
+                            px: 1.5,
+                            py: 0.75,
+                            borderRadius: 999,
+                            cursor: 'pointer',
+                            border: '1.5px solid',
+                            borderColor: active ? 'primary.main' : 'divider',
+                            bgcolor: active ? 'background.paper' : 'transparent',
+                            boxShadow: active ? 1 : 0,
+                            opacity: active ? 1 : 0.65,
+                            transition: 'all 0.15s ease',
+                            '&:hover': {
+                              opacity: 1,
+                              borderColor: 'primary.main',
+                            },
+                          }}>
+                          <Box
+                            sx={{
+                              width: 24,
+                              height: 24,
+                              borderRadius: '50%',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              overflow: 'hidden',
+                            }}>
+                            {opt.icon}
+                          </Box>
+                          <Typography variant="caption" fontWeight={active ? 700 : 500} color="textPrimary">
+                            {opt.label}
+                          </Typography>
+                        </Box>
+                      );
+                    })}
+                  </Stack>
+                </Box>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <MediaUploader
-                  label="Thumbnail Image"
+                  label="Card Mockup / Thumbnail Image (Recommended 2400×1400 PNG)"
                   value={thumbnailUrl}
                   onChange={setThumbnailUrl}
                   bucket="images"
@@ -312,27 +640,37 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
               </Grid>
 
               <Grid size={{ xs: 12, md: 6 }}>
-                <CustomFormLabel>Live Demo URL (optional)</CustomFormLabel>
+                <CustomFormLabel>Live Demo URL (renders &quot;Live Demo&quot; button on card)</CustomFormLabel>
                 <CustomTextField fullWidth value={liveUrl} onChange={(e) => setLiveUrl(e.target.value)} placeholder="https://..." />
               </Grid>
               <Grid size={{ xs: 12, md: 6 }}>
-                <CustomFormLabel>Highlight Badge</CustomFormLabel>
-                <CustomTextField fullWidth value={highlight} onChange={(e) => setHighlight(e.target.value)} />
+                <CustomFormLabel>Detail Page Highlight Subtitle (optional)</CustomFormLabel>
+                <CustomTextField
+                  fullWidth
+                  value={highlight}
+                  onChange={(e) => setHighlight(e.target.value)}
+                  placeholder="Optional custom highlight text on /portfolio/[slug]"
+                />
               </Grid>
 
               <Grid size={{ xs: 12, md: 6 }}>
-                <CustomFormLabel>Deliverables (comma-separated)</CustomFormLabel>
+                <CustomFormLabel>Deliverables (comma-separated, shown on detail page)</CustomFormLabel>
                 <CustomTextField fullWidth value={deliverablesText} onChange={(e) => setDeliverablesText(e.target.value)} />
               </Grid>
               <Grid size={{ xs: 12, md: 6 }}>
-                <CustomFormLabel>Tags (comma-separated)</CustomFormLabel>
-                <CustomTextField fullWidth value={tagsText} onChange={(e) => setTagsText(e.target.value)} />
+                <CustomFormLabel>Additional Custom Tags (optional, comma-separated)</CustomFormLabel>
+                <CustomTextField
+                  fullWidth
+                  value={extraTagsText}
+                  onChange={(e) => setExtraTagsText(e.target.value)}
+                  placeholder="e.g. bKash / SSLCommerz, Technical SEO"
+                />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Divider sx={{ my: 1 }} />
                 <Typography variant="h6" mb={1}>
-                  4-Step Walkthrough Details
+                  4-Step Walkthrough Details (/portfolio/[slug])
                 </Typography>
                 <Grid container spacing={2}>
                   {walkthrough.map((step, i) => (
@@ -381,7 +719,7 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
                   onChange={(e) => setDisplayOrder(Number(e.target.value))}
                 />
               </Grid>
-              <Grid size={{ xs: 12, md: 8 }} display="flex" alignItems="flex-end" gap={3}>
+              <Grid size={{ xs: 12, md: 8 }} display="flex" alignItems="flex-end" gap={3} flexWrap="wrap">
                 <FormControlLabel
                   control={<Switch checked={featuredOnHome} onChange={(e) => setFeaturedOnHome(e.target.checked)} />}
                   label="Show on Homepage (Our Work)"

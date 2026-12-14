@@ -8,7 +8,7 @@ import { cn } from '@/utils/cn';
 import siteLogo from '@public/logo.svg';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 import { ButtonWithIcon } from '@/components/ui/button/ButtonWithIcon';
 import MobileMenu from '../mobile-menu/MobileMenu';
 import MobileMenuButton from '../mobile-menu/MobileMenuButton';
@@ -16,11 +16,52 @@ import ServicesMenu from './ServicesMenu';
 
 const Navbar = () => {
   const [menuDropdownId, setMenuDropdownId] = useState<string | null>(null);
+  const pinnedByClickRef = useRef(false);
   const { isScrolled } = useNavbarScroll(150);
 
   const handleMenuHover = (dropdownId?: string | null) => {
+    if (!dropdownId) {
+      pinnedByClickRef.current = false;
+    }
     setMenuDropdownId(dropdownId || null);
   };
+
+  const handleServicesToggle = (event: MouseEvent<HTMLButtonElement>) => {
+    const isKeyboardTrigger = event.detail === 0;
+    if (isKeyboardTrigger) {
+      setMenuDropdownId((prev) => {
+        const next = prev === 'services-mega-menu' ? null : 'services-mega-menu';
+        pinnedByClickRef.current = next !== null;
+        return next;
+      });
+      return;
+    }
+
+    if (menuDropdownId === 'services-mega-menu' && pinnedByClickRef.current) {
+      pinnedByClickRef.current = false;
+      setMenuDropdownId(null);
+      return;
+    }
+
+    pinnedByClickRef.current = true;
+    setMenuDropdownId('services-mega-menu');
+  };
+
+  useEffect(() => {
+    if (!menuDropdownId) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        pinnedByClickRef.current = false;
+        setMenuDropdownId(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuDropdownId]);
+
+  const isServicesOpen = menuDropdownId === 'services-mega-menu';
 
   return (
     <MobileMenuProvider>
@@ -55,9 +96,19 @@ const Navbar = () => {
                   onMouseEnter={() => handleMenuHover('services-mega-menu')}>
                   <button
                     type="button"
-                    className="hover:border-stroke-2 dark:hover:border-stroke-7 text-tagline-1 text-secondary/60 hover:text-secondary dark:text-accent/60 dark:hover:text-accent flex cursor-pointer items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal transition-all duration-200">
+                    onClick={handleServicesToggle}
+                    aria-expanded={isServicesOpen}
+                    aria-controls="services-mega-menu"
+                    className={cn(
+                      'hover:border-stroke-2 dark:hover:border-stroke-7 text-tagline-1 text-secondary/60 hover:text-secondary dark:text-accent/60 dark:hover:text-accent flex cursor-pointer items-center gap-1 rounded-full border border-transparent px-4 py-2 font-normal transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/70',
+                      isServicesOpen && 'border-stroke-2 dark:border-stroke-7 text-secondary dark:text-accent',
+                    )}>
                     <span>IT Services</span>
-                    <span className="block origin-center translate-y-px transition-all duration-300 group-hover/item:rotate-180">
+                    <span
+                      className={cn(
+                        'block origin-center translate-y-px transition-all duration-300',
+                        isServicesOpen && 'rotate-180',
+                      )}>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"

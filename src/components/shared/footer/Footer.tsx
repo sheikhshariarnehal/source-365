@@ -103,9 +103,9 @@ const Footer = ({ className }: { className?: string }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${label} (opens in a new tab)`}
-                      className="group inline-flex size-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] transition-colors duration-200 hover:border-primary-500 hover:bg-primary-500/20 active:scale-95 lg:size-11 focus-visible:outline-2 focus-visible:outline-primary-500">
+                      className="group inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] transition-colors duration-200 hover:border-primary-500 hover:bg-primary-500/20 active:scale-95 focus-visible:outline-2 focus-visible:outline-primary-500">
                       <Image
-                        className="size-4 brightness-0 invert opacity-75 transition-opacity duration-200 group-hover:opacity-100"
+                        className="size-4 brightness-0 invert opacity-90 transition-opacity duration-200 group-hover:opacity-100"
                         src={icon}
                         alt=""
                         aria-hidden="true"
@@ -150,7 +150,7 @@ const Footer = ({ className }: { className?: string }) => {
                           <li key={label}>
                             <Link
                               href={href}
-                              className="group relative inline-flex items-center py-0.5 text-sm text-white/65 transition-colors duration-200 hover:text-white lg:text-base focus-visible:outline-2 focus-visible:outline-primary-500 rounded-xs">
+                              className="group relative inline-flex items-center py-1.5 text-sm text-white/65 transition-colors duration-200 hover:text-white lg:py-0.5 lg:text-base focus-visible:outline-2 focus-visible:outline-primary-500 rounded-xs">
                               <span
                                 aria-hidden="true"
                                 className="hidden size-1.5 -ml-3.5 mr-2 rounded-full bg-primary-500 opacity-0 transition-opacity duration-200 group-hover:opacity-100 lg:inline-block"
@@ -192,11 +192,11 @@ const Footer = ({ className }: { className?: string }) => {
             </svg>
           </div>
 
-          {/* Bottom Bar — right-padded on smaller viewports to clear fixed floating buttons */}
-          <div className="border-t border-white/10 py-6 pr-14 sm:py-7 lg:border-t-0 lg:py-6 xl:pr-0">
+          {/* Bottom Bar — right-padded to clear fixed floating buttons */}
+          <div className="border-t border-white/10 py-6 pr-16 sm:py-7 lg:border-t-0 lg:py-6">
             <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-relaxed text-white/65 lg:text-sm">
-                &copy; 2025 <strong className="font-medium text-white">Source 365</strong>. All Rights Reserved.
+                &copy; 2026 <strong className="font-medium text-white">Source 365</strong>. All Rights Reserved.
               </p>
               <p className="text-xs leading-relaxed text-white/60 lg:text-sm">A to Z Digital Solutions</p>
             </div>

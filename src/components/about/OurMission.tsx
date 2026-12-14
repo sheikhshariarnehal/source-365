@@ -27,7 +27,7 @@ const OurMission = ({ data }: { data?: AboutMissionContent | null }) => {
   return (
     <section className="relative pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px]">
       <div className="main-container">
-        <div className="flex flex-wrap items-center gap-8 lg:flex-nowrap lg:gap-4 xl:gap-8">
+        <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-10">
           <div className="w-full lg:w-1/2">
             <RevealAnimation delay={0.1}>
               <span className="badge badge-cyan mb-5">{badge}</span>
@@ -42,18 +42,18 @@ const OurMission = ({ data }: { data?: AboutMissionContent | null }) => {
             </div>
           </div>
           <RevealAnimation delay={0.4}>
-            <div className="bg-background-2 dark:bg-background-5 w-full max-w-[650px] rounded-[20px] p-5 md:p-8 lg:w-1/2 xl:p-[50px]">
-              <div className="flex flex-wrap gap-4 sm:flex-nowrap sm:gap-2.5">
+            <div className="bg-background-2 dark:bg-background-5 w-full rounded-[20px] p-5 md:p-8 lg:w-1/2 xl:p-10">
+              <div className="flex flex-col gap-4 sm:flex-row">
                 <div className="dark:bg-background-8 w-full rounded-2xl bg-white p-6 sm:w-[55%]">
                   <h5 className="mb-4">{taskCard.title}</h5>
                   <div className="mb-7 flex items-center gap-4">
-                    <figure className="relative inline-block size-14 overflow-hidden rounded-full bg-linear-[135deg,#ffffff_0%,#a585ff_100%] ring-4 ring-white">
-                      <Image src={taskCard.avatar_url || avatar7Img} alt={taskCard.person_name} width={56} height={56} className="max-w-full object-cover" />
+                    <figure className="bg-background-3 dark:bg-background-7 relative inline-block size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-white dark:ring-background-8">
+                      <Image src={taskCard.avatar_url || avatar7Img} alt={taskCard.person_name} width={56} height={56} className="size-full object-cover" />
                       <Image src={authorAvatarBgImg} alt="avatar" className="absolute top-0 left-0 -z-10" />
                     </figure>
-                    <div>
-                      <h5 className="text-secondary dark:text-accent">{taskCard.person_name}</h5>
-                      <p className="text-secondary/60 dark:text-accent/60">{taskCard.person_role}</p>
+                    <div className="min-w-0">
+                      <h5 className="text-secondary dark:text-accent truncate">{taskCard.person_name}</h5>
+                      <p className="text-secondary/60 dark:text-accent/60 truncate">{taskCard.person_role}</p>
                     </div>
                   </div>
                   <div className="bg-secondary/10 dark:bg-accent/10 mb-7 h-[1px] w-full" />
@@ -70,7 +70,7 @@ const OurMission = ({ data }: { data?: AboutMissionContent | null }) => {
                 </div>
                 <div className="dark:bg-background-8 w-full rounded-2xl bg-white p-6 sm:w-[45%]">
                   <h5 className="mb-4">{progressTitle}</h5>
-                  <div className="relative flex w-fit items-center justify-center">
+                  <div className="relative mx-auto flex w-fit items-center justify-center">
                     <svg
                       className="animate-pulse"
                       width={176}
@@ -98,8 +98,8 @@ const OurMission = ({ data }: { data?: AboutMissionContent | null }) => {
                           x2="2.31009e-06"
                           y2="87.9976"
                           gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#864FFE" />
-                          <stop offset={1} stopColor="#864FFE" stopOpacity="0.28" />
+                          <stop stopColor="#E11D48" />
+                          <stop offset={1} stopColor="#E11D48" stopOpacity="0.22" />
                         </linearGradient>
                         <linearGradient
                           id="paint1_linear_3092_23898"
@@ -108,8 +108,8 @@ const OurMission = ({ data }: { data?: AboutMissionContent | null }) => {
                           x2={20}
                           y2="87.9982"
                           gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#864FFE" />
-                          <stop offset={1} stopColor="#864FFE" stopOpacity="0.28" />
+                          <stop stopColor="#E11D48" />
+                          <stop offset={1} stopColor="#E11D48" stopOpacity="0.22" />
                         </linearGradient>
                         <linearGradient
                           id="paint2_linear_3092_23898"
@@ -118,38 +118,38 @@ const OurMission = ({ data }: { data?: AboutMissionContent | null }) => {
                           x2={40}
                           y2="87.9987"
                           gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#864FFE" />
-                          <stop offset={1} stopColor="#864FFE" stopOpacity="0.28" />
+                          <stop stopColor="#E11D48" />
+                          <stop offset={1} stopColor="#E11D48" stopOpacity="0.22" />
                         </linearGradient>
                       </defs>
                     </svg>
-                    <figure className="absolute top-1/2 left-1/2 inline-block size-14 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-linear-[135deg,#ffffff_0%,#a585ff_100%] ring-4 ring-white">
-                      <Image src={avatar2Img} alt="avatar" className="max-w-full" />
+                    <figure className="bg-background-3 dark:bg-background-7 absolute top-1/2 left-1/2 inline-block size-14 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-2 ring-white dark:ring-background-8">
+                      <Image src={avatar2Img} alt="avatar" className="size-full object-cover" />
                     </figure>
                   </div>
                 </div>
               </div>
-              <div className="bg-secondary dark:bg-background-6 relative z-10 mt-2.5 flex max-w-[370px] flex-col justify-start gap-5 rounded-2xl p-6 sm:flex-row sm:items-center">
-                <div className="flex cursor-pointer -space-x-3.5">
+              <div className="bg-secondary dark:bg-background-6 relative z-10 mt-4 flex w-full flex-col justify-start gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">
+                <div className="flex shrink-0 -space-x-3">
                   <Image
-                    className="ring-ns-yellow inline-block size-14 rounded-full bg-linear-[156deg,_#FFF_32.92%,_#A585FF_91%] ring-4"
+                    className="bg-background-3 ring-secondary dark:ring-background-6 inline-block size-12 rounded-full object-cover ring-2"
                     src={avatar1Img}
                     alt="Avatar 1"
                   />
                   <Image
-                    className="ring-ns-yellow inline-block size-14 rounded-full bg-linear-[156deg,_#FFF_32.92%,_#A585FF_91%] ring-4"
+                    className="bg-background-3 ring-secondary dark:ring-background-6 inline-block size-12 rounded-full object-cover ring-2"
                     src={avatar2Img}
                     alt="Avatar 2"
                   />
                   <Image
-                    className="ring-ns-yellow inline-block size-14 rounded-full bg-linear-[156deg,_#FFF_32.92%,_#A585FF_91%] ring-4"
+                    className="bg-background-3 ring-secondary dark:ring-background-6 inline-block size-12 rounded-full object-cover ring-2"
                     src={avatar3Img}
                     alt="Avatar 3"
                   />
                 </div>
-                <div>
-                  <h5 className="text-accent mb-1">{highlightTitle}</h5>
-                  <p className="text-accent/60">{highlightSubtitle}</p>
+                <div className="min-w-0">
+                  <h5 className="text-white mb-0.5">{highlightTitle}</h5>
+                  <p className="text-white/70">{highlightSubtitle}</p>
                 </div>
               </div>
             </div>

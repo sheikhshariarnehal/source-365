@@ -19,7 +19,20 @@ interface CTAProps {
   listTextClass?: string;
   inputFieldClass?: string;
   checkListVariant?: 'default' | 'gray';
+  checkListData?: { id: string; text: string }[];
+  containerClassName?: string;
 }
+
+const defaultCheckListData = [
+  {
+    id: '1',
+    text: 'No credit card required',
+  },
+  {
+    id: '2',
+    text: '14-Day free trial',
+  },
+];
 
 const CTA = ({
   className,
@@ -35,11 +48,13 @@ const CTA = ({
   listTextClass,
   inputFieldClass,
   checkListVariant = 'default',
+  checkListData = defaultCheckListData,
+  containerClassName,
 }: CTAProps) => {
   return (
     <section className={cn('py-[50px] md:py-20 lg:py-28', className)} aria-label="cta section">
-      <div className="main-container">
-        <div className="xl :gap-0 flex flex-col items-center justify-between gap-8 xl:flex-row">
+      <div className={cn('main-container', containerClassName)}>
+        <div className="flex flex-col items-center justify-between gap-8 xl:flex-row xl:gap-0">
           <div className="mx-3 max-w-[649px] space-y-3 text-center sm:mx-0 md:w-full xl:text-left">
             {badgeText && (
               <RevealAnimation delay={0.3}>
@@ -70,16 +85,7 @@ const CTA = ({
             <CtaInputForm btnClass={btnClass} ctaBtnText={ctaBtnText} inputFieldClass={inputFieldClass} />
             <CTACheckList
               className="gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-0 xl:justify-start"
-              ctaCheckListData={[
-                {
-                  id: '1',
-                  text: 'No credit card required',
-                },
-                {
-                  id: '2',
-                  text: '14-Day free trial',
-                },
-              ]}
+              ctaCheckListData={checkListData}
               listTextClass={listTextClass}
               checkListVariant={checkListVariant}
             />
