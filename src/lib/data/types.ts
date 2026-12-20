@@ -16,6 +16,14 @@ export interface PartnerLogoRecord {
   is_active: boolean;
 }
 
+export interface PortfolioIndustryRow {
+  id: string;
+  name: string;
+  slug: string;
+  display_order: number;
+  created_at?: string;
+}
+
 export interface PortfolioProjectRow {
   id: string;
   slug: string;

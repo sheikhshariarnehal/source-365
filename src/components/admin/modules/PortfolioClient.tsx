@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -25,7 +25,12 @@ import TableRow from '@mui/material/TableRow';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { IconCrown, IconEdit, IconExternalLink, IconPlus, IconTrash } from '@tabler/icons-react';
-import { deletePortfolioProject, savePortfolioProject } from '@/app/(admin)/admin/actions/portfolio';
+import {
+  createPortfolioIndustry,
+  deletePortfolioIndustry,
+  deletePortfolioProject,
+  savePortfolioProject,
+} from '@/app/(admin)/admin/actions/portfolio';
 import AdminFeedbackSnackbar, { FeedbackState } from '@/components/admin/AdminFeedbackSnackbar';
 import ConfirmDeleteDialog from '@/components/admin/ConfirmDeleteDialog';
 import MediaUploader from '@/components/admin/MediaUploader';
@@ -38,7 +43,7 @@ import {
   extractTechKeysFromTags,
   isProjectPremium,
 } from '@/components/templates';
-import type { PortfolioProjectRow } from '@/lib/data/types';
+import type { PortfolioIndustryRow, PortfolioProjectRow } from '@/lib/data/types';
 
 const DEFAULT_WALKTHROUGH: PortfolioProjectRow['walkthrough'] = [
   { phase: '01', title: 'Business Analysis', summary: '', output: '' },
@@ -59,7 +64,13 @@ const SUGGESTED_INDUSTRIES = [
   'Personal Portfolio',
 ] as const;
 
-export default function PortfolioClient({ initialProjects }: { initialProjects: PortfolioProjectRow[] }) {
+export default function PortfolioClient({
+  initialProjects,
+  initialIndustries = [],
+}: {
+  initialProjects: PortfolioProjectRow[];
+  initialIndustries?: PortfolioIndustryRow[];
+}) {
   const router = useRouter();
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [industryFilter, setIndustryFilter] = useState<string>('all');
@@ -68,6 +79,16 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
   const [deleteTarget, setDeleteTarget] = useState<PortfolioProjectRow | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ open: false, message: '', severity: 'success' });
+
+  const [savedIndustries, setSavedIndustries] = useState<PortfolioIndustryRow[]>(initialIndustries);
+  const [showCustomIndustryInput, setShowCustomIndustryInput] = useState(false);
+  const [newIndustryName, setNewIndustryName] = useState('');
+  const [addingIndustry, setAddingIndustry] = useState(false);
+  const [removingIndustryId, setRemovingIndustryId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSavedIndustries(initialIndustries);
+  }, [initialIndustries]);
 
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
   const [title, setTitle] = useState('');
@@ -89,14 +110,114 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
   const [isPublished, setIsPublished] = useState(true);
 
   const industryOptions = useMemo(() => {
-    const set = new Set<string>(SUGGESTED_INDUSTRIES);
-    for (const p of initialProjects) {
-      if (p.client_type?.trim()) {
-        set.add(p.client_type.trim());
+    const byLower = new Map<string, { name: string; id?: string }>();
+    for (const row of savedIndustries) {
+      const trimmed = row.name?.trim();
+      if (trimmed) {
+        byLower.set(trimmed.toLowerCase(), { name: trimmed, id: row.id });
       }
     }
-    return Array.from(set);
+    for (const ind of SUGGESTED_INDUSTRIES) {
+      if (!byLower.has(ind.toLowerCase())) {
+        byLower.set(ind.toLowerCase(), { name: ind });
+      }
+    }
+    for (const p of initialProjects) {
+      const trimmed = p.client_type?.trim();
+      if (trimmed && !byLower.has(trimmed.toLowerCase())) {
+        byLower.set(trimmed.toLowerCase(), { name: trimmed });
+      }
+    }
+    return Array.from(byLower.values());
+  }, [savedIndustries, initialProjects]);
+
+  const trimmedClientType = clientType.trim();
+  const isCustomUnsavedClientType =
+    trimmedClientType.length >= 2 &&
+    !industryOptions.some((opt) => opt.name.toLowerCase() === trimmedClientType.toLowerCase());
+
+  const usedIndustryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of initialProjects) {
+      const key = p.client_type?.trim().toLowerCase();
+      if (key) {
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
+    }
+    return counts;
   }, [initialProjects]);
+
+  const handleAddIndustry = async (rawName: string) => {
+    const name = rawName.trim();
+    if (name.length < 2) {
+      setFeedback({ open: true, message: 'Enter at least 2 characters for the custom sector.', severity: 'error' });
+      return;
+    }
+    setAddingIndustry(true);
+    try {
+      const res = await createPortfolioIndustry(name);
+      const created = res.industry as PortfolioIndustryRow | null;
+      if (created) {
+        setSavedIndustries((prev) =>
+          prev.some((row) => row.id === created.id || row.name.toLowerCase() === created.name.toLowerCase())
+            ? prev
+            : [...prev, created],
+        );
+        setClientType(created.name);
+      } else {
+        setClientType(name);
+      }
+      setNewIndustryName('');
+      setShowCustomIndustryInput(false);
+      setFeedback({
+        open: true,
+        message: `"${created?.name ?? name}" added and saved for future projects.`,
+        severity: 'success',
+      });
+      router.refresh();
+    } catch (err) {
+      setFeedback({
+        open: true,
+        message: err instanceof Error ? err.message : 'Failed to save custom sector.',
+        severity: 'error',
+      });
+    } finally {
+      setAddingIndustry(false);
+    }
+  };
+
+  const handleRemoveIndustry = async (ind: { name: string; id?: string }) => {
+    if (!ind.id) {
+      return;
+    }
+    const usageCount = usedIndustryCounts.get(ind.name.toLowerCase()) ?? 0;
+    if (usageCount > 0) {
+      setFeedback({
+        open: true,
+        message: `"${ind.name}" is used by ${usageCount} project${usageCount > 1 ? 's' : ''}. Update those projects first to remove it.`,
+        severity: 'error',
+      });
+      return;
+    }
+    setRemovingIndustryId(ind.id);
+    try {
+      await deletePortfolioIndustry(ind.id);
+      setSavedIndustries((prev) => prev.filter((row) => row.id !== ind.id));
+      if (clientType.trim().toLowerCase() === ind.name.toLowerCase()) {
+        setClientType('');
+      }
+      setFeedback({ open: true, message: `"${ind.name}" removed.`, severity: 'success' });
+      router.refresh();
+    } catch (err) {
+      setFeedback({
+        open: true,
+        message: err instanceof Error ? err.message : 'Failed to remove sector.',
+        severity: 'error',
+      });
+    } finally {
+      setRemovingIndustryId(null);
+    }
+  };
 
   const distinctTableIndustries = useMemo(() => {
     const set = new Set<string>();
@@ -149,6 +270,8 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
     setFeaturedOnHome(false);
     setDisplayOrder(initialProjects.length + 1);
     setIsPublished(true);
+    setShowCustomIndustryInput(false);
+    setNewIndustryName('');
     setDialogOpen(true);
   };
 
@@ -183,6 +306,8 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
     setFeaturedOnHome(p.featured_on_home);
     setDisplayOrder(p.display_order);
     setIsPublished(p.is_published);
+    setShowCustomIndustryInput(false);
+    setNewIndustryName('');
     setDialogOpen(true);
   };
 
@@ -458,7 +583,7 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
                 />
               </Grid>
 
-              <Grid size={{ xs: 12, md: 4 }}>
+              <Grid size={{ xs: 12, md: category === 'web-development' ? 6 : 12 }}>
                 <CustomFormLabel>Primary Service Category</CustomFormLabel>
                 <Select
                   fullWidth
@@ -473,7 +598,7 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
               </Grid>
 
               {category === 'web-development' ? (
-                <Grid size={{ xs: 12, md: 4 }}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <CustomFormLabel>Web Stack Sub-Filter</CustomFormLabel>
                   <Select
                     fullWidth
@@ -487,28 +612,111 @@ export default function PortfolioClient({ initialProjects }: { initialProjects: 
                 </Grid>
               ) : null}
 
-              <Grid size={{ xs: 12, md: category === 'web-development' ? 4 : 8 }}>
+              <Grid size={{ xs: 12 }}>
                 <CustomFormLabel>Industry Filter Pill (Client Sector)</CustomFormLabel>
-                <CustomTextField
-                  fullWidth
-                  required
-                  value={clientType}
-                  onChange={(e) => setClientType(e.target.value)}
-                  placeholder="e.g. Restaurant & Food, Healthcare, E-Commerce"
-                />
-                <Stack direction="row" spacing={0.5} mt={1} flexWrap="wrap" useFlexGap>
-                  {industryOptions.slice(0, 8).map((ind) => (
-                    <Chip
-                      key={ind}
-                      label={ind}
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <CustomTextField
+                    fullWidth
+                    required
+                    value={clientType}
+                    onChange={(e) => setClientType(e.target.value)}
+                    placeholder="Select a pill below or type a custom sector..."
+                  />
+                  {isCustomUnsavedClientType ? (
+                    <Button
+                      type="button"
+                      variant="outlined"
                       size="small"
-                      variant={clientType === ind ? 'filled' : 'outlined'}
-                      color={clientType === ind ? 'primary' : 'default'}
-                      onClick={() => setClientType(ind)}
-                      sx={{ fontSize: '0.7rem', height: 22 }}
-                    />
-                  ))}
+                      disabled={addingIndustry}
+                      onClick={() => void handleAddIndustry(trimmedClientType)}
+                      startIcon={<IconPlus size={14} />}
+                      sx={{ whiteSpace: 'nowrap', flexShrink: 0, height: 38 }}>
+                      {addingIndustry ? 'Saving...' : 'Save Sector'}
+                    </Button>
+                  ) : null}
                 </Stack>
+
+                <Stack direction="row" spacing={0.75} mt={1} flexWrap="wrap" useFlexGap alignItems="center">
+                  {industryOptions.map((ind) => {
+                    const isSelected = clientType.trim().toLowerCase() === ind.name.toLowerCase();
+                    const isDeletable = Boolean(ind.id) && (usedIndustryCounts.get(ind.name.toLowerCase()) ?? 0) === 0;
+                    return (
+                      <Chip
+                        key={ind.id ?? ind.name}
+                        label={ind.name}
+                        size="small"
+                        variant={isSelected ? 'filled' : 'outlined'}
+                        color={isSelected ? 'primary' : 'default'}
+                        onClick={() => setClientType(ind.name)}
+                        onDelete={
+                          isDeletable && removingIndustryId !== ind.id
+                            ? () => void handleRemoveIndustry(ind)
+                            : undefined
+                        }
+                        sx={{ fontSize: '0.72rem', height: 24 }}
+                      />
+                    );
+                  })}
+
+                  {!showCustomIndustryInput ? (
+                    <Chip
+                      icon={<IconPlus size={13} />}
+                      label="Add Custom"
+                      size="small"
+                      variant="outlined"
+                      onClick={() => setShowCustomIndustryInput(true)}
+                      sx={{
+                        fontSize: '0.72rem',
+                        height: 24,
+                        borderStyle: 'dashed',
+                        borderColor: 'primary.main',
+                        color: 'primary.main',
+                        cursor: 'pointer',
+                      }}
+                    />
+                  ) : null}
+                </Stack>
+
+                {showCustomIndustryInput ? (
+                  <Stack direction="row" spacing={1} mt={1} alignItems="center">
+                    <CustomTextField
+                      size="small"
+                      autoFocus
+                      fullWidth
+                      value={newIndustryName}
+                      onChange={(e) => setNewIndustryName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          void handleAddIndustry(newIndustryName);
+                        } else if (e.key === 'Escape') {
+                          setShowCustomIndustryInput(false);
+                          setNewIndustryName('');
+                        }
+                      }}
+                      placeholder="New custom sector (e.g. EdTech & LMS)"
+                    />
+                    <Button
+                      type="button"
+                      variant="contained"
+                      size="small"
+                      disabled={addingIndustry || newIndustryName.trim().length < 2}
+                      onClick={() => void handleAddIndustry(newIndustryName)}
+                      sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      {addingIndustry ? 'Saving...' : 'Add & Save'}
+                    </Button>
+                    <Button
+                      type="button"
+                      size="small"
+                      color="inherit"
+                      onClick={() => {
+                        setShowCustomIndustryInput(false);
+                        setNewIndustryName('');
+                      }}>
+                      Cancel
+                    </Button>
+                  </Stack>
+                ) : null}
               </Grid>
 
               <Grid size={{ xs: 12 }}>

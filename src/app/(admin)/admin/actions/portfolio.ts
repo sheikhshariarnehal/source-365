@@ -45,6 +45,95 @@ const STACK_LABELS = {
   mern: 'Full-Stack MERN',
 } as const;
 
+const industryNameSchema = z
+  .string()
+  .trim()
+  .min(2, 'Sector name must be at least 2 characters.')
+  .max(100, 'Sector name must be 100 characters or fewer.');
+
+function toIndustrySlug(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+async function ensurePortfolioIndustry(
+  supabase: Awaited<ReturnType<typeof requireAdminAction>>['supabase'],
+  rawName: string,
+) {
+  const name = rawName.trim();
+  if (name.length < 2) {
+    return null;
+  }
+
+  const slug = toIndustrySlug(name) || `sector-${Date.now()}`;
+
+  const { data: existingList } = await supabase
+    .from('portfolio_industries')
+    .select('id, name, slug, display_order')
+    .order('display_order', { ascending: true });
+
+  const list = (existingList ?? []) as Array<{
+    id: string;
+    name: string;
+    slug: string;
+    display_order: number;
+  }>;
+
+  const existing = list.find(
+    (row) => row.name.trim().toLowerCase() === name.toLowerCase() || row.slug === slug,
+  );
+  if (existing) {
+    return existing;
+  }
+
+  const nextOrder = list.reduce((max, row) => Math.max(max, row.display_order || 0), 0) + 1;
+
+  const { data: inserted, error } = await supabase
+    .from('portfolio_industries')
+    .insert({
+      name,
+      slug,
+      display_order: nextOrder,
+    })
+    .select('id, name, slug, display_order')
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return inserted;
+}
+
+export async function createPortfolioIndustry(rawName: string) {
+  const { supabase } = await requireAdminAction();
+  const name = industryNameSchema.parse(rawName);
+  const industry = await ensurePortfolioIndustry(supabase, name);
+
+  updateTag(CACHE_TAGS.portfolio);
+  revalidatePath('/portfolio');
+  revalidatePath('/admin/portfolio');
+  return { ok: true, industry };
+}
+
+export async function deletePortfolioIndustry(id: string) {
+  const { supabase } = await requireAdminAction();
+  const cleanId = z.string().uuid().parse(id);
+
+  const { error } = await supabase.from('portfolio_industries').delete().eq('id', cleanId);
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  updateTag(CACHE_TAGS.portfolio);
+  revalidatePath('/portfolio');
+  revalidatePath('/admin/portfolio');
+  return { ok: true };
+}
+
 export async function savePortfolioProject(input: z.infer<typeof portfolioSchema>) {
   const { supabase } = await requireAdminAction();
   const parsed = portfolioSchema.parse(input);
@@ -81,6 +170,9 @@ export async function savePortfolioProject(input: z.infer<typeof portfolioSchema
   if (error) {
     throw new Error(error.message);
   }
+
+  // Auto-persist any custom client_type / industry sector for future projects
+  await ensurePortfolioIndustry(supabase, payload.client_type);
 
   updateTag(CACHE_TAGS.portfolio);
   revalidatePath('/');
