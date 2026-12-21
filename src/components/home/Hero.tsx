@@ -166,6 +166,7 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
                         className="h-8 sm:h-9 w-auto object-contain dark:hidden"
                         width={logo.width}
                         height={logo.height}
+                        unoptimized
                       />
                       <Image
                         src={logo.dark}
@@ -173,6 +174,7 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
                         className="hidden h-8 sm:h-9 w-auto object-contain dark:block"
                         width={logo.width}
                         height={logo.height}
+                        unoptimized
                       />
                     </figure>
                   ))}
@@ -187,4 +189,3 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
 };
 
 export default Hero;
-
