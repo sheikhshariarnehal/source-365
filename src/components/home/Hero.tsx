@@ -59,8 +59,8 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
           name: logo.name,
           light: logo.light_logo_url,
           dark: logo.dark_logo_url,
-          width: 144,
-          height: 40,
+          width: 64,
+          height: 64,
         }))
       : defaultClientLogos;
 
@@ -155,15 +155,16 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
           <RevealAnimation delay={0.5} instant={true}>
             <div className="relative pt-8 lg:pt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
               <Marquee autoFill speed={35} pauseOnHover={true}>
-                <div className="flex items-center gap-12 sm:gap-16 lg:gap-20 pr-12 sm:pr-16 lg:pr-20">
+                <div className="flex items-center gap-10 sm:gap-14 lg:gap-16 pr-10 sm:pr-14 lg:pr-16">
                   {clientLogos.map((logo) => (
                     <figure
                       key={logo.id}
-                      className="shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+                      title={logo.name}
+                      className="flex aspect-square size-12 sm:size-14 lg:size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
                       <Image
                         src={logo.light}
                         alt={`${logo.name} logo`}
-                        className="h-8 sm:h-9 w-auto object-contain dark:hidden"
+                        className="size-full object-contain dark:hidden"
                         width={logo.width}
                         height={logo.height}
                         unoptimized
@@ -171,7 +172,7 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
                       <Image
                         src={logo.dark}
                         alt={`${logo.name} logo`}
-                        className="hidden h-8 sm:h-9 w-auto object-contain dark:block"
+                        className="hidden size-full object-contain dark:block"
                         width={logo.width}
                         height={logo.height}
                         unoptimized
