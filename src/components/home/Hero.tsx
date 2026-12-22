@@ -59,8 +59,8 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
           name: logo.name,
           light: logo.light_logo_url,
           dark: logo.dark_logo_url,
-          width: 64,
-          height: 64,
+          width: 144,
+          height: 144,
         }))
       : defaultClientLogos;
 
@@ -155,12 +155,12 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
           <RevealAnimation delay={0.5} instant={true}>
             <div className="relative pt-8 lg:pt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
               <Marquee autoFill speed={35} pauseOnHover={true}>
-                <div className="flex items-center gap-10 sm:gap-14 lg:gap-16 pr-10 sm:pr-14 lg:pr-16">
+                <div className="flex items-center gap-8 sm:gap-10 lg:gap-12 pr-8 sm:pr-10 lg:pr-12">
                   {clientLogos.map((logo) => (
                     <figure
                       key={logo.id}
                       title={logo.name}
-                      className="flex aspect-square size-12 sm:size-14 lg:size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+                      className="flex aspect-square size-28 sm:size-32 lg:size-36 shrink-0 items-center justify-center overflow-hidden rounded-2xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer">
                       <Image
                         src={logo.light}
                         alt={`${logo.name} logo`}
