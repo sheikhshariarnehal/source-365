@@ -23,46 +23,41 @@ const HeroAnimation = () => {
         >
           <title>Source 365 — Digital Ecosystem</title>
           <defs>
-            <filter id="s365-eco-cardShadow" x="-18%" y="-22%" width="136%" height="150%">
-              <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0F172A" floodOpacity="0.10" />
+            <filter id="s365-eco-cardShadow" x="-16%" y="-18%" width="132%" height="142%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#0F172A" floodOpacity="0.05" />
             </filter>
-            <filter id="s365-eco-hubShadow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="14" stdDeviation="18" floodColor="#0F172A" floodOpacity="0.22" />
+            <filter id="s365-eco-hubShadow" x="-26%" y="-26%" width="152%" height="152%">
+              <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="#0F172A" floodOpacity="0.16" />
             </filter>
 
-            <filter id="s365-eco-neonGlow" x="-45%" y="-45%" width="190%" height="190%">
-              <feGaussianBlur stdDeviation="3.5" result="blur1" />
-              <feGaussianBlur stdDeviation="7" result="blur2" />
+            <filter id="s365-eco-neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.2" result="blur1" />
               <feMerge>
-                <feMergeNode in="blur2" />
                 <feMergeNode in="blur1" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
-            <filter id="s365-eco-neonStrong" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="4" result="b1" />
-              <feGaussianBlur stdDeviation="10" result="b2" />
+            <filter id="s365-eco-neonStrong" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.5" result="b1" />
               <feMerge>
-                <feMergeNode in="b2" />
                 <feMergeNode in="b1" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
 
             <linearGradient id="s365-eco-hubBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0B1120" />
-              <stop offset="55%" stopColor="#131C31" />
-              <stop offset="100%" stopColor="#1E293B" />
+              <stop offset="0%" stopColor="#12141A" />
+              <stop offset="100%" stopColor="#1A1A1C" />
             </linearGradient>
             <radialGradient id="s365-eco-neonAura" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FF003C" stopOpacity="0.45" />
-              <stop offset="55%" stopColor="#FF1744" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#FF1744" stopOpacity="0" />
+              <stop offset="0%" stopColor="#E11D48" stopOpacity="0.22" />
+              <stop offset="55%" stopColor="#E11D48" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#E11D48" stopOpacity="0" />
             </radialGradient>
             <linearGradient id="s365-eco-neonStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FF4D6D" />
-              <stop offset="50%" stopColor="#FF003C" />
-              <stop offset="100%" stopColor="#FF2A5F" />
+              <stop offset="0%" stopColor="#FB7185" />
+              <stop offset="50%" stopColor="#E11D48" />
+              <stop offset="100%" stopColor="#BE123C" />
             </linearGradient>
 
             <path id="s365-eco-p1" d="M 460 250 L 460 110" />
@@ -83,7 +78,29 @@ const HeroAnimation = () => {
                 fill: none !important;
               }
               #s365-ecosystem-hero .s365-eco-font {
-                font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                font-family: var(--font-inter-tight), 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+              }
+              #s365-ecosystem-hero .s365-eco-card-bg {
+                fill: #FFFFFF;
+              }
+              #s365-ecosystem-hero .s365-eco-card-icon-bg {
+                fill: #FFF1F2;
+              }
+              #s365-ecosystem-hero .s365-eco-card-label {
+                fill: #1A1A1C;
+              }
+              .dark #s365-ecosystem-hero .s365-eco-card-bg {
+                fill: #181D26;
+              }
+              .dark #s365-ecosystem-hero .s365-eco-card-icon-bg {
+                fill: rgba(225, 29, 72, 0.14);
+              }
+              .dark #s365-ecosystem-hero .s365-eco-card-label {
+                fill: #FCFCFC;
+              }
+              .dark #s365-ecosystem-hero .s365-eco-border-pulse,
+              .dark #s365-ecosystem-hero .s365-eco-border-pulse-alt {
+                stroke: #202731;
               }
 
               /* Rotating faint orbital rings */
@@ -190,12 +207,12 @@ const HeroAnimation = () => {
                 68%, 80%      { opacity: 1; }
               }
               @keyframes s365EcoBorderGlow {
-                0%, 50%, 100% { stroke: #E2E8F0; stroke-width: 1.4px; }
-                72%, 82%      { stroke: #FF1744; stroke-width: 1.8px; }
+                0%, 50%, 100% { stroke: #E3E7ED; stroke-width: 1.25px; }
+                72%, 82%      { stroke: #E11D48; stroke-width: 1.6px; }
               }
               @keyframes s365EcoFloat {
                 0%, 100% { transform: translateY(0px); }
-                50%      { transform: translateY(-4.5px); }
+                50%      { transform: translateY(-3px); }
               }
 
               @media (prefers-reduced-motion: reduce) {
@@ -324,86 +341,86 @@ const HeroAnimation = () => {
           </g>
 
           <g className="s365-eco-card-a" filter="url(#s365-eco-cardShadow)">
-            <rect x="362" y="24" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse s365-eco-nofill" x="362" y="24" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="443" y="36" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="362" y="24" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse s365-eco-nofill" x="362" y="24" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="443" y="35" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <path className="s365-eco-nofill" d="M 452 55 L 456 55 L 464 49 V 59 L 456 55 M 454 55 L 455.5 60.5" fill="none" stroke="#E11D48" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path className="s365-eco-nofill" d="M 467 51 L 470 48 M 467 54 H 471" fill="none" stroke="#FF003C" strokeWidth="1.8" strokeLinecap="round" />
-            <text x="460" y="89" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">Performance Marketing</text>
+            <path className="s365-eco-nofill" d="M 452 54 L 456 54 L 464 48 V 58 L 456 54 M 454 54 L 455.5 59.5" fill="none" stroke="#E11D48" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path className="s365-eco-nofill" d="M 467 50 L 470 47 M 467 53 H 471" fill="none" stroke="#E11D48" strokeWidth="1.8" strokeLinecap="round" />
+            <text x="460" y="90" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">Performance Marketing</text>
           </g>
 
           <g className="s365-eco-card-b" filter="url(#s365-eco-cardShadow)">
-            <rect x="652" y="131" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="652" y="131" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="733" y="143" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="652" y="131" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="652" y="131" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="733" y="142" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <path className="s365-eco-nofill" d="M 745 155 L 740 160 L 745 165 M 755 155 L 760 160 L 755 165 M 752 153 L 748 167" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="750" y="196" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">Web Development</text>
+            <path className="s365-eco-nofill" d="M 745 154 L 740 159 L 745 164 M 755 154 L 760 159 L 755 164 M 752 152 L 748 166" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="750" y="197" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">Web Development</text>
           </g>
 
           <g className="s365-eco-card-c" filter="url(#s365-eco-cardShadow)">
-            <rect x="696" y="300" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse s365-eco-nofill" x="696" y="300" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="777" y="312" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="696" y="300" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse s365-eco-nofill" x="696" y="300" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="777" y="311" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <rect className="s365-eco-nofill" x="788" y="319" width="12" height="20" rx="2.5" fill="none" stroke="#E11D48" strokeWidth="1.9" />
-            <line className="s365-eco-nofill" x1="792.5" y1="335.5" x2="795.5" y2="335.5" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" />
-            <text x="794" y="365" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">App Development</text>
+            <rect className="s365-eco-nofill" x="788" y="318" width="12" height="20" rx="2.5" fill="none" stroke="#E11D48" strokeWidth="1.9" />
+            <line className="s365-eco-nofill" x1="792.5" y1="334.5" x2="795.5" y2="334.5" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" />
+            <text x="794" y="366" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">App Development</text>
           </g>
 
           <g className="s365-eco-card-d" filter="url(#s365-eco-cardShadow)">
-            <rect x="652" y="469" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="652" y="469" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="733" y="481" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="652" y="469" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="652" y="469" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="733" y="480" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <path className="s365-eco-nofill" d="M 739 498 H 744 L 747 490 L 752 506 L 755 496 L 761 498" fill="none" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="750" y="534" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">Server-Side Tracking</text>
+            <path className="s365-eco-nofill" d="M 739 497 H 744 L 747 489 L 752 505 L 755 495 L 761 497" fill="none" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="750" y="535" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">Server-Side Tracking</text>
           </g>
 
           <g className="s365-eco-card-a" filter="url(#s365-eco-cardShadow)">
-            <rect x="362" y="576" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse s365-eco-nofill" x="362" y="576" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="443" y="588" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="362" y="576" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse s365-eco-nofill" x="362" y="576" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="443" y="587" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <circle className="s365-eco-nofill" cx="458.5" cy="603.5" r="7" fill="none" stroke="#E11D48" strokeWidth="1.9" />
-            <line className="s365-eco-nofill" x1="463.8" y1="608.8" x2="468.5" y2="613.5" fill="none" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" />
-            <path className="s365-eco-nofill" d="M 455 605.5 L 457.8 602.5 L 459.8 604.2 L 462.5 600.8" fill="none" stroke="#FF003C" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="460" y="641" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">SEO Optimization</text>
+            <circle className="s365-eco-nofill" cx="458.5" cy="602.5" r="7" fill="none" stroke="#E11D48" strokeWidth="1.9" />
+            <line className="s365-eco-nofill" x1="463.8" y1="607.8" x2="468.5" y2="612.5" fill="none" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" />
+            <path className="s365-eco-nofill" d="M 455 604.5 L 457.8 601.5 L 459.8 603.2 L 462.5 599.8" fill="none" stroke="#E11D48" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="460" y="642" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">SEO Optimization</text>
           </g>
 
           <g className="s365-eco-card-b" filter="url(#s365-eco-cardShadow)">
-            <rect x="72" y="469" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="72" y="469" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="153" y="481" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="72" y="469" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="72" y="469" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="153" y="480" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <rect className="s365-eco-nofill" x="160.5" y="491" width="19" height="14" rx="2.5" fill="none" stroke="#E11D48" strokeWidth="1.9" />
-            <path className="s365-eco-nofill" d="M 161.5 492.5 L 170 499 L 178.5 492.5" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="170" y="534" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">Email Marketing</text>
+            <rect className="s365-eco-nofill" x="160.5" y="490" width="19" height="14" rx="2.5" fill="none" stroke="#E11D48" strokeWidth="1.9" />
+            <path className="s365-eco-nofill" d="M 161.5 491.5 L 170 498 L 178.5 491.5" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="170" y="535" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">Email Marketing</text>
           </g>
 
           <g className="s365-eco-card-c" filter="url(#s365-eco-cardShadow)">
-            <rect x="28" y="300" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse s365-eco-nofill" x="28" y="300" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="109" y="312" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="28" y="300" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse s365-eco-nofill" x="28" y="300" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="109" y="311" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <path className="s365-eco-nofill" d="M 126 319.5 L 134 322.8 V 328.8 C 134 333.8 130.6 337.9 126 339.4 C 121.4 337.9 118 333.8 118 328.8 V 322.8 L 126 319.5 Z" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinejoin="round" />
-            <path className="s365-eco-nofill" d="M 122.6 329.3 L 125 331.7 L 129.6 327.1" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="126" y="365" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">Software QA (SQA)</text>
+            <path className="s365-eco-nofill" d="M 126 318.5 L 134 321.8 V 327.8 C 134 332.8 130.6 336.9 126 338.4 C 121.4 336.9 118 332.8 118 327.8 V 321.8 L 126 318.5 Z" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinejoin="round" />
+            <path className="s365-eco-nofill" d="M 122.6 328.3 L 125 330.7 L 129.6 326.1" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="126" y="366" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">Software QA (SQA)</text>
           </g>
 
           <g className="s365-eco-card-d" filter="url(#s365-eco-cardShadow)">
-            <rect x="72" y="131" width="196" height="80" rx="18" fill="#FFFFFF" />
-            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="72" y="131" width="196" height="80" rx="18" fill="none" stroke="#E2E8F0" strokeWidth="1.4" />
-            <rect x="153" y="143" width="34" height="34" rx="10" fill="#FFF1F2" />
+            <rect x="72" y="131" width="196" height="80" rx="16" className="s365-eco-card-bg" />
+            <rect className="s365-eco-border-pulse-alt s365-eco-nofill" x="72" y="131" width="196" height="80" rx="16" fill="none" stroke="#E3E7ED" strokeWidth="1.25" />
+            <rect x="153" y="142" width="34" height="34" rx="10" className="s365-eco-card-icon-bg" />
 
-            <rect className="s365-eco-nofill" x="162" y="152" width="16" height="16" rx="2" fill="none" stroke="#E11D48" strokeWidth="1.7" strokeDasharray="3 2" />
-            <path className="s365-eco-nofill" d="M 166 164 L 174 156 M 170.5 155.5 L 174.5 159.5" fill="none" stroke="#FF003C" strokeWidth="1.9" strokeLinecap="round" />
-            <circle cx="162" cy="152" r="2" fill="#E11D48" />
-            <circle cx="178" cy="152" r="2" fill="#E11D48" />
-            <circle cx="162" cy="168" r="2" fill="#E11D48" />
-            <circle cx="178" cy="168" r="2" fill="#E11D48" />
-            <text x="170" y="196" textAnchor="middle" className="s365-eco-font" fontSize="13" fontWeight="700" fill="#0F172A">UI/UX &amp; Brand Design</text>
+            <rect className="s365-eco-nofill" x="162" y="151" width="16" height="16" rx="2" fill="none" stroke="#E11D48" strokeWidth="1.7" strokeDasharray="3 2" />
+            <path className="s365-eco-nofill" d="M 166 163 L 174 155 M 170.5 154.5 L 174.5 158.5" fill="none" stroke="#E11D48" strokeWidth="1.9" strokeLinecap="round" />
+            <circle cx="162" cy="151" r="2" fill="#E11D48" />
+            <circle cx="178" cy="151" r="2" fill="#E11D48" />
+            <circle cx="162" cy="167" r="2" fill="#E11D48" />
+            <circle cx="178" cy="167" r="2" fill="#E11D48" />
+            <text x="170" y="197" textAnchor="middle" className="s365-eco-font s365-eco-card-label" fontSize="14.5" fontWeight="600" letterSpacing="-0.01em">UI/UX &amp; Brand Design</text>
           </g>
         </svg>
       </div>
