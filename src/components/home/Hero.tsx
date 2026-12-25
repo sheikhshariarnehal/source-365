@@ -7,7 +7,8 @@ import Image, { StaticImageData } from 'next/image';
 import Marquee from '@/components/shared/Marquee';
 import type { PartnerLogoRecord } from '@/lib/data/types';
 import RevealAnimation from '../animation/RevealAnimation';
-import LinkButton from '../ui/button/LinkButton';
+import { ButtonWithIcon } from '../ui/button/ButtonWithIcon';
+import Link from 'next/link';
 import HeroAnimation from './HeroAnimation';
 
 interface AvatarData {
@@ -66,76 +67,70 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
 
   return (
     <RevealAnimation delay={0.1}>
-      <section className="relative z-10 bg-[url('/images/ns-img-291.png')] bg-cover bg-center bg-no-repeat pt-[160px] pb-[80px] md:pt-[180px] md:pb-[90px] lg:pt-[200px] lg:pb-[100px] 2xl:pt-[240px]">
+      <section className="relative z-10 overflow-x-clip bg-[url('/images/ns-img-291.png')] bg-cover bg-center bg-no-repeat pt-[120px] pb-12 sm:pt-[128px] sm:pb-14 lg:flex lg:min-h-svh lg:flex-col lg:pt-[116px] lg:pb-8 xl:pt-[124px] xl:pb-10">
         {/* Dark mode background overlay for high contrast readability */}
         <div className="absolute inset-0 -z-10 hidden dark:block bg-[#070B10]/92 pointer-events-none" />
 
         {/* dot bg  */}
-        <figure className="absolute bottom-0 left-1/2 -z-10 h-full w-full max-w-[1362px] -translate-x-1/2 pointer-events-none opacity-60 dark:opacity-20">
+        <figure className="absolute bottom-0 left-1/2 -z-10 h-full w-full max-w-[1362px] -translate-x-1/2 pointer-events-none opacity-55 dark:opacity-20">
           <Image src="/images/ns-img-292.svg" alt="Hero shape" className="h-auto w-full object-contain" width={1362} height={800} priority />
         </figure>
 
-        <div className="main-container z-10">
-          {/* Two-Column Split Layout: Details on Left, SVG Image Illustration on Right */}
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-12 2xl:gap-16 mb-16 lg:mb-20">
-            {/* Left Column: Details (Badge, Heading, Subtitle, CTAs, Trust Indicator) */}
-            <div className="lg:col-span-7 xl:col-span-6 flex flex-col items-start text-left">
+        <div className="main-container z-10 flex w-full flex-col lg:flex-1 lg:justify-between">
+          {/* Two-Column Split Layout: Narrative on Left, Ecosystem Diagram on Right */}
+          <div className="grid grid-cols-1 items-center gap-10 lg:my-auto lg:grid-cols-12 lg:gap-10 lg:py-8 xl:gap-14 xl:py-10 mb-12 lg:mb-0">
+            {/* Left Column: Heading, Subtitle, CTAs, Trust Indicator */}
+            <div className="lg:col-span-6 flex flex-col items-start text-left">
               <RevealAnimation delay={0.1} direction="left" offset={30}>
-                <div>
-                  <h1 className="text-secondary dark:text-accent mb-5 font-semibold tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[52px] leading-[1.14] text-balance">
-                    Digital Agency for Custom Development &amp; Performance Marketing
-                  </h1>
-                </div>
+                <h1 className="text-secondary dark:text-accent max-w-[580px] font-semibold tracking-[-0.03em] text-heading-4 sm:text-heading-3 xl:text-heading-2 leading-[1.08] text-balance">
+                  Digital Agency for Custom Development &amp; Performance Marketing
+                </h1>
               </RevealAnimation>
 
               <RevealAnimation delay={0.2} direction="left" offset={30}>
-                <p className="text-secondary/75 dark:text-accent/75 mb-8 max-w-[560px] text-base sm:text-lg leading-[1.65]">
+                <p className="text-secondary/70 dark:text-accent/70 mt-5 max-w-[540px] text-tagline-1 sm:text-lg leading-[1.6] text-pretty">
                   We engineer high-impact web and mobile applications and execute ROI-driven marketing campaigns that turn traffic into measurable revenue.
                 </p>
               </RevealAnimation>
 
               <RevealAnimation delay={0.3} direction="left" offset={30}>
-                <ul className="mb-8 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:items-center">
-                  <li className="w-full sm:w-auto">
-                    <LinkButton
-                      href="/contact-us"
-                      className="btn btn-secondary btn-xl dark:btn-accent hover:btn-white dark:hover:btn-white-dark w-full sm:w-auto shadow-xl">
-                      Get Free Growth Consultation
-                    </LinkButton>
-                  </li>
-                  <li className="w-full sm:w-auto">
-                    <LinkButton
-                      href="/services"
-                      className="btn hover:btn-secondary dark:btn-dark btn-white btn-xl dark:bg-accent/20 dark:text-accent w-full border-0 sm:w-auto shadow-md">
-                      Explore Our Services
-                    </LinkButton>
-                  </li>
-                </ul>
+                <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
+                  <ButtonWithIcon
+                    href="/contact-us"
+                    label="Get Free Growth Consultation"
+                    className="h-12 w-full justify-center text-tagline-2 font-medium tracking-[-0.005em] sm:w-auto sm:justify-start"
+                  />
+                  <Link
+                    href="/services"
+                    className="inline-flex h-12 w-full items-center justify-center rounded-full border border-stroke-2 bg-white px-6 text-tagline-2 font-medium text-secondary transition-colors duration-200 hover:border-stroke-3 hover:bg-background-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:border-stroke-6 dark:bg-background-7 dark:text-accent dark:hover:border-stroke-7 dark:hover:bg-background-6 sm:w-auto whitespace-nowrap">
+                    Explore Our Services
+                  </Link>
+                </div>
               </RevealAnimation>
 
               {/* Avatars and Trust Indicator */}
               <RevealAnimation delay={0.4} direction="left" offset={30}>
-                <div className="flex items-center gap-x-4 pt-1 w-full max-w-[520px]">
-                  <div className="flex -space-x-3 shrink-0">
+                <div className="mt-8 flex w-full max-w-[520px] items-center gap-4 border-t border-stroke-2/80 pt-6 dark:border-stroke-6/80">
+                  <div className="flex shrink-0 -space-x-2.5">
                     {avatarData.map((avatar) => (
                       <Image
                         key={avatar.id}
-                        className="inline-block size-11 rounded-full bg-[#98AAC3] ring-2 ring-white dark:ring-black object-cover"
+                        className="inline-block size-10 rounded-full bg-background-3 object-cover ring-2 ring-white dark:ring-[#070B10]"
                         src={avatar.src}
                         alt={avatar.alt}
-                        width={44}
-                        height={44}
+                        width={40}
+                        height={40}
                       />
                     ))}
-                    <div className="text-secondary/80 text-tagline-3 inline-flex size-11 items-center justify-center rounded-full bg-[#98AAC3] font-semibold ring-2 ring-white dark:ring-black">
+                    <div className="inline-flex size-10 items-center justify-center rounded-full border border-primary-200 bg-primary-50 text-tagline-3 font-semibold tabular-nums text-primary-700 ring-2 ring-white dark:border-primary-500/30 dark:bg-primary-500/15 dark:text-primary-400 dark:ring-[#070B10]">
                       365+
                     </div>
                   </div>
-                  <div>
-                    <p className="text-secondary dark:text-accent text-tagline-2 block font-semibold">
+                  <div className="min-w-0">
+                    <p className="text-secondary dark:text-accent text-tagline-2 leading-[1.35] font-semibold tracking-[-0.01em]">
                       Dedicated Growth Partnership
                     </p>
-                    <p className="text-secondary/65 dark:text-accent/65 text-tagline-3 max-w-[280px]">
+                    <p className="text-secondary/65 dark:text-accent/65 mt-0.5 text-tagline-3 leading-[1.45]">
                       Assigned Key Account Managers &amp; daily campaign monitoring.
                     </p>
                   </div>
@@ -144,7 +139,7 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
             </div>
 
             {/* Right Column: Animated Vector Illustration */}
-            <div className="lg:col-span-5 xl:col-span-6 w-full flex items-center justify-center lg:justify-end">
+            <div className="lg:col-span-6 w-full flex items-center justify-center lg:justify-end">
               <RevealAnimation delay={0.25} direction="right" offset={40}>
                 <HeroAnimation />
               </RevealAnimation>
@@ -153,14 +148,14 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
 
           {/* Client Logos Strip Across Full Bottom - Infinite Animated Loop Marquee */}
           <RevealAnimation delay={0.5} instant={true}>
-            <div className="relative pt-8 lg:pt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-              <Marquee autoFill speed={35} pauseOnHover={true}>
-                <div className="flex items-center gap-8 sm:gap-10 lg:gap-12 pr-8 sm:pr-10 lg:pr-12">
+            <div className="relative border-t border-stroke-2/70 pt-7 dark:border-stroke-6/70 lg:pt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              <Marquee autoFill speed={32} pauseOnHover={true}>
+                <div className="flex items-center gap-5 sm:gap-7 lg:gap-9 pr-5 sm:pr-7 lg:pr-9">
                   {clientLogos.map((logo) => (
                     <figure
                       key={logo.id}
                       title={logo.name}
-                      className="flex aspect-square size-20 sm:size-24 lg:size-28 shrink-0 items-center justify-center overflow-hidden rounded-xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer">
+                      className="flex aspect-square size-16 sm:size-[72px] lg:size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-stroke-2/80 bg-white opacity-90 transition-all duration-300 hover:border-stroke-3 hover:opacity-100 dark:border-stroke-6/80 dark:bg-background-8">
                       <Image
                         src={logo.light}
                         alt={`${logo.name} logo`}
