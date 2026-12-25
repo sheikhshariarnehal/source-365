@@ -468,6 +468,76 @@ Common Styles all over the sites
   animation: heroFloatReverse 6.5s ease-in-out infinite;
 }
 
+/* ========== SOURCE 365 ECOSYSTEM HERO ANIMATIONS ========== */
+@keyframes s365EcoSpinCW {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes s365EcoSpinCCW {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+@keyframes s365EcoHeartbeat {
+  0%   { transform: scale(1); }
+  10%  { transform: scale(1.07); }
+  20%  { transform: scale(0.99); }
+  32%  { transform: scale(1.11); }
+  46%  { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+@keyframes s365EcoAura {
+  0%   { transform: scale(0.95); opacity: 0.45; }
+  12%  { transform: scale(1.12); opacity: 0.85; }
+  24%  { transform: scale(1.00); opacity: 0.55; }
+  34%  { transform: scale(1.22); opacity: 1.00; }
+  60%  { transform: scale(0.98); opacity: 0.45; }
+  100% { transform: scale(0.95); opacity: 0.45; }
+}
+@keyframes s365EcoShock {
+  0%   { transform: scale(0.92); opacity: 0.90; stroke-width: 3px; }
+  70%  { opacity: 0.15; }
+  100% { transform: scale(1.75); opacity: 0; stroke-width: 0.6px; }
+}
+@keyframes s365EcoRayShoot {
+  0%   { stroke-dashoffset: 262; opacity: 0; }
+  12%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes s365EcoArrowFlare {
+  0%, 42%, 100% { opacity: 0.55; }
+  68%, 80%      { opacity: 1; }
+}
+@keyframes s365EcoBorderGlow {
+  0%, 50%, 100% { stroke: #E2E8F0; stroke-width: 1.4px; }
+  72%, 82%      { stroke: #FF1744; stroke-width: 1.8px; }
+}
+@keyframes s365EcoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-4.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s365-eco-orbit-cw,
+  .s365-eco-orbit-ccw,
+  .s365-eco-heartbeat,
+  .s365-eco-aura-pulse,
+  .s365-eco-shock-1,
+  .s365-eco-shock-2,
+  .s365-eco-ray,
+  .s365-eco-ray-alt,
+  .s365-eco-arrow,
+  .s365-eco-arrow-alt,
+  .s365-eco-card-a,
+  .s365-eco-card-b,
+  .s365-eco-card-c,
+  .s365-eco-card-d,
+  .s365-eco-border-pulse,
+  .s365-eco-border-pulse-alt {
+    animation: none !important;
+  }
+}
+
 /* ========== INPUT AUTOFILL STYLING ========== */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 
@@ -479,6 +549,7 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
+
 .dark input:-webkit-autofill,
 .dark input:-webkit-autofill:hover, 
 .dark input:-webkit-autofill:focus, 
@@ -488,4 +559,3 @@ input:-webkit-autofill:active {
   caret-color: #fcfcfc !important;
   transition: background-color 5000s ease-in-out 0s;
 }
-

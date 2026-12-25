@@ -106,7 +106,7 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
                   <li className="w-full sm:w-auto">
                     <LinkButton
                       href="/services"
-                      className="btn hover:btn-secondary dark:btn-dark btn-white btn-xl dark:bg-accent/20 dark:text-secondary w-full border-0 sm:w-auto shadow-md">
+                      className="btn hover:btn-secondary dark:btn-dark btn-white btn-xl dark:bg-accent/20 dark:text-accent w-full border-0 sm:w-auto shadow-md">
                       Explore Our Services
                     </LinkButton>
                   </li>
@@ -160,7 +160,7 @@ const Hero = ({ partnerLogos }: { partnerLogos?: PartnerLogoRecord[] }) => {
                     <figure
                       key={logo.id}
                       title={logo.name}
-                      className="flex aspect-square size-28 sm:size-32 lg:size-36 shrink-0 items-center justify-center overflow-hidden rounded-2xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer">
+                      className="flex aspect-square size-20 sm:size-24 lg:size-28 shrink-0 items-center justify-center overflow-hidden rounded-xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer">
                       <Image
                         src={logo.light}
                         alt={`${logo.name} logo`}
