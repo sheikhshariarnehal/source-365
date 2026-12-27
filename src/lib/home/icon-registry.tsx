@@ -1,6 +1,8 @@
 import {
   Activity,
   BarChart3,
+  Calendar,
+  HeartHandshake,
   Briefcase,
   CheckCircle2,
   Code2,
@@ -40,6 +42,8 @@ export const LUCIDE_ICON_MAP: Record<string, LucideIcon> = {
   palette: Palette,
   cpu: Cpu,
   activity: Activity,
+  calendar: Calendar,
+  'heart-handshake': HeartHandshake,
   briefcase: Briefcase,
   sparkles: Sparkles,
   'check-circle': CheckCircle2,

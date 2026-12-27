@@ -39,11 +39,17 @@ import CustomPagesTab from '@/components/admin/modules/custom-pages/CustomPagesT
 import { CustomFormLabel, CustomTextField } from '@/components/admin/modernize/forms/FormPrimitives';
 import DashboardCard from '@/components/admin/modernize/shared/DashboardCard';
 import PageContainer from '@/components/admin/modernize/shared/PageContainer';
+import BusinessScaleUpTab from '@/components/admin/modules/business-scale-up/BusinessScaleUpTab';
 import type {
   AboutMissionContent,
   AboutSuccessContent,
   AboutVisionContent,
   AboutWhyChooseContent,
+  BusinessCtaContent,
+  BusinessFaqContent,
+  BusinessHeroContent,
+  BusinessResultsContent,
+  BusinessTestimonialsContent,
   CustomPageSummary,
   HomeOverviewContent,
   PartnerLogoRecord,
@@ -59,11 +65,16 @@ interface SiteContentClientProps {
   aboutSuccess: AboutSuccessContent;
   aboutWhyChoose: AboutWhyChooseContent;
   customPages: CustomPageSummary[];
+  businessHero: BusinessHeroContent;
+  businessResults: BusinessResultsContent;
+  businessTestimonials: BusinessTestimonialsContent;
+  businessFaq: BusinessFaqContent;
+  businessCta: BusinessCtaContent;
 }
 
 export default function SiteContentClient(props: SiteContentClientProps) {
   const router = useRouter();
-  const [tab, setTab] = useState<'logos' | 'overview' | 'whyus' | 'about' | 'custom-pages'>('logos');
+  const [tab, setTab] = useState<'logos' | 'overview' | 'whyus' | 'business-scale-up' | 'about' | 'custom-pages'>('logos');
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ open: false, message: '', severity: 'success' });
 
@@ -181,6 +192,7 @@ export default function SiteContentClient(props: SiteContentClientProps) {
           <Tab value="logos" label={`Partner Logos (${props.logos.length})`} />
           <Tab value="overview" label="Home Overview & Stats" />
           <Tab value="whyus" label="Why Source 365 Media" />
+          <Tab value="business-scale-up" label="Business Scale-Up" />
           <Tab value="about" label="About Page Sections" />
           <Tab value="custom-pages" label={`Custom Pages (${props.customPages.length})`} />
         </Tabs>
@@ -412,6 +424,18 @@ export default function SiteContentClient(props: SiteContentClientProps) {
               </Button>
             </Box>
           </Stack>
+        ) : null}
+
+        {tab === 'business-scale-up' ? (
+          <BusinessScaleUpTab
+            hero={props.businessHero}
+            results={props.businessResults}
+            testimonials={props.businessTestimonials}
+            faq={props.businessFaq}
+            cta={props.businessCta}
+            onFeedback={(message, severity = 'success') => setFeedback({ open: true, message, severity })}
+            onSaved={() => router.refresh()}
+          />
         ) : null}
 
         {tab === 'about' ? (

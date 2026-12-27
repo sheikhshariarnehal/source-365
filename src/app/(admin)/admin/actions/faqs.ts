@@ -43,6 +43,7 @@ export async function saveFaqCategory(input: z.infer<typeof categorySchema>) {
 
   updateTag(CACHE_TAGS.faqs);
   revalidatePath('/faq');
+  revalidatePath('/business-scale-up');
   revalidatePath('/admin/faqs');
   return { ok: true };
 }
@@ -58,6 +59,7 @@ export async function deleteFaqCategory(id: string) {
 
   updateTag(CACHE_TAGS.faqs);
   revalidatePath('/faq');
+  revalidatePath('/business-scale-up');
   revalidatePath('/admin/faqs');
   return { ok: true };
 }
@@ -84,6 +86,7 @@ export async function saveFaqItem(input: z.infer<typeof faqItemSchema>) {
 
   updateTag(CACHE_TAGS.faqs);
   revalidatePath('/faq');
+  revalidatePath('/business-scale-up');
   revalidatePath('/admin/faqs');
   return { ok: true };
 }
@@ -99,6 +102,7 @@ export async function deleteFaqItem(id: string) {
 
   updateTag(CACHE_TAGS.faqs);
   revalidatePath('/faq');
+  revalidatePath('/business-scale-up');
   revalidatePath('/admin/faqs');
   return { ok: true };
 }

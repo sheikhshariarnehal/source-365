@@ -10,6 +10,11 @@ import type {
   AboutVisionContent,
   AboutWhyChooseContent,
   BlogPostRow,
+  BusinessCtaContent,
+  BusinessFaqContent,
+  BusinessHeroContent,
+  BusinessResultsContent,
+  BusinessTestimonialsContent,
   ClientReviewRow,
   CustomPageRow,
   FaqCategoryWithItems,
@@ -220,6 +225,62 @@ async function getSiteSectionRaw<T>(sectionKey: string, tag: string): Promise<T 
     .maybeSingle();
 
   return (data?.content as T) ?? null;
+}
+
+export const getBusinessHeroSection = () =>
+  getSiteSectionRaw<BusinessHeroContent>('business_hero', CACHE_TAGS.businessHero);
+
+export const getBusinessResultsSection = () =>
+  getSiteSectionRaw<BusinessResultsContent>('business_results', CACHE_TAGS.businessResults);
+
+export const getBusinessTestimonialsSection = () =>
+  getSiteSectionRaw<BusinessTestimonialsContent>('business_testimonials', CACHE_TAGS.businessTestimonials);
+
+export const getBusinessFaqSection = () =>
+  getSiteSectionRaw<BusinessFaqContent>('business_faq', CACHE_TAGS.businessFaq);
+
+export const getBusinessCtaSection = () =>
+  getSiteSectionRaw<BusinessCtaContent>('business_cta', CACHE_TAGS.businessCta);
+
+export async function getBusinessScaleUpFaqs(): Promise<FaqCategoryWithItems['items']> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.faqs);
+
+  const supabase = createPublicSupabaseClient();
+  const { data: category } = await supabase
+    .from('faq_categories')
+    .select('id')
+    .eq('slug', 'business-scale-up')
+    .eq('is_active', true)
+    .maybeSingle();
+
+  if (!category) {return [];}
+
+  const { data } = await supabase
+    .from('faq_items')
+    .select('*')
+    .eq('category_id', category.id)
+    .eq('is_published', true)
+    .order('display_order', { ascending: true });
+
+  return (data as FaqCategoryWithItems['items']) ?? [];
+}
+
+export async function getBusinessScaleUpStories(): Promise<PartnerStoryRow[]> {
+  'use cache';
+  cacheLife('days');
+  cacheTag(CACHE_TAGS.partnerStories);
+
+  const supabase = createPublicSupabaseClient();
+  const { data } = await supabase
+    .from('partner_stories')
+    .select('*')
+    .eq('is_published', true)
+    .eq('show_on_business_scale_up', true)
+    .order('display_order', { ascending: true });
+
+  return (data as PartnerStoryRow[]) ?? [];
 }
 
 export const getHomeHeroSection = () =>

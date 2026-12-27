@@ -13,6 +13,9 @@ interface TestimonialProps {
   gradientClassName?: string;
   cardClassName?: string;
   showBadge?: boolean;
+  badgeText?: string;
+  heading?: string;
+  description?: string;
   stories?: PartnerVideoTestimonial[];
 }
 
@@ -246,6 +249,9 @@ const Testimonial = ({
   bgClassName = 'bg-white dark:bg-black',
   cardClassName,
   showBadge = false,
+  badgeText = 'Partner Stories',
+  heading = 'What Our Partners Say',
+  description = 'Hear directly from founders and teams scaling their digital products and campaigns with Source 365.',
   stories,
 }: TestimonialProps = {}) => {
   const storyItems = stories && stories.length > 0 ? stories : partnerVideoTestimonials;
@@ -363,12 +369,12 @@ const Testimonial = ({
           <div className="mb-10 md:mb-12 text-center space-y-3">
             {showBadge && (
               <div className="inline-flex items-center justify-center rounded-full border border-stroke-2 dark:border-stroke-6 bg-background-2 dark:bg-background-8 px-4.5 py-1.5 text-xs md:text-sm font-normal text-secondary/80 dark:text-accent/80 shadow-2xs">
-                <span>Partner Stories</span>
+                <span>{badgeText}</span>
               </div>
             )}
-            <h2 className="font-medium text-secondary dark:text-accent">What Our Partners Say</h2>
+            <h2 className="font-medium text-secondary dark:text-accent">{heading}</h2>
             <p className="mx-auto max-w-[600px] leading-relaxed text-secondary/70 dark:text-accent/70 text-balance">
-              Hear directly from founders and teams scaling their digital products and campaigns with Source 365.
+              {description}
             </p>
           </div>
 

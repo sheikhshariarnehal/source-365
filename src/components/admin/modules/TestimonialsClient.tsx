@@ -64,6 +64,7 @@ export default function TestimonialsClient({
   const [sCapHighlight, setSCapHighlight] = useState('');
   const [sOrder, setSOrder] = useState(1);
   const [sPublished, setSPublished] = useState(true);
+  const [sBusinessScaleUp, setSBusinessScaleUp] = useState(false);
 
   const [reviewDialog, setReviewDialog] = useState(false);
   const [reviewId, setReviewId] = useState<string | undefined>(undefined);
@@ -92,6 +93,7 @@ export default function TestimonialsClient({
     setSCapHighlight('');
     setSOrder(stories.length + 1);
     setSPublished(true);
+    setSBusinessScaleUp(false);
     setStoryDialog(true);
   };
 
@@ -109,6 +111,7 @@ export default function TestimonialsClient({
     setSCapHighlight(s.caption_highlight);
     setSOrder(s.display_order);
     setSPublished(s.is_published);
+    setSBusinessScaleUp(s.show_on_business_scale_up ?? false);
     setStoryDialog(true);
   };
 
@@ -154,6 +157,7 @@ export default function TestimonialsClient({
         caption_highlight: sCapHighlight,
         display_order: Number(sOrder) || 0,
         is_published: sPublished,
+        show_on_business_scale_up: sBusinessScaleUp,
       });
       setStoryDialog(false);
       setFeedback({ open: true, message: 'Partner Story saved and Homepage cache refreshed.', severity: 'success' });
@@ -389,10 +393,16 @@ export default function TestimonialsClient({
                 <CustomTextField fullWidth type="number" value={sOrder} onChange={(e) => setSOrder(Number(e.target.value))} />
               </Grid>
               <Grid size={{ xs: 12, sm: 8 }} display="flex" alignItems="flex-end">
-                <FormControlLabel
-                  control={<Switch checked={sPublished} onChange={(e) => setSPublished(e.target.checked)} />}
-                  label="Published"
-                />
+                <Stack>
+                  <FormControlLabel
+                    control={<Switch checked={sPublished} onChange={(e) => setSPublished(e.target.checked)} />}
+                    label="Published"
+                  />
+                  <FormControlLabel
+                    control={<Switch checked={sBusinessScaleUp} onChange={(e) => setSBusinessScaleUp(e.target.checked)} />}
+                    label="Show on Business Scale-Up"
+                  />
+                </Stack>
               </Grid>
             </Grid>
           </DialogContent>

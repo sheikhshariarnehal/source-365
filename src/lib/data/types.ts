@@ -60,6 +60,69 @@ export interface PartnerStoryRow {
   caption_highlight: string;
   display_order: number;
   is_published: boolean;
+  show_on_business_scale_up?: boolean;
+}
+
+export interface BusinessSectionVisibility {
+  is_visible: boolean;
+}
+
+export interface BusinessHeroContent extends BusinessSectionVisibility {
+  seo_title: string;
+  seo_description: string;
+  heading: string;
+  description: string;
+  badges: string[];
+  primary_cta_label: string;
+  primary_cta_href: string;
+  secondary_cta_label: string;
+  secondary_cta_href: string;
+  image_url: string;
+  image_alt: string;
+  phone_label: string;
+  phone_href: string;
+  website_label: string;
+  website_href: string;
+}
+
+export interface BusinessResultsContent extends BusinessSectionVisibility {
+  badge: string;
+  heading: string;
+  description: string;
+  cards: Array<{
+    id: string;
+    icon: string;
+    value: string;
+    suffix: string;
+    label: string;
+    sublabel: string;
+  }>;
+}
+
+export interface BusinessTestimonialsContent extends BusinessSectionVisibility {
+  badge: string;
+  heading: string;
+  description: string;
+}
+
+export interface BusinessFaqContent extends BusinessSectionVisibility {
+  badge: string;
+  heading: string;
+  description: string;
+}
+
+export interface BusinessCtaContent extends BusinessSectionVisibility {
+  badge: string;
+  heading: string;
+  description: string;
+  phone_label: string;
+  phone_href: string;
+  website_label: string;
+  website_href: string;
+  primary_cta_label: string;
+  primary_cta_href: string;
+  secondary_cta_label: string;
+  secondary_cta_href: string;
 }
 
 export interface ClientReviewRow {

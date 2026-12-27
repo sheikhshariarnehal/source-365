@@ -19,6 +19,7 @@ const partnerStorySchema = z.object({
   caption_highlight: z.string().max(120).default(''),
   display_order: z.number().int().default(0),
   is_published: z.boolean().default(true),
+  show_on_business_scale_up: z.boolean().default(false),
 });
 
 const clientReviewSchema = z.object({
@@ -49,6 +50,7 @@ export async function savePartnerStory(input: z.infer<typeof partnerStorySchema>
     caption_highlight: parsed.caption_highlight.trim(),
     display_order: parsed.display_order,
     is_published: parsed.is_published,
+    show_on_business_scale_up: parsed.show_on_business_scale_up,
   };
 
   const { error } = parsed.id
