@@ -3,16 +3,7 @@ import AchievementsSection from './sections/AchievementsSection';
 import Testimonial from '@/components/home/Testimonial';
 import FaqSection from './sections/FaqSection';
 import CtaSection from './sections/CtaSection';
-import type {
-  BusinessCtaContent,
-  BusinessFaqContent,
-  BusinessHeroContent,
-  BusinessResultsContent,
-  BusinessTestimonialsContent,
-  FaqItemRow,
-  PartnerStoryRow,
-} from '@/lib/data/types';
-import { mapPartnerStoryRow } from '@/lib/data/types';
+import { mapPartnerStoryRow, type BusinessCtaContent, type BusinessFaqContent, type BusinessHeroContent, type BusinessResultsContent, type BusinessTestimonialsContent, type FaqItemRow, type PartnerStoryRow } from '@/lib/data/types';
 
 interface BusinessScaleUpViewProps {
   hero?: BusinessHeroContent | null;
