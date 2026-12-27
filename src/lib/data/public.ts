@@ -13,7 +13,13 @@ import type {
   ClientReviewRow,
   CustomPageRow,
   FaqCategoryWithItems,
+  HomeAuditContent,
+  HomeCtaContent,
+  HomeHeroContent,
   HomeOverviewContent,
+  HomeProcessContent,
+  HomeServicesContent,
+  HomeWhyUsContent,
   PartnerLogoRecord,
   PartnerStoryRow,
   PortfolioProjectRow,
@@ -216,11 +222,29 @@ async function getSiteSectionRaw<T>(sectionKey: string, tag: string): Promise<T 
   return (data?.content as T) ?? null;
 }
 
+export const getHomeHeroSection = () =>
+  getSiteSectionRaw<HomeHeroContent>('home_hero', CACHE_TAGS.homeHero);
+
+export const getHomeServicesSection = () =>
+  getSiteSectionRaw<HomeServicesContent>('home_services', CACHE_TAGS.homeServices);
+
+export const getHomeProcessSection = () =>
+  getSiteSectionRaw<HomeProcessContent>('home_process', CACHE_TAGS.homeProcess);
+
 export const getHomeOverviewSection = () =>
   getSiteSectionRaw<HomeOverviewContent>('home_overview', CACHE_TAGS.homeOverview);
 
+export const getHomeWhyUsSection = () =>
+  getSiteSectionRaw<HomeWhyUsContent>('home_why_us', CACHE_TAGS.homeWhyUs);
+
 export const getWhyUsMediaSection = () =>
   getSiteSectionRaw<WhyUsMediaContent>('home_why_us_media', CACHE_TAGS.whyUsMedia);
+
+export const getHomeAuditSection = () =>
+  getSiteSectionRaw<HomeAuditContent>('home_audit', CACHE_TAGS.homeAudit);
+
+export const getHomeCtaSection = () =>
+  getSiteSectionRaw<HomeCtaContent>('home_cta', CACHE_TAGS.homeCta);
 
 export const getAboutVisionSection = () =>
   getSiteSectionRaw<AboutVisionContent>('about_vision', CACHE_TAGS.aboutSections);

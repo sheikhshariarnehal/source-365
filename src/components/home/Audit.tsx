@@ -1,35 +1,20 @@
 'use client';
 
 import Image from 'next/image';
+import { Phone } from 'lucide-react';
+import type { HomeAuditContent } from '@/lib/data/types';
+import { DEFAULT_HOME_AUDIT } from '@/lib/home/defaults';
 import RevealAnimation from '../animation/RevealAnimation';
 import { ButtonWithIcon } from '../ui/button/ButtonWithIcon';
-import { Phone } from 'lucide-react';
 
-interface AuditItem {
-  id: number;
-  title: string;
-  description: string;
-}
+const Audit = ({ data }: { data?: HomeAuditContent | null }) => {
+  const section = {
+    ...DEFAULT_HOME_AUDIT,
+    ...(data ?? {}),
+    checklist:
+      data?.checklist && data.checklist.length > 0 ? data.checklist : DEFAULT_HOME_AUDIT.checklist,
+  };
 
-const auditChecklist: AuditItem[] = [
-  {
-    id: 1,
-    title: 'Competitor & Market Intelligence:',
-    description: 'Benchmarking your ad strategies against industry leaders to uncover winning traffic angles.',
-  },
-  {
-    id: 2,
-    title: 'Funnel & Tracking Health Check:',
-    description: 'Pinpointing conversion leaks, tracking discrepancies, and pixel fidelity across your funnel.',
-  },
-  {
-    id: 3,
-    title: 'Custom 30-Day Growth Roadmap:',
-    description: 'A step-by-step sprint plan with realistic ROI milestones, creative guidelines, and budget allocation.',
-  },
-];
-
-const Audit = () => {
   return (
     <RevealAnimation delay={0.1}>
       <section
@@ -42,13 +27,13 @@ const Audit = () => {
               <div className="space-y-4">
                 <RevealAnimation delay={0.2}>
                   <h2 className="text-secondary dark:text-accent font-medium text-balance">
-                    Get a personalized digital audit &amp; scaling plan
+                    {section.heading}
                   </h2>
                 </RevealAnimation>
 
                 <RevealAnimation delay={0.3}>
                   <p className="text-secondary/70 dark:text-accent/70 leading-relaxed max-w-[520px]">
-                    We analyze your ad accounts, funnel architecture, and conversion tracking to show you exactly how Source 365 can eliminate wasted spend and accelerate customer acquisition — 100% free before you commit.
+                    {section.description}
                   </p>
                 </RevealAnimation>
               </div>
@@ -56,9 +41,8 @@ const Audit = () => {
               {/* Service-style Checklist */}
               <RevealAnimation delay={0.35}>
                 <ul className="space-y-4 sm:space-y-5">
-                  {auditChecklist.map((item) => (
+                  {section.checklist.map((item) => (
                     <li key={item.id} className="flex items-start gap-3.5">
-                      {/* Source 365 solid check badge */}
                       <div className="size-5 shrink-0 mt-1 rounded-full bg-primary-600 text-white dark:bg-primary-500 flex items-center justify-center">
                         <svg
                           width={20}
@@ -89,18 +73,18 @@ const Audit = () => {
               <RevealAnimation delay={0.4}>
                 <div className="pt-2 flex flex-wrap items-center gap-5">
                   <ButtonWithIcon
-                    href="/contact-us"
-                    label="Claim Your Free Digital Audit"
-                    aria-label="Claim your free personalized digital audit and scaling roadmap"
+                    href={section.cta_href}
+                    label={section.cta_label}
+                    aria-label={section.cta_label}
                   />
                   <a
-                    href="tel:01931623820"
-                    aria-label="Call Source 365 growth hotline at 01931-623820"
+                    href={section.phone_href}
+                    aria-label={section.phone_label}
                     className="group inline-flex items-center gap-2.5 text-sm font-medium text-secondary/70 dark:text-accent/70 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
                     <div className="flex size-8 items-center justify-center rounded-full border border-stroke-1 bg-background-2 text-secondary/75 group-hover:border-primary-500/40 group-hover:text-primary-600 dark:border-stroke-7 dark:bg-background-8 dark:text-accent/75 dark:group-hover:border-primary-400/40 dark:group-hover:text-primary-400 transition-colors">
                       <Phone size={13} />
                     </div>
-                    <span className="tabular-nums tracking-wide">Direct: 01931-623820</span>
+                    <span className="tabular-nums tracking-wide">{section.phone_label}</span>
                   </a>
                 </div>
               </RevealAnimation>
@@ -110,12 +94,11 @@ const Audit = () => {
             <div className="hidden lg:col-span-6 lg:flex items-center justify-center">
               <RevealAnimation delay={0.4} direction="left">
                 <div className="relative flex items-center justify-center w-full max-w-[520px] mx-auto">
-                  {/* Ambient subtle red glow for depth */}
                   <div className="absolute inset-4 -z-10 bg-[radial-gradient(circle_at_center,rgba(225,29,72,0.12),transparent_65%)] rounded-full blur-2xl" />
                   <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[460px]">
                     <Image
-                      src="/images/audit/adit_01.png"
-                      alt="Source 365 personalized digital audit and growth strategy illustration"
+                      src={section.image_url || DEFAULT_HOME_AUDIT.image_url}
+                      alt={section.image_alt || DEFAULT_HOME_AUDIT.image_alt}
                       fill
                       className="object-contain drop-shadow-2xl"
                       sizes="50vw"

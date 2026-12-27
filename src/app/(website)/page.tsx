@@ -9,7 +9,13 @@ import Steps from '@/components/home/Steps';
 import Testimonial from '@/components/home/Testimonial';
 import WhyUs from '@/components/home/WhyUs';
 import {
+  getHomeAuditSection,
+  getHomeCtaSection,
+  getHomeHeroSection,
   getHomeOverviewSection,
+  getHomeProcessSection,
+  getHomeServicesSection,
+  getHomeWhyUsSection,
   getPartnerLogos,
   getPublishedBlogPosts,
   getPublishedPartnerStories,
@@ -28,11 +34,30 @@ export const metadata: Metadata = {
 };
 
 const HomePage = async () => {
-  const [partnerLogos, portfolioRows, homeOverview, whyUsMedia, storyRows, blogRows] = await Promise.all([
+  const [
+    partnerLogos,
+    portfolioRows,
+    homeHero,
+    homeServices,
+    homeProcess,
+    homeOverview,
+    homeWhyUs,
+    whyUsMedia,
+    homeAudit,
+    homeCta,
+    storyRows,
+    blogRows,
+  ] = await Promise.all([
     getPartnerLogos(),
     getPublishedPortfolioProjects(),
+    getHomeHeroSection(),
+    getHomeServicesSection(),
+    getHomeProcessSection(),
     getHomeOverviewSection(),
+    getHomeWhyUsSection(),
     getWhyUsMediaSection(),
+    getHomeAuditSection(),
+    getHomeCtaSection(),
     getPublishedPartnerStories(),
     getPublishedBlogPosts(3),
   ]);
@@ -43,16 +68,16 @@ const HomePage = async () => {
 
   return (
     <main className="bg-white dark:bg-black">
-      <Hero partnerLogos={partnerLogos} />
-      <Services />
-      <Steps />
+      <Hero partnerLogos={partnerLogos} data={homeHero} />
+      <Services data={homeServices} />
+      <Steps data={homeProcess} />
       <PortfolioSection projects={projects} />
       <AboutOverview data={homeOverview} />
-      <WhyUs media={whyUsMedia} />
+      <WhyUs data={homeWhyUs} media={whyUsMedia} />
       <Testimonial stories={stories} />
-      <Audit />
+      <Audit data={homeAudit} />
       <Blog blogs={blogs} />
-      <CTA />
+      <CTA data={homeCta} />
     </main>
   );
 };

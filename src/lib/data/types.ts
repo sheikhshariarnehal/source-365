@@ -138,6 +138,53 @@ export interface ConsultationInquiryRow {
   updated_at: string;
 }
 
+export interface HomeHeroContent {
+  heading: string;
+  description: string;
+  primary_cta_label: string;
+  primary_cta_href: string;
+  secondary_cta_label: string;
+  secondary_cta_href: string;
+  trust_badge_count: string;
+  trust_title: string;
+  trust_subtitle: string;
+  trust_avatars: string[];
+  show_ecosystem_diagram: boolean;
+  show_partner_marquee: boolean;
+}
+
+export interface HomeServiceItem {
+  id: string;
+  icon_type: 'shape' | 'svg' | 'lucide';
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface HomeServicesContent {
+  badge: string;
+  heading: string;
+  description: string;
+  cta_label: string;
+  cta_href: string;
+  items: HomeServiceItem[];
+}
+
+export interface HomeProcessStepItem {
+  id: string;
+  step_number: string;
+  title: string;
+  description: string;
+  deliverable: string;
+  handoff: string;
+  icon: string;
+}
+
+export interface HomeProcessContent {
+  heading: string;
+  steps: HomeProcessStepItem[];
+}
+
 export interface HomeOverviewContent {
   heading: string;
   description: string;
@@ -157,11 +204,57 @@ export interface HomeOverviewContent {
   };
 }
 
+export interface HomeWhyUsFeatureItem {
+  id: string;
+  icon_type: 'shape' | 'lucide';
+  icon: string;
+  title: string;
+  description: string;
+  side: 'left' | 'right';
+}
+
+export interface HomeWhyUsContent {
+  badge: string;
+  heading: string;
+  description: string;
+  cta_label: string;
+  cta_href: string;
+  features: HomeWhyUsFeatureItem[];
+}
+
 export interface WhyUsMediaContent {
   media_type: 'image' | 'video';
   media_url: string;
   poster_url: string;
   alt_text: string;
+}
+
+export interface HomeAuditChecklistItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface HomeAuditContent {
+  heading: string;
+  description: string;
+  checklist: HomeAuditChecklistItem[];
+  cta_label: string;
+  cta_href: string;
+  phone_label: string;
+  phone_href: string;
+  image_url: string;
+  image_alt: string;
+}
+
+export interface HomeCtaContent {
+  heading: string;
+  description: string;
+  primary_cta_label: string;
+  primary_cta_href: string;
+  secondary_cta_label: string;
+  secondary_cta_href: string;
+  secondary_open_new_tab: boolean;
 }
 
 export interface AboutVisionContent {

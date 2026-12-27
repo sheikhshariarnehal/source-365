@@ -1,92 +1,50 @@
 'use client';
 
+import type { HomeProcessContent } from '@/lib/data/types';
+import { DEFAULT_HOME_PROCESS } from '@/lib/home/defaults';
+import { getLucideIcon } from '@/lib/home/icon-registry';
 import { cn } from '@/utils/cn';
-import { Check, Compass, Rocket, SearchCheck, TrendingUp, type LucideIcon } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useState } from 'react';
 import RevealAnimation from '../animation/RevealAnimation';
 
-interface ProcessItem {
-  id: number;
-  stepNumber: string;
-  title: string;
-  description: string;
-  deliverable: string;
-  handoff: string;
-  icon: LucideIcon;
-}
+const Steps = ({ data }: { data?: HomeProcessContent | null }) => {
+  const section = {
+    ...DEFAULT_HOME_PROCESS,
+    ...(data ?? {}),
+    steps: data?.steps && data.steps.length > 0 ? data.steps : DEFAULT_HOME_PROCESS.steps,
+  };
 
-const processItems: ProcessItem[] = [
-  {
-    id: 1,
-    stepNumber: '01',
-    title: 'Business Analysis',
-    description:
-      'Deep-dive audit of your business model, market landscape, competitors, and current digital funnel to uncover concrete growth gaps.',
-    deliverable: 'Audit & opportunity map',
-    handoff: 'Unlocks Build Strategy',
-    icon: SearchCheck,
-  },
-  {
-    id: 2,
-    stepNumber: '02',
-    title: 'Build Strategy',
-    description:
-      'Custom growth roadmap combining market research, funnel architecture, content guidelines, and Server-Side Tracking blueprints.',
-    deliverable: 'Funnel & tracking blueprint',
-    handoff: 'Unlocks Execution',
-    icon: Compass,
-  },
-  {
-    id: 3,
-    stepNumber: '03',
-    title: 'Execution',
-    description:
-      'End-to-end delivery across custom web and app development, creative production, SQA testing, and targeted ad campaigns.',
-    deliverable: 'Engineering & campaign launch',
-    handoff: 'Unlocks Monitoring & Scale',
-    icon: Rocket,
-  },
-  {
-    id: 4,
-    stepNumber: '04',
-    title: 'Monitoring & Scale',
-    description:
-      'Daily campaign oversight by a dedicated Key Account Manager, with 7, 15, and 30-day performance reports to scale winning channels.',
-    deliverable: 'Daily updates & 7/15/30-day reports',
-    handoff: 'Compounds every 7 / 15 / 30 days',
-    icon: TrendingUp,
-  },
-];
-
-const progressWidths = ['w-1/4', 'w-1/2', 'w-3/4', 'w-full'] as const;
-
-const Steps = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const safeIndex = Math.min(activeIndex, section.steps.length - 1);
+  const totalSteps = section.steps.length;
+  const totalFormatted = String(totalSteps).padStart(2, '0');
+  const progressPercent = Math.round(((safeIndex + 1) / totalSteps) * 100);
 
   return (
     <RevealAnimation delay={0.1}>
       <section
         className="bg-white pt-14 pb-14 md:pt-16 md:pb-16 lg:pt-[88px] lg:pb-[88px] xl:pt-[100px] xl:pb-[100px] dark:bg-black"
-        aria-label="Our Growth Process">
+        aria-label={section.heading}>
         <div className="main-container">
           {/* Header + Live Phase Progress Indicator */}
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between md:mb-12">
             <RevealAnimation delay={0.15}>
               <h2 className="text-secondary dark:text-accent font-medium max-w-[600px] text-balance">
-                Our Growth Process
+                {section.heading}
               </h2>
             </RevealAnimation>
 
             {/* Interactive Phase Readout */}
             <div className="flex items-center gap-3 text-tagline-2 text-secondary/70 dark:text-accent/70">
               <span className="font-medium tabular-nums text-primary-600 dark:text-primary-400">
-                {processItems[activeIndex].stepNumber} / 04
+                {section.steps[safeIndex].step_number} / {totalFormatted}
               </span>
               <span aria-hidden="true" className="text-stroke-3 dark:text-stroke-6">
                 &middot;
               </span>
               <span className="font-medium text-secondary dark:text-accent">
-                {processItems[activeIndex].handoff}
+                {section.steps[safeIndex].handoff}
               </span>
             </div>
           </div>
@@ -95,24 +53,22 @@ const Steps = () => {
           <div aria-hidden="true" className="relative mb-6 hidden lg:block">
             <div className="h-[2px] w-full overflow-hidden rounded-full bg-stroke-2 dark:bg-stroke-6">
               <div
-                className={cn(
-                  'h-full rounded-full bg-primary-600 transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:bg-primary-400',
-                  progressWidths[activeIndex],
-                )}
+                style={{ width: `${progressPercent}%` }}
+                className="h-full rounded-full bg-primary-600 transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:bg-primary-400"
               />
             </div>
           </div>
 
-          {/* 4-Column Interactive Process Grid */}
+          {/* Responsive Interactive Process Grid */}
           <div
             role="tablist"
             aria-label="Growth process phases"
             className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {processItems.map((process, index) => {
-              const Icon = process.icon;
-              const isActive = index === activeIndex;
-              const isReached = index <= activeIndex;
-              const isCompleted = index < activeIndex;
+            {section.steps.map((process, index) => {
+              const Icon = getLucideIcon(process.icon);
+              const isActive = index === safeIndex;
+              const isReached = index <= safeIndex;
+              const isCompleted = index < safeIndex;
 
               return (
                 <RevealAnimation key={process.id} delay={0.18 + index * 0.06}>
@@ -151,7 +107,7 @@ const Steps = () => {
                             : 'text-secondary/45 dark:text-accent/45',
                         )}>
                         {isCompleted && <Check className="size-3.5 stroke-[2.5]" />}
-                        <span>{process.stepNumber}</span>
+                        <span>{process.step_number}</span>
                       </span>
                     </div>
 

@@ -85,9 +85,11 @@ export async function saveSiteSection(
   if (cleanKey === 'home_overview') {
     updateTag(CACHE_TAGS.homeOverview);
     revalidatePath('/');
+    revalidatePath('/admin/home');
   } else if (cleanKey === 'home_why_us_media') {
     updateTag(CACHE_TAGS.whyUsMedia);
     revalidatePath('/');
+    revalidatePath('/admin/home');
   } else if (cleanKey === 'site_settings') {
     updateTag(CACHE_TAGS.settings);
     revalidatePath('/contact-us');

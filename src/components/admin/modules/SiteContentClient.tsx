@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -25,7 +26,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
-import { IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+import { IconEdit, IconExternalLink, IconPlus, IconTrash } from '@tabler/icons-react';
 import {
   deletePartnerLogo,
   savePartnerLogo,
@@ -165,7 +166,17 @@ export default function SiteContentClient(props: SiteContentClientProps) {
     <PageContainer title="Site Content — Source 365 Admin" description="Manage Partner Logos, Stats, Media, About sections, and Custom Pages">
       <DashboardCard
         title="Site Content Manager"
-        subtitle="Control dynamic Homepage sections, About Us content blocks, and Custom HTML Pages">
+        subtitle="Control dynamic Homepage sections, About Us content blocks, and Custom HTML Pages"
+        action={
+          <Button
+            component={Link}
+            href="/admin/home"
+            variant="outlined"
+            size="small"
+            endIcon={<IconExternalLink size={15} />}>
+            Open Home Page Editor
+          </Button>
+        }>
         <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ mb: 3 }}>
           <Tab value="logos" label={`Partner Logos (${props.logos.length})`} />
           <Tab value="overview" label="Home Overview & Stats" />
