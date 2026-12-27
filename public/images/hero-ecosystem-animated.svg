@@ -1,338 +1,5 @@
 <svg width="920" height="680" viewBox="0 0 920 680" fill="none" xmlns="http://www.w3.org/2000/svg">
 <style>
-@keyframes kf_Vector_23_transform_0 {
-  0% {
-    transform: translateX(460px) translateY(250px);
-  }
-  4.5% {
-    transform: translateX(460px) translateY(250px);
-  }
-  85.59% {
-    transform: translateX(460px) translateY(110px);
-  }
-  100% {
-    transform: translateX(460px) translateY(110px);
-  }
-}
-@keyframes kf_Vector_23_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  4.5% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  14.23% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  70.99% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.59% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_23 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_23_transform_0 2.22s linear infinite,
-    kf_Vector_23_opacity_0 2.22s linear infinite;
-}
-@keyframes kf_Vector_24_transform_0 {
-  0% {
-    transform: translateX(522px) translateY(278px);
-  }
-  18.92% {
-    transform: translateX(522px) translateY(278px);
-  }
-  100% {
-    transform: translateX(642px) translateY(171px);
-  }
-}
-@keyframes kf_Vector_24_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  18.92% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  28.65% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.41% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_24 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_24_transform_0 2.22s linear infinite,
-    kf_Vector_24_opacity_0 2.22s linear infinite;
-}
-@keyframes kf_Vector_25_transform_0 {
-  0% {
-    transform: translateX(550px) translateY(340px);
-  }
-  4.5% {
-    transform: translateX(550px) translateY(340px);
-  }
-  85.59% {
-    transform: translateX(686px) translateY(340px);
-  }
-  100% {
-    transform: translateX(686px) translateY(340px);
-  }
-}
-@keyframes kf_Vector_25_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  4.5% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  14.23% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  70.99% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.59% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_25 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_25_transform_0 2.22s linear infinite,
-    kf_Vector_25_opacity_0 2.22s linear infinite;
-}
-@keyframes kf_Vector_26_transform_0 {
-  0% {
-    transform: translateX(522px) translateY(402px);
-  }
-  18.92% {
-    transform: translateX(522px) translateY(402px);
-  }
-  100% {
-    transform: translateX(642px) translateY(509px);
-  }
-}
-@keyframes kf_Vector_26_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  18.92% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  28.65% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.41% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_26 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_26_transform_0 2.22s linear infinite,
-    kf_Vector_26_opacity_0 2.22s linear infinite;
-}
-@keyframes kf_Vector_27_transform_0 {
-  0% {
-    transform: translateX(460px) translateY(430px);
-  }
-  4.5% {
-    transform: translateX(460px) translateY(430px);
-  }
-  85.59% {
-    transform: translateX(460px) translateY(570px);
-  }
-  100% {
-    transform: translateX(460px) translateY(570px);
-  }
-}
-@keyframes kf_Vector_27_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  4.5% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  14.23% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  70.99% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.59% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_27 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_27_transform_0 2.22s linear infinite,
-    kf_Vector_27_opacity_0 2.22s linear infinite;
-}
-@keyframes kf_Vector_28_transform_0 {
-  0% {
-    transform: translateX(398px) translateY(402px);
-  }
-  18.92% {
-    transform: translateX(398px) translateY(402px);
-  }
-  100% {
-    transform: translateX(278px) translateY(509px);
-  }
-}
-@keyframes kf_Vector_28_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  18.92% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  28.65% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.41% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_28 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_28_transform_0 2.22s linear infinite,
-    kf_Vector_28_opacity_0 2.22s linear infinite;
-}
-@keyframes kf_Vector_29_transform_0 {
-  0% {
-    transform: translateX(370px) translateY(340px);
-  }
-  4.5% {
-    transform: translateX(370px) translateY(340px);
-  }
-  85.59% {
-    transform: translateX(234px) translateY(340px);
-  }
-  100% {
-    transform: translateX(234px) translateY(340px);
-  }
-}
-@keyframes kf_Vector_29_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  4.5% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  14.23% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  70.99% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.59% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_29 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_29_transform_0 2.22s linear infinite,
-    kf_Vector_29_opacity_0 2.22s linear infinite;
-}
-@keyframes kf_Vector_30_transform_0 {
-  0% {
-    transform: translateX(398px) translateY(278px);
-  }
-  18.92% {
-    transform: translateX(398px) translateY(278px);
-  }
-  100% {
-    transform: translateX(278px) translateY(171px);
-  }
-}
-@keyframes kf_Vector_30_opacity_0 {
-  0% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  18.92% {
-    animation-timing-function: linear;
-    opacity: 0;
-  }
-  28.65% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  85.41% {
-    animation-timing-function: linear;
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-#Vector_30 {
-  transform-origin: 0 0;
-  animation:
-    kf_Vector_30_transform_0 2.22s linear infinite,
-    kf_Vector_30_opacity_0 2.22s linear infinite;
-}
-
 /* Rotating orbital rings */
 .s365-anim-orbit-cw {
   transform-box: fill-box;
@@ -456,15 +123,39 @@
 <path id="Vector_21" transform="translate(44 292)" d="M120 0C70 48 76 107 0 107" stroke="#FF003C" stroke-width="3.2" stroke-linecap="round"/>
 <path id="Vector_22" transform="translate(44 61)" d="M120 107C70 59 76 0 0 0" stroke="#FF003C" stroke-width="3.2" stroke-linecap="round"/>
 </g>
-<g id="Frame_5" transform="translate(-4 -4)">
-<path id="Vector_23" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
-<path id="Vector_24" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
-<path id="Vector_25" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
-<path id="Vector_26" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
-<path id="Vector_27" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
-<path id="Vector_28" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
-<path id="Vector_29" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
-<path id="Vector_30" opacity="1" d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5"/>
+<g id="Frame_5">
+<circle id="Vector_23" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.1s" repeatCount="indefinite" path="M 460 250 L 460 110" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.1s" repeatCount="indefinite" />
+</circle>
+<circle id="Vector_25" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.1s" repeatCount="indefinite" path="M 550 340 L 686 340" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.1s" repeatCount="indefinite" />
+</circle>
+<circle id="Vector_27" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.1s" repeatCount="indefinite" path="M 460 430 L 460 570" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.1s" repeatCount="indefinite" />
+</circle>
+<circle id="Vector_29" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.1s" repeatCount="indefinite" path="M 370 340 L 234 340" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.1s" repeatCount="indefinite" />
+</circle>
+<circle id="Vector_24" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.42s" repeatCount="indefinite" path="M 522 278 C 572 230 566 171 642 171" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.42s" repeatCount="indefinite" />
+</circle>
+<circle id="Vector_26" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.42s" repeatCount="indefinite" path="M 522 402 C 572 450 566 509 642 509" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.42s" repeatCount="indefinite" />
+</circle>
+<circle id="Vector_28" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.42s" repeatCount="indefinite" path="M 398 402 C 348 450 354 509 278 509" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.42s" repeatCount="indefinite" />
+</circle>
+<circle id="Vector_30" cx="0" cy="0" r="4.5" fill="#FF003C" stroke="#FFFFFF" stroke-width="1.5" opacity="0">
+  <animateMotion dur="2.2s" begin="0.42s" repeatCount="indefinite" path="M 398 278 C 348 230 354 171 278 171" calcMode="linear" />
+  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.2s" begin="0.42s" repeatCount="indefinite" />
+</circle>
 </g>
 <g id="Frame_6" filter="url(#filter2_f_2_573)" transform="translate(233 109)">
 <path id="Vector_31" transform="translate(220)" d="M0 8L7 0L14 8" stroke="#FF003C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
