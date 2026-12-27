@@ -6,8 +6,8 @@ import { CACHE_TAGS } from '@/lib/cache/tags';
 import { requireAdminAction } from '@/lib/supabase/auth';
 
 const href = z.string().trim().min(1).max(800).refine(
-  (value) => value.startsWith('/') || value.startsWith('#') || value.startsWith('http://') || value.startsWith('https://') || value.startsWith('tel:') || value.startsWith('mailto:'),
-  'Enter a valid relative, anchor, web, telephone, or email link.',
+  (value) => value.startsWith('/') || value.startsWith('#') || value.startsWith('https://') || value.startsWith('tel:') || value.startsWith('mailto:'),
+  'Enter a valid relative, anchor, HTTPS, telephone, or email link.',
 );
 const media = z.string().trim().max(1000).refine(
   (value) => !value || value.startsWith('/') || value.startsWith('http://') || value.startsWith('https://'),
