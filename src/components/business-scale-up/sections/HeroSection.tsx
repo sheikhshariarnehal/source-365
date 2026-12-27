@@ -9,6 +9,8 @@ import RevealAnimation from '@/components/animation/RevealAnimation';
 import { ButtonWithIcon } from '@/components/ui/button/ButtonWithIcon';
 import TacticalHighlights from './TacticalHighlights';
 
+const isSvgUrl = (url: string) => url.split('?')[0].toLowerCase().endsWith('.svg');
+
 export default function HeroSection({ data }: { data?: BusinessHeroContent | null }) {
   const section = { ...DEFAULT_BUSINESS_HERO, ...(data ?? {}), badges: data?.badges?.length ? data.badges : DEFAULT_BUSINESS_HERO.badges };
   if (!section.is_visible) {return null;}
@@ -22,7 +24,7 @@ export default function HeroSection({ data }: { data?: BusinessHeroContent | nul
           <RevealAnimation delay={0.3}><div className="flex flex-wrap justify-center gap-3.5 pt-2 lg:justify-start"><ButtonWithIcon label={section.primary_cta_label} href={section.primary_cta_href} className="bg-secondary text-white dark:bg-white dark:text-secondary" /><a href={section.secondary_cta_href} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center rounded-full border border-stroke-2 bg-white px-7 text-sm font-medium text-secondary shadow-2xs transition-all hover:bg-secondary hover:text-white dark:border-stroke-6 dark:bg-background-7 dark:text-accent">{section.secondary_cta_label}</a></div></RevealAnimation>
           <RevealAnimation delay={0.35}><div className="flex items-center justify-center gap-2 pt-1 text-xs text-secondary/60 lg:justify-start dark:text-accent/60"><PhoneCall className="size-3.5" /><span>Hotline:</span><a href={section.phone_href} className="font-semibold text-secondary dark:text-accent">{section.phone_label}</a><span>|</span><a href={section.website_href} target="_blank" rel="noopener noreferrer">{section.website_label}</a></div></RevealAnimation>
         </div>
-        <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"><RevealAnimation delay={0.2} direction="left" offset={20} className="w-full"><figure className="mx-auto flex w-full max-w-[660px] items-center justify-center lg:ml-auto lg:mr-0">{section.image_url ? <Image src={section.image_url} alt={section.image_alt} width={660} height={520} className="h-auto w-full object-contain" priority /> : <Image src={marketingIllustration} alt={section.image_alt} priority className="h-auto w-full object-contain" />}</figure></RevealAnimation></div>
+        <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end"><RevealAnimation delay={0.2} direction="left" offset={20} className="w-full"><figure className="mx-auto flex w-full max-w-[660px] items-center justify-center lg:ml-auto lg:mr-0">{section.image_url ? <Image src={section.image_url} alt={section.image_alt} width={660} height={520} className="h-auto w-full object-contain" priority unoptimized={isSvgUrl(section.image_url)} /> : <Image src={marketingIllustration} alt={section.image_alt} priority className="h-auto w-full object-contain" />}</figure></RevealAnimation></div>
       </div></div>
       <div className="relative mt-14 lg:mt-20"><div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-white dark:bg-background-9" /><div className="main-container relative z-10"><TacticalHighlights /></div></div>
     </section>
