@@ -345,7 +345,7 @@
   animation: s365OrbitCCW 56s linear infinite;
 }
 
-/* Center Source 365 hub heartbeat & aura */
+/* Center Source 365 hub heartbeat and aura */
 #Frame_7 {
   transform-box: fill-box;
   transform-origin: center;
@@ -369,7 +369,7 @@
   animation: s365Shock 1.8s cubic-bezier(0.15, 0.75, 0.35, 1) 0.45s infinite;
 }
 
-/* Pulsing neon connector rays & arrowheads */
+/* Pulsing neon connector rays and arrowheads */
 #Frame_4 path {
   animation: s365RayPulse 2.2s ease-in-out infinite;
 }
