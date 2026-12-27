@@ -82,6 +82,13 @@ const Hero = ({ partnerLogos, data }: { partnerLogos?: PartnerLogoRecord[]; data
 
   const showDiagram = hero.show_ecosystem_diagram !== false;
   const showMarquee = hero.show_partner_marquee !== false;
+  const ecosystemAnimationEnabled = hero.ecosystem_animation_enabled !== false;
+  const ecosystemOrbitsEnabled = hero.ecosystem_orbits_enabled !== false;
+  const ecosystemCardFloatEnabled = hero.ecosystem_card_float_enabled !== false;
+  const ecosystemCards =
+    Array.isArray(hero.ecosystem_cards) && hero.ecosystem_cards.length === 8
+      ? hero.ecosystem_cards
+      : DEFAULT_HOME_HERO.ecosystem_cards;
 
   return (
     <section className="relative z-10 overflow-x-clip bg-[url('/images/ns-img-291.png')] bg-cover bg-center bg-no-repeat pt-[120px] pb-12 sm:pt-[128px] sm:pb-14 lg:flex lg:min-h-svh lg:flex-col lg:pt-[116px] lg:pb-8 xl:pt-[124px] xl:pb-10">
@@ -157,7 +164,14 @@ const Hero = ({ partnerLogos, data }: { partnerLogos?: PartnerLogoRecord[]; data
           {/* Right Column: Animated Vector Illustration */}
           {showDiagram && (
             <div className="flex w-full items-center justify-center lg:col-span-6 lg:justify-end">
-              <HeroAnimation />
+              <HeroAnimation
+                customSvgUrl={hero.ecosystem_svg_url}
+                customSvgAlt={hero.ecosystem_svg_alt}
+                cards={ecosystemCards}
+                animationEnabled={ecosystemAnimationEnabled}
+                orbitsEnabled={ecosystemOrbitsEnabled}
+                cardFloatEnabled={ecosystemCardFloatEnabled}
+              />
             </div>
           )}
         </div>

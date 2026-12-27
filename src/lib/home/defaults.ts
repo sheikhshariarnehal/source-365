@@ -26,6 +26,21 @@ export const DEFAULT_HOME_HERO: HomeHeroContent = {
     '/images/avatars/avatar-3.jpg',
   ],
   show_ecosystem_diagram: true,
+  ecosystem_svg_url: '',
+  ecosystem_svg_alt: 'Source 365 Digital Ecosystem Animated Diagram',
+  ecosystem_animation_enabled: true,
+  ecosystem_orbits_enabled: true,
+  ecosystem_card_float_enabled: true,
+  ecosystem_cards: [
+    { id: 'performance-marketing', title: 'Performance Marketing' },
+    { id: 'web-development', title: 'Web Development' },
+    { id: 'app-development', title: 'App Development' },
+    { id: 'server-side-tracking', title: 'Server-Side Tracking' },
+    { id: 'seo-optimization', title: 'SEO Optimization' },
+    { id: 'email-marketing', title: 'Email Marketing' },
+    { id: 'software-qa', title: 'Software QA (SQA)' },
+    { id: 'ux-brand-design', title: 'UI/UX & Brand Design' },
+  ],
   show_partner_marquee: true,
 };
 

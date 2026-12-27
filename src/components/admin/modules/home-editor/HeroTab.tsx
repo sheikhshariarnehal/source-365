@@ -188,12 +188,14 @@ export default function HeroTab({ initialData, onFeedback, onSaved }: HeroTabPro
 
       <Divider />
 
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={2}
-        justifyContent="space-between"
-        alignItems={{ sm: 'center' }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+      <Box>
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={1.5}>
+          <Box>
+            <Typography variant="h6">Ecosystem Animation</Typography>
+            <Typography variant="body2" color="text.secondary">
+              Control the animated right-side hero diagram and customize all 8 service card labels.
+            </Typography>
+          </Box>
           <FormControlLabel
             control={
               <Switch
@@ -203,16 +205,118 @@ export default function HeroTab({ initialData, onFeedback, onSaved }: HeroTabPro
             }
             label="Show Ecosystem Diagram"
           />
+        </Stack>
+
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} mb={2.5} flexWrap="wrap">
           <FormControlLabel
             control={
               <Switch
-                checked={data.show_partner_marquee}
-                onChange={(e) => setData({ ...data, show_partner_marquee: e.target.checked })}
+                checked={data.ecosystem_animation_enabled}
+                disabled={!data.show_ecosystem_diagram}
+                onChange={(e) => setData({ ...data, ecosystem_animation_enabled: e.target.checked })}
               />
             }
-            label="Show Partner Logo Marquee"
+            label="Enable Animations"
+          />
+          <FormControlLabel
+            control={
+              <Switch
+                checked={data.ecosystem_orbits_enabled}
+                disabled={!data.show_ecosystem_diagram || !data.ecosystem_animation_enabled}
+                onChange={(e) => setData({ ...data, ecosystem_orbits_enabled: e.target.checked })}
+              />
+            }
+            label="Rotating Orbits"
+          />
+          <FormControlLabel
+            control={
+              <Switch
+                checked={data.ecosystem_card_float_enabled}
+                disabled={!data.show_ecosystem_diagram || !data.ecosystem_animation_enabled}
+                onChange={(e) => setData({ ...data, ecosystem_card_float_enabled: e.target.checked })}
+              />
+            }
+            label="Floating Cards"
           />
         </Stack>
+
+        <Box sx={{ mb: 3, p: 2, border: '1px solid', borderColor: 'divider', borderRadius: 2 }}>
+          <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} mb={1}>
+            <Typography variant="subtitle1" fontWeight={600}>
+              Custom Animated SVG (Optional Override)
+            </Typography>
+            {data.ecosystem_svg_url ? (
+              <Button
+                size="small"
+                color="inherit"
+                onClick={() => setData({ ...data, ecosystem_svg_url: '' })}>
+                Reset to Built-in SVG
+              </Button>
+            ) : null}
+          </Stack>
+          <Typography variant="caption" color="text.secondary" display="block" mb={1.5}>
+            Upload an animated <code>.svg</code> file to Supabase Storage or paste a direct SVG URL. Leave blank to use the built-in animated Source 365 Ecosystem SVG.
+          </Typography>
+          <MediaUploader
+            label="Right-Side Hero SVG"
+            value={data.ecosystem_svg_url ?? ''}
+            onChange={(url) => setData({ ...data, ecosystem_svg_url: url })}
+            bucket="images"
+            folder="hero-svg"
+            helperText="Accepts .svg, .png, .webp, or .gif (max 5MB)."
+          />
+          <CustomFormLabel>Custom SVG Alt Text</CustomFormLabel>
+          <CustomTextField
+            fullWidth
+            size="small"
+            disabled={!data.show_ecosystem_diagram}
+            value={data.ecosystem_svg_alt ?? ''}
+            inputProps={{ maxLength: 240 }}
+            onChange={(e) => setData({ ...data, ecosystem_svg_alt: e.target.value })}
+            placeholder="Source 365 Digital Ecosystem Animated Diagram"
+          />
+        </Box>
+
+        <Typography variant="subtitle1" fontWeight={600} mb={1}>
+          Built-in Ecosystem Card Labels
+        </Typography>
+        <Grid container spacing={2}>
+          {data.ecosystem_cards.map((card, idx) => (
+            <Grid key={card.id} size={{ xs: 12, sm: 6, md: 3 }}>
+              <CustomFormLabel sx={{ mt: 0 }}>Card #{idx + 1}</CustomFormLabel>
+              <CustomTextField
+                fullWidth
+                size="small"
+                disabled={!data.show_ecosystem_diagram}
+                value={card.title}
+                inputProps={{ maxLength: 48 }}
+                onChange={(e) => {
+                  const next = [...data.ecosystem_cards];
+                  next[idx] = { ...next[idx], title: e.target.value };
+                  setData({ ...data, ecosystem_cards: next });
+                }}
+              />
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+
+      <Divider />
+
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        justifyContent="space-between"
+        alignItems={{ sm: 'center' }}>
+        <FormControlLabel
+          control={
+            <Switch
+              checked={data.show_partner_marquee}
+              onChange={(e) => setData({ ...data, show_partner_marquee: e.target.checked })}
+            />
+          }
+          label="Show Partner Logo Marquee"
+        />
 
         <Button
           component={Link}

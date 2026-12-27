@@ -43,6 +43,15 @@ const homeHeroSchema = z.object({
   trust_subtitle: z.string().trim().min(1).max(240),
   trust_avatars: z.array(safeMediaUrlSchema).min(1).max(5),
   show_ecosystem_diagram: z.boolean(),
+  ecosystem_svg_url: safeMediaUrlSchema.or(z.literal('')).optional(),
+  ecosystem_svg_alt: z.string().trim().max(240).optional(),
+  ecosystem_animation_enabled: z.boolean(),
+  ecosystem_orbits_enabled: z.boolean(),
+  ecosystem_card_float_enabled: z.boolean(),
+  ecosystem_cards: z.array(z.object({
+    id: z.string().trim().min(1).max(64),
+    title: z.string().trim().min(1).max(48),
+  })).length(8),
   show_partner_marquee: z.boolean(),
 });
 

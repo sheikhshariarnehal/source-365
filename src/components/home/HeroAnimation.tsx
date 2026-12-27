@@ -1,10 +1,49 @@
 'use client';
 
 import React from 'react';
+import type { HomeHeroEcosystemCard } from '@/lib/data/types';
+import { DEFAULT_HOME_HERO } from '@/lib/home/defaults';
 
-const HeroAnimation = () => {
+interface HeroAnimationProps {
+  customSvgUrl?: string;
+  customSvgAlt?: string;
+  cards?: HomeHeroEcosystemCard[];
+  animationEnabled?: boolean;
+  orbitsEnabled?: boolean;
+  cardFloatEnabled?: boolean;
+}
+
+const HeroAnimation = ({
+  customSvgUrl,
+  customSvgAlt = 'Source 365 Digital Ecosystem Animated Diagram',
+  cards = DEFAULT_HOME_HERO.ecosystem_cards,
+  animationEnabled = true,
+  orbitsEnabled = true,
+  cardFloatEnabled = true,
+}: HeroAnimationProps) => {
+  const safeCustomUrl = typeof customSvgUrl === 'string' ? customSvgUrl.trim() : '';
+  const safeCards = Array.isArray(cards) && cards.length > 0 ? cards : DEFAULT_HOME_HERO.ecosystem_cards;
+  const label = (id: string, fallback: string) => safeCards.find((card) => card.id === id)?.title ?? fallback;
+
+  if (safeCustomUrl) {
+    return (
+      <div className="relative flex w-full max-w-[620px] flex-col items-center justify-center lg:max-w-[580px] xl:max-w-[680px] 2xl:max-w-[740px]">
+        <div
+          className="relative flex min-h-[260px] w-full items-center justify-center overflow-visible select-none sm:min-h-[320px] lg:min-h-[340px] xl:min-h-[380px]">
+          <img
+            src={safeCustomUrl}
+            alt={customSvgAlt || 'Source 365 Digital Ecosystem Animated Diagram'}
+            className="h-auto w-full object-contain select-none"
+          />
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className="relative flex w-full max-w-[620px] flex-col items-center justify-center lg:max-w-[580px] xl:max-w-[680px] 2xl:max-w-[740px]">
+    <div
+      className={`relative flex w-full max-w-[620px] flex-col items-center justify-center lg:max-w-[580px] xl:max-w-[680px] 2xl:max-w-[740px] ${animationEnabled ? '' : 's365-eco-motion-paused'}`}
+      data-orbits={orbitsEnabled}
+      data-card-float={cardFloatEnabled}>
       {/* Source 365 Digital Ecosystem Animated Diagram */}
       <div
         className="relative flex min-h-[260px] w-full items-center justify-center overflow-visible select-none sm:min-h-[320px] lg:min-h-[340px] xl:min-h-[380px]"
@@ -44,137 +83,6 @@ const HeroAnimation = () => {
             <path id="s365-eco-p6" d="M 398 402 C 348 450, 354 509, 278 509" />
             <path id="s365-eco-p7" d="M 370 340 L 234 340" />
             <path id="s365-eco-p8" d="M 398 278 C 348 230, 354 171, 278 171" />
-
-            <style>{`
-              #s365-ecosystem-hero {
-                fill: none !important;
-                background: transparent !important;
-              }
-              #s365-ecosystem-hero .s365-eco-nofill {
-                fill: none !important;
-              }
-              #s365-ecosystem-hero .s365-eco-font {
-                font-family: var(--font-inter-tight), 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-              }
-              #s365-ecosystem-hero .s365-eco-card-bg {
-                fill: #FFFFFF;
-              }
-              #s365-ecosystem-hero .s365-eco-card-icon-bg {
-                fill: #FFF1F2;
-              }
-              #s365-ecosystem-hero .s365-eco-card-label {
-                fill: #1A1A1C;
-              }
-              .dark #s365-ecosystem-hero .s365-eco-card-bg {
-                fill: #181D26;
-              }
-              .dark #s365-ecosystem-hero .s365-eco-card-icon-bg {
-                fill: rgba(225, 29, 72, 0.14);
-              }
-              .dark #s365-ecosystem-hero .s365-eco-card-label {
-                fill: #FCFCFC;
-              }
-              .dark #s365-ecosystem-hero .s365-eco-border-pulse,
-              .dark #s365-ecosystem-hero .s365-eco-border-pulse-alt {
-                stroke: #202731;
-              }
-
-              /* Rotating faint orbital rings */
-              #s365-ecosystem-hero .s365-eco-orbit-cw {
-                transform-origin: 460px 340px;
-                animation: s365EcoSpinCW 48s linear infinite;
-              }
-              #s365-ecosystem-hero .s365-eco-orbit-ccw {
-                transform-origin: 460px 340px;
-                animation: s365EcoSpinCCW 64s linear infinite;
-              }
-
-              /* Realistic Heartbeat (Lub-Dub) on Center Source 365 Hub */
-              #s365-ecosystem-hero .s365-eco-heartbeat {
-                transform-origin: 460px 340px;
-                animation: s365EcoHeartbeat 1.8s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
-              }
-              #s365-ecosystem-hero .s365-eco-aura-pulse {
-                transform-origin: 460px 340px;
-                animation: s365EcoAura 1.8s ease-out infinite;
-              }
-
-              /* Expanding Neon Heartbeat Shockwave Rings */
-              #s365-ecosystem-hero .s365-eco-shock-1 {
-                transform-origin: 460px 340px;
-                animation: s365EcoShock 1.8s cubic-bezier(0.15, 0.75, 0.35, 1) 0.1s infinite;
-              }
-              #s365-ecosystem-hero .s365-eco-shock-2 {
-                transform-origin: 460px 340px;
-                animation: s365EcoShock 1.8s cubic-bezier(0.15, 0.75, 0.35, 1) 0.42s infinite;
-              }
-              /* Static connection lines avoid per-frame SVG stroke rasterization. */
-              #s365-ecosystem-hero .s365-eco-ray { stroke-dasharray: none; opacity: 0.72; }
-              #s365-ecosystem-hero .s365-eco-ray-alt { stroke-dasharray: none; opacity: 0.52; }
-              #s365-ecosystem-hero .s365-eco-arrow,
-              #s365-ecosystem-hero .s365-eco-arrow-alt { opacity: 0.72; }
-
-              /* Subtle floating service cards */
-              #s365-ecosystem-hero .s365-eco-card-a { animation: s365EcoFloat 4.2s ease-in-out infinite; }
-              #s365-ecosystem-hero .s365-eco-card-b { animation: s365EcoFloat 4.6s ease-in-out -1.1s infinite; }
-              #s365-ecosystem-hero .s365-eco-card-c { animation: s365EcoFloat 4.4s ease-in-out -2.2s infinite; }
-              #s365-ecosystem-hero .s365-eco-card-d { animation: s365EcoFloat 4.8s ease-in-out -3.1s infinite; }
-              /* Keep card borders static to prevent repeated paint invalidation. */
-              #s365-ecosystem-hero .s365-eco-border-pulse,
-              #s365-ecosystem-hero .s365-eco-border-pulse-alt { stroke: #E3E7ED; }
-
-              @keyframes s365EcoSpinCW {
-                from { transform: rotate(0deg); }
-                to   { transform: rotate(360deg); }
-              }
-              @keyframes s365EcoSpinCCW {
-                from { transform: rotate(360deg); }
-                to   { transform: rotate(0deg); }
-              }
-              @keyframes s365EcoHeartbeat {
-                0%   { transform: scale(1); }
-                10%  { transform: scale(1.07); }
-                20%  { transform: scale(0.99); }
-                32%  { transform: scale(1.11); }
-                46%  { transform: scale(1); }
-                100% { transform: scale(1); }
-              }
-              @keyframes s365EcoAura {
-                0%   { transform: scale(0.95); opacity: 0.45; }
-                12%  { transform: scale(1.12); opacity: 0.85; }
-                24%  { transform: scale(1.00); opacity: 0.55; }
-                34%  { transform: scale(1.22); opacity: 1.00; }
-                60%  { transform: scale(0.98); opacity: 0.45; }
-                100% { transform: scale(0.95); opacity: 0.45; }
-              }
-              @keyframes s365EcoShock {
-                0%   { transform: scale(0.92); opacity: 0.90; stroke-width: 3px; }
-                70%  { opacity: 0.15; }
-                100% { transform: scale(1.75); opacity: 0; stroke-width: 0.6px; }
-              }
-              @keyframes s365EcoRayShoot {
-                0%   { stroke-dashoffset: 262; opacity: 0; }
-                12%  { opacity: 1; }
-                82%  { opacity: 1; }
-                100% { stroke-dashoffset: 0; opacity: 0; }
-              }
-              @keyframes s365EcoArrowFlare {
-                0%, 42%, 100% { opacity: 0.55; }
-                68%, 80%      { opacity: 1; }
-              }
-              @keyframes s365EcoBorderGlow {
-                0%, 50%, 100% { stroke: #E3E7ED; stroke-width: 1.25px; }
-                72%, 82%      { stroke: #E11D48; stroke-width: 1.6px; }
-              }
-              @keyframes s365EcoFloat {
-                0%, 100% { transform: translateY(0px); }
-                50%      { transform: translateY(-3px); }
-              }
-
-              @media (prefers-reduced-motion: reduce) {
-                #s365-ecosystem-hero * { animation: none !important; }
-              }
-            `}</style>
           </defs>
 
           <g className="s365-eco-orbit-cw">
@@ -388,7 +296,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              Performance Marketing
+              {label('performance-marketing', 'Performance Marketing')}
             </text>
           </g>
 
@@ -424,7 +332,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              Web Development
+              {label('web-development', 'Web Development')}
             </text>
           </g>
 
@@ -473,7 +381,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              App Development
+              {label('app-development', 'App Development')}
             </text>
           </g>
 
@@ -509,7 +417,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              Server-Side Tracking
+              {label('server-side-tracking', 'Server-Side Tracking')}
             </text>
           </g>
 
@@ -565,7 +473,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              SEO Optimization
+              {label('seo-optimization', 'SEO Optimization')}
             </text>
           </g>
 
@@ -612,7 +520,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              Email Marketing
+              {label('email-marketing', 'Email Marketing')}
             </text>
           </g>
 
@@ -656,7 +564,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              Software QA (SQA)
+              {label('software-qa', 'Software QA (SQA)')}
             </text>
           </g>
 
@@ -707,7 +615,7 @@ const HeroAnimation = () => {
               fontSize="14.5"
               fontWeight="600"
               letterSpacing="-0.01em">
-              UI/UX &amp; Brand Design
+              {label('ux-brand-design', 'UI/UX & Brand Design')}
             </text>
           </g>
         </svg>

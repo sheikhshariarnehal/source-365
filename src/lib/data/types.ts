@@ -201,6 +201,11 @@ export interface ConsultationInquiryRow {
   updated_at: string;
 }
 
+export interface HomeHeroEcosystemCard {
+  id: string;
+  title: string;
+}
+
 export interface HomeHeroContent {
   heading: string;
   description: string;
@@ -213,6 +218,12 @@ export interface HomeHeroContent {
   trust_subtitle: string;
   trust_avatars: string[];
   show_ecosystem_diagram: boolean;
+  ecosystem_svg_url?: string;
+  ecosystem_svg_alt?: string;
+  ecosystem_animation_enabled: boolean;
+  ecosystem_orbits_enabled: boolean;
+  ecosystem_card_float_enabled: boolean;
+  ecosystem_cards: HomeHeroEcosystemCard[];
   show_partner_marquee: boolean;
 }
 
